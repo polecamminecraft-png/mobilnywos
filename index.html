@@ -36,6 +36,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 /* górny chip z linią */
 #lineChip{position:fixed;z-index:600;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));
   min-height:42px;padding:6px 10px 6px 14px;border-radius:999px;background:rgba(23,29,35,.94);border:none;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center;font:500 14px var(--sans);color:var(--mute)}
+#lineChip{white-space:nowrap;max-width:calc(100% - 90px);overflow:hidden}
 #lineChip b{font:700 18px var(--cond);color:var(--fg)}
 #lineChip .ic{width:18px;height:18px}
 #lineChip .w{color:var(--v60);font-weight:600;font-size:13px}
@@ -48,6 +49,14 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-o
 #muteBtn{position:fixed;z-index:600;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--cardH,260px) + 80px);width:54px;height:54px;border-radius:50%;
   padding:0;display:grid;place-items:center;border:none;box-shadow:0 3px 10px rgba(0,0,0,.45);background:var(--panel)}
 #muteBtn.muted{background:var(--v20)}
+#nstop{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:10px 12px;border-radius:14px;background:var(--panel2)}
+#nstop .ic{width:22px;height:22px;color:var(--acc);flex:none}
+#nstop .nm{flex:1;min-width:0}
+#nstop .nm small{display:block;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#nstop .nm b{display:block;font:700 19px/1.15 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nstop .ds{text-align:right;font:700 24px/1 var(--cond);font-variant-numeric:tabular-nums;white-space:nowrap}
+#nstop .ds small{display:block;font:500 12px var(--sans);color:var(--mute);margin-top:3px}
+#nstop.soon{background:rgba(245,197,24,.16)}
 #poi{display:flex;gap:18px;padding:2px 18px 12px;font:500 13px var(--sans);color:var(--mute);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 #poi span{display:inline-flex;gap:6px;align-items:center}
 #poi .ic{width:17px;height:17px}
@@ -168,8 +177,84 @@ html.night #followBtn.on{background:#5a2a20;border-color:#5a2a20}
 .hud small{display:block;color:var(--mute);font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .hud b i.u{font:500 14px var(--sans);font-style:normal;color:var(--mute)}
 .hud b{font:600 26px/1.15 var(--cond);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.tb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 10px 14px}
-.tb button span{font-size:12.5px;white-space:nowrap}
+.tb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:12px 8px 14px}
+#nstop .sb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 9px;border:none;border-radius:12px;background:var(--panel);color:var(--fg);font:700 11px var(--sans)}
+#nstop .sb .ic{width:20px;height:20px}
+#schDlg{position:fixed;inset:0;z-index:1100;background:#0b0e11;display:flex;flex-direction:column;color:var(--fg)}
+#schDlg[hidden]{display:none}
+#schDlg .sbar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+#schDlg .sbar button{min-width:48px;min-height:48px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:700 22px var(--sans)}
+#schDlg .sttl{flex:1;min-width:0;text-align:center;border:none;background:none;color:var(--fg);padding:2px 4px}
+#schDlg .sttl b{display:block;font:700 21px/1.1 var(--cond);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#schDlg .sttl small{display:block;font:500 12px var(--sans);color:var(--mute)}
+#schView{position:relative;flex:1;overflow:hidden;touch-action:none;background:#fff}
+#schView img{position:absolute;will-change:auto;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;image-rendering:auto}
+#schVec{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#schVec text{font-family:var(--sans);paint-order:stroke;stroke-linejoin:round}
+#schVec .vsg{font-weight:800;font-size:13px;fill:#111;stroke:#fff;stroke-width:3.5px}
+#schVec .vtr{font-weight:700;font-size:11.5px;fill:#111;stroke:none}
+#schVec .vsw{font-weight:600;font-size:10.5px;fill:#555;stroke:#fff;stroke-width:3px}
+#schVec .vdir{font-weight:600;font-size:12px;fill:#2B6FD6;stroke:#fff;stroke-width:3px}
+#schVec .vpl{font-weight:600;font-size:11px;fill:#666;stroke:none}
+#schVec .vno{font-weight:800;font-size:12px;fill:#111;stroke:none}
+html.night #schVec .vsg{fill:#fff;stroke:#000}html.night #schVec .vtr{fill:#D6DCE2}html.night #schVec .vsw{fill:#aab;stroke:#000}
+html.night #schVec .vdir{fill:#7fb0ff;stroke:#000}html.night #schVec .vpl{fill:#8E9BA8}
+#schRoute{position:absolute;left:8px;right:8px;top:8px;z-index:3;padding:10px 12px;border-radius:14px;background:rgba(23,29,35,.94);color:var(--fg);font:500 14px/1.35 var(--sans);box-shadow:0 4px 18px rgba(0,0,0,.4);max-height:45%;overflow:auto}
+#schRoute[hidden]{display:none}#schRoute p{margin:0 0 4px}#schRoute .vh{font-size:16px}
+#schRoute .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#schRoute .acts button{flex:1 1 auto;min-height:42px;border:none;border-radius:10px;background:var(--panel2);color:var(--fg);font:600 13.5px var(--sans)}
+#schRoute .acts button.pri{background:var(--acc);color:#111}
+#schRoute .vpl2{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}#schRoute .vpl2 span{padding:3px 8px;border-radius:8px;border-left:5px solid var(--c);background:var(--panel2);font:600 12.5px var(--sans)}
+#schRoute .vnote{background:rgba(245,197,24,.95);color:#111;border-radius:8px;padding:4px 8px;margin-bottom:6px;font-weight:600}
+#schRoute.mini{padding:7px 10px;font-size:13px}
+#schRoute .vpl2 button{border:none;background:none;color:var(--mute);font:600 12.5px var(--sans);text-decoration:underline}
+#schOv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#schOv text{font:700 13px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:3px}
+html.night #schOv text{stroke:#000}
+#schTop{position:absolute;left:8px;right:70px;top:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:2}
+#schTop>*{pointer-events:auto}
+#schNote{position:static!important}
+#schPlans{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#schPlans button{flex:none;min-height:38px;padding:0 12px;border:none;border-radius:19px;background:rgba(20,24,29,.85);color:#fff;font:600 14px var(--sans);white-space:nowrap}
+#schPlans button.on{background:var(--acc);color:#111}
+#schPlans button.off{opacity:.55;text-decoration:line-through}
+#schPlans small{color:#fff;background:rgba(20,24,29,.75);padding:6px 10px;border-radius:10px;font:500 12.5px var(--sans);white-space:nowrap}
+#schColors{position:absolute;left:10px;bottom:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
+#schColors[hidden]{display:none}
+#schColors button{width:44px;height:44px;border-radius:50%;border:3px solid rgba(0,0,0,.35)}
+#schColors button.on{border-color:#fff;box-shadow:0 0 0 3px #111}
+#schLbl{position:absolute;left:8px;right:8px;bottom:8px;z-index:6;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--panel);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+#schLbl[hidden]{display:none}
+#schLbl input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:500 17px var(--sans)}
+#schLbl .acts{display:flex;gap:8px}#schLbl .acts button{flex:1;min-height:46px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:600 14px var(--sans)}
+#schLbl .acts button.pri{background:var(--acc);color:#111}#schLbl .acts button.del{background:#5b1d1d;color:#fff}
+#schLbl .qk{display:flex;gap:6px;flex-wrap:wrap}#schLbl .qk button{padding:6px 10px;border:none;border-radius:10px;background:var(--line);color:var(--fg);font:600 13px var(--sans)}
+#schDlg .sfoot.s5{grid-template-columns:repeat(5,1fr)}
+#schDlg .sfoot button.del{background:#5b1d1d}
+html.night #schView{background:#000}
+html.night #schView img{filter:invert(1) hue-rotate(180deg) brightness(.95)}
+#schMsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#0b0e11;color:var(--mute);font:500 15px var(--sans)}
+#schMsg[hidden]{display:none}
+#schMsg b{color:var(--fg);font:700 20px var(--cond)}
+#schNote{position:absolute;left:8px;right:8px;top:8px;padding:8px 12px;border-radius:12px;background:rgba(245,197,24,.95);color:#111;font:600 15px/1.3 var(--sans);white-space:pre-wrap;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+#schNote[hidden]{display:none}
+#schZoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:8px}
+#schZoom button{width:52px;height:52px;border:none;border-radius:50%;background:rgba(20,24,29,.85);color:#fff;font:700 24px var(--sans)}
+#schDlg .sfoot{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px);background:var(--panel);border-top:1px solid var(--line)}
+#schDlg .sfoot button{min-height:50px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:600 13px var(--sans)}
+#schDlg .sfoot button.on{background:var(--acc);color:#111}
+#schPick,#schEdit{position:absolute;inset:0;z-index:5;background:var(--panel);display:flex;flex-direction:column;padding:12px;gap:10px;overflow:auto}
+#schPick[hidden],#schEdit[hidden]{display:none}
+#schPick input,#schEdit textarea,#schEdit input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:500 16px var(--sans)}
+#schList button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;margin-bottom:6px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:600 16px var(--sans)}
+#schList button.po{opacity:.6;font-weight:500}
+#schList button i{font-style:normal;font:600 12px var(--sans);color:var(--mute);margin-left:auto;white-space:nowrap}
+#schList button .tg2{font:700 11px var(--sans);padding:2px 6px;border-radius:6px;background:var(--line);color:var(--mute)}
+#schList button.cur{outline:2px solid var(--acc)}
+#schEdit h3{margin:4px 0 0;font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#schEdit .acts{display:flex;gap:8px;flex-wrap:wrap}
+#schEdit .acts button,#schPick .acts button{flex:1 1 auto;min-height:48px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:600 14px var(--sans)}
+#schEdit .acts button.pri,#schPick .acts button.pri{background:var(--acc);color:#111}
+.tb button span{font-size:11.5px;white-space:nowrap}
 .tb button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;font:600 13px var(--sans);border-radius:16px;border:none;background:var(--panel2)}
 
 #gpsBtn.on{background:var(--ok);color:var(--ink)}
@@ -265,7 +350,7 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-rozkaz" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5"/><path d="M4 13.5V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-ustawienia" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-glos" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol><symbol id="i-cisza" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-pozycja" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-stacja" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9l6-5 6 5v12M10 21v-5h4v5"/></symbol><symbol id="i-przejazd" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol><symbol id="i-semafor" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="11" r="1.5"/><path d="M12 16v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-hamulec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-rozkaz" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5"/><path d="M4 13.5V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-ustawienia" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-glos" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol><symbol id="i-cisza" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-pozycja" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-stacja" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9l6-5 6 5v12M10 21v-5h4v5"/></symbol><symbol id="i-przejazd" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol><symbol id="i-semafor" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="11" r="1.5"/><path d="M12 16v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-hamulec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol><symbol id="i-schemat" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20M6 8l6 8M18 8l-3 4"/><rect x="9" y="3" width="2" height="4"/></symbol></svg>
 <div id="map"></div>
 <button id="lineChip" aria-label="Zmień linię i ustawienia">Linia 202 ▾</button>
 <button id="followBtn" class="on" aria-label="Śledź moją pozycję"><svg class="ic"><use href="#i-pozycja"/></svg></button>
@@ -280,6 +365,7 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
     <div id="nDesc">albo dotknij mapy, żeby sprawdzić dowolne miejsce</div>
     <div id="nProg" hidden><div id="nBar"><i></i></div><div id="nBarL" style="margin-top:6px"><span>1 km</span><span>500 m</span><span>początek ograniczenia</span></div></div>
   </div>
+  <div id="nstop" hidden></div>
   <div id="poi"></div>
   <div class="hud">
     <div><small>Kilometr</small><b id="hKm">—</b></div>
@@ -290,6 +376,7 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
     <button id="gpsBtn"><svg class="ic f"><use href="#i-play"/></svg><span>Start GPS</span></button>
     <button id="listBtn"><svg class="ic"><use href="#i-list"/></svg><span>Lista</span></button>
     <button id="rozBtn"><svg class="ic"><use href="#i-rozkaz"/></svg><span>Rozkaz<span class="cnt" id="rozCnt" hidden></span></span></button>
+    <button id="schBtn"><svg class="ic"><use href="#i-schemat"/></svg><span>Schematy</span></button>
     <button id="brakeBtn"><svg class="ic"><use href="#i-hamulec"/></svg><span>Hamulec</span></button>
     <button id="setBtn"><svg class="ic"><use href="#i-ustawienia"/></svg><span>Ustawienia</span></button>
   </nav>
@@ -301,6 +388,58 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
   <div id="note" hidden></div>
   <div id="list"></div>
 </div></div>
+
+<div id="schDlg" hidden>
+  <div class="sbar">
+    <button id="schPrev" aria-label="Poprzednia stacja">‹</button>
+    <button class="sttl" id="schTtl"><b id="schName">—</b><small id="schSub">dotknij, aby wybrać stację</small></button>
+    <button id="schNext" aria-label="Następna stacja">›</button>
+    <button id="schClose" aria-label="Zamknij">✕</button>
+  </div>
+  <div id="schView">
+    <img id="schImg" alt="" draggable="false">
+    <svg id="schVec"></svg>
+    <svg id="schOv"></svg>
+    <div id="schRoute" hidden></div>
+    <div id="schTop"><div id="schNote" hidden></div><div id="schPlans"></div></div>
+    <div id="schColors" hidden></div>
+    <div id="schLbl" hidden><input id="schLblIn" autocomplete="off"><div class="qk" id="schLblQk"></div><div class="acts"><button id="schLblDel" class="del">Usuń</button><button id="schLblOk" class="pri">OK</button></div></div>
+    <div id="schMsg" hidden></div>
+    <div id="schZoom"><button id="schZin" aria-label="Powiększ">+</button><button id="schZout" aria-label="Pomniejsz">−</button><button id="schFit" aria-label="Dopasuj" style="font-size:15px">⤢</button></div>
+    <div id="schPick" hidden>
+      <input id="schQ" type="search" placeholder="Szukaj stacji…" autocomplete="off">
+      <div class="acts"><button id="schOnlySt" class="pri">Tylko stacje</button><button id="schAllSt">Wszystkie</button></div>
+      <div class="acts"><button id="schDlAll">⬇ Zapisz wszystkie schematy w telefonie</button></div>
+      <p id="schDlInfo" style="margin:0;color:var(--mute);font-size:13px"></p>
+      <div id="schList"></div>
+    </div>
+    <div id="schEdit" hidden>
+      <h3>Notatka do stacji (widoczna na schemacie)</h3>
+      <textarea id="schNoteIn" rows="4" placeholder="np. wjazd od Redy na tor 3 – tarcza Tm12; peron 2 krótki"></textarea>
+      <h3>Własny schemat</h3>
+      <p style="margin:0;color:var(--mute);font-size:13.5px">Zdjęcie lub zrzut ekranu zapisany w telefonie działa też bez internetu.</p>
+      <div class="acts"><button id="schPhoto">Zdjęcie / plik</button><button id="schDelImg">Usuń własny</button></div>
+      <input id="schUrl" type="url" placeholder="albo wklej link do obrazka (np. z Semaforka)">
+      <input id="schFile" type="file" accept="image/*" hidden>
+      <div class="acts"><button id="schRetry">Szukaj w Semaforku ponownie</button><button id="schOpenWeb">Otwórz Semaforek ↗</button></div>
+      <div class="acts"><button id="schEditCancel">Anuluj</button><button id="schEditSave" class="pri">Zapisz</button></div>
+    </div>
+  </div>
+  <div class="sfoot" id="schFoot">
+    <button id="schListBtn">Lista</button>
+    <button id="schRot">Obróć</button>
+    <button id="schDrawBtn">Manewry</button>
+    <button id="schEditBtn">Notatka</button>
+    <button id="schHere">Najbliższa</button>
+  </div>
+  <div class="sfoot" id="schDrawBar" hidden>
+    <button data-tool="line">Tor</button>
+    <button data-tool="sig">Tarcza</button>
+    <button data-tool="sw">Rozjazd</button>
+    <button id="schUndo">Cofnij</button>
+    <button id="schDrawDone" class="on">Gotowe</button>
+  </div>
+</div>
 
 <div class="dlg" id="brakeDlg" hidden><div class="tall bk">
   <div class="sh"><h2>Karta próby hamulca</h2><button id="brakeClose">Zamknij</button></div>
@@ -373,6 +512,9 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
     <div class="tg"><div>Komunikaty głosowe<small>„Za 800 metrów ograniczenie 40, tor 1”</small></div><button id="voiceBtn" data-k="voice">wł.</button></div>
     <div class="tg"><div>Wibracje</div><button id="vibBtn" data-k="vib">wł.</button></div>
     <div class="tg"><div>Ostrzeżenie o przekroczeniu<small>Gdy prędkość GPS przekracza ograniczenie o więcej niż <span id="tolTxt">3</span> km/h</small></div><button id="overBtn" data-k="over">wł.</button></div>
+    <div class="tg"><div>Zapowiedź przystanków<small>Sygnał i komunikat głosowy przed następnym przystankiem</small></div><button data-k="stop">wł.</button></div>
+    <div class="tg"><div>Pierwsza zapowiedź przystanku</div><div class="chips" id="stopDChips"></div></div>
+    <div class="tg"><div>Przystanki SKM na linii 202<small>Gdańsk – Rumia: licz też przystanki SKM (Stocznia, Zaspa, Leszczynki, Cisowa…)</small></div><button data-k="skmStops">wł.</button></div>
     <div class="tg"><div>Obiekty na trasie<small>Stacje, przejazdy i semafory z OpenStreetMap</small></div><button id="poiBtn" data-k="poi">wł.</button></div>
     <h3 style="margin:14px 0 0;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">Wykaz – co pokazywać</h3>
     <div class="tg"><div>Tylko dla EZT/SZT<small>Ukryj pozycje tylko dla pociągów towarowych i dla klasy obciążenia D4</small></div><button data-f="ezt">wł.</button></div>
@@ -431,33 +573,35 @@ const BUILTIN = {"name":"Dodatek 2 IZ Gdynia, popr. 9","lines":{"9":[{"f":70.55,
 /* Linie do wyboru: przybliżone położenie stacji (km, lat, lon) – zapas, gdy brak danych OSM */
 const LINES={
  '202':{name:'202 Gdańsk Gł. – Słupsk',odd:'Gdańsk→Słupsk',even:'Słupsk→Gdańsk',kmMin:-1.5,kmMax:146,step:5,box:'54.25,16.7,54.7,18.8',anch:[
- [0.0,54.3556,18.6436,'Gdańsk Główny'],[3.7,54.3806,18.6061,'Gdańsk Wrzeszcz'],[8.0,54.4119,18.5634,'Gdańsk Oliwa'],
- [11.6,54.4415,18.5612,'Sopot'],[16.0,54.4810,18.5440,'Gdynia Orłowo'],[21.0,54.5206,18.5296,'Gdynia Główna'],
- [25.3,54.5428,18.4690,'Gdynia Chylonia'],[27.6,54.5534,18.4413,'Gdynia Cisowa'],[31.9,54.5706,18.3961,'Rumia'],
- [35.6,54.6040,18.3505,'Reda'],[43.3,54.6060,18.2370,'Wejherowo'],[54.5,54.5627,18.1046,'Luzino'],
- [60.5,54.5584,18.0340,'Strzebielino Morskie'],[66.5,54.5585,17.9416,'Godętowo'],[74.5,54.5560,17.8150,'Nowa Wieś Lęborska'],
- [78.8,54.5425,17.7495,'Lębork'],[87.8,54.5236,17.6237,'Pogorzelice'],[98.8,54.4920,17.4854,'Potęgowo'],
- [111.6,54.4943,17.2900,'Damnica'],[122.1,54.4875,17.1430,'Jezierzyce Słupskie'],[130.8,54.4630,17.0330,'Słupsk'],
+ [0,54.3556,18.6436,'Gdańsk Główny'],[4.18,54.3806,18.6061,'Gdańsk Wrzeszcz'],[8.03,54.4119,18.5634,'Gdańsk Oliwa'],
+ [11.66,54.4415,18.5612,'Sopot'],[15.71,54.4810,18.5440,'Gdynia Orłowo'],[20.99,54.5206,18.5296,'Gdynia Główna'],
+ [26.17,54.5428,18.4690,'Gdynia Chylonia'],[27.25,54.5534,18.4413,'Gdynia Cisowa'],[31.849,54.5706,18.3961,'Rumia'],
+ [35.536,54.6040,18.3505,'Reda'],[43.995,54.6060,18.2370,'Wejherowo'],[54.566,54.5627,18.1046,'Luzino'],
+ [59.411,54.5584,18.0340,'Strzebielino Morskie'],[70.508,54.5585,17.9416,'Godętowo'],[74.5,54.5560,17.8150,'– Nowa Wieś Lęborska'],
+ [79.745,54.5425,17.7495,'Lębork'],[87.81,54.5236,17.6237,'Pogorzelice'],[98.46,54.4920,17.4854,'Potęgowo'],
+ [112.65,54.4943,17.2900,'Damnica'],[122.25,54.4875,17.1430,'Jezierzyce Słupskie'],[131.17,54.4630,17.0330,'Słupsk'],
  [137.5,54.4790,16.9380,'Redzikowo'],[145.5,54.4900,16.8350,'gr. IZ Gdynia/Szczecin']]},
  '250':{name:'250 Gdańsk Gł. – Rumia (SKM)',odd:'Gdańsk→Rumia',even:'Rumia→Gdańsk',kmMin:-1.6,kmMax:33,step:2,box:'54.30,18.30,54.62,18.70',anch:[
- [-1.0,54.3477,18.6485,'Gdańsk Śródmieście'],[0.0,54.3556,18.6436,'Gdańsk Główny'],[2.5,54.3712,18.6205,'Gdańsk Politechnika'],
- [4.0,54.3806,18.6061,'Gdańsk Wrzeszcz'],[5.6,54.3929,18.5968,'Gdańsk Zaspa'],[7.0,54.4051,18.5806,'Gdańsk Przymorze'],
- [8.5,54.4119,18.5634,'Gdańsk Oliwa'],[9.6,54.4232,18.5601,'Gdańsk Żabianka'],[10.3,54.4299,18.5617,'Sopot Wyścigi'],
- [11.6,54.4415,18.5612,'Sopot'],[13.0,54.4552,18.5530,'Sopot Kamienny Potok'],[15.0,54.4810,18.5440,'Gdynia Orłowo'],
- [16.7,54.4948,18.5396,'Gdynia Redłowo'],[18.6,54.5096,18.5345,'Gdynia Wzgórze Św. Maksymiliana'],[20.9,54.5206,18.5296,'Gdynia Główna'],
- [22.3,54.5328,18.5195,'Gdynia Stocznia'],[23.8,54.5385,18.4996,'Gdynia Grabówek'],[25.0,54.5428,18.4850,'Gdynia Leszczynki'],
- [26.4,54.5462,18.4644,'Gdynia Chylonia'],[27.7,54.5534,18.4413,'Gdynia Cisowa'],[30.0,54.5642,18.4140,'Rumia Janowo'],[32.5,54.5706,18.3961,'Rumia']]}
+ [-1.013,54.3477,18.6485,'Gdańsk Śródmieście'],[0.08,54.3556,18.6436,'Gdańsk Główny'],[2.505,54.3712,18.6205,'Gdańsk Politechnika'],
+ [4.18,54.3806,18.6061,'Gdańsk Wrzeszcz'],[5.437,54.3929,18.5968,'Gdańsk Zaspa'],[7.0,54.4051,18.5806,'Gdańsk Przymorze'],
+ [8.031,54.4119,18.5634,'Gdańsk Oliwa'],[9.6,54.4232,18.5601,'Gdańsk Żabianka'],[10.528,54.4299,18.5617,'Sopot Wyścigi'],
+ [11.68,54.4415,18.5612,'Sopot'],[13.502,54.4552,18.5530,'Sopot Kamienny Potok'],[15.71,54.4810,18.5440,'Gdynia Orłowo'],
+ [17.557,54.4948,18.5396,'Gdynia Redłowo'],[19.37,54.5096,18.5345,'Gdynia Wzgórze Św. Maksymiliana'],[20.992,54.5206,18.5296,'Gdynia Główna'],
+ [22.3,54.5328,18.5195,'Gdynia Stocznia'],[23.643,54.5385,18.4996,'Gdynia Grabówek'],[25.012,54.5428,18.4850,'Gdynia Leszczynki'],
+ [26.172,54.5462,18.4644,'Gdynia Chylonia'],[27.246,54.5534,18.4413,'Gdynia Cisowa'],[30.262,54.5642,18.4140,'Rumia Janowo'],[32.5,54.5706,18.3961,'Rumia']]}
  ,'9':{name:'9 Iława – Malbork – Tczew – Gdańsk Gł.',odd:'Iława→Gdańsk',even:'Gdańsk→Iława',kmMin:205,kmMax:328,step:5,clip:1,box:'53.55,18.55,54.40,19.65',anch:[
- [208.8,53.5960,19.5680,'Iława Główna'],[221.0,53.6560,19.4420,'Rakowice'],[230.0,53.7190,19.3370,'Susz'],[236.0,53.7400,19.2700,'Redaki'],[243.5,53.7580,19.1990,'Prabuty'],
- [258.5,53.9190,19.0320,'Sztum'],[268.0,53.9560,19.0560,'Mleczewo'],[278.6,54.0360,19.0290,'Malbork'],[286.5,54.0600,18.9330,'Szymankowo'],[291.5,54.0760,18.8640,'Lisewo'],
- [298.6,54.0917,18.7766,'Tczew'],[304.0,54.1440,18.7230,'Miłobądz'],[309.5,54.1736,18.6977,'Pszczółki'],[313.0,54.2010,18.6680,'Skowarcz'],
- [318.3,54.2617,18.6366,'Pruszcz Gdański'],[321.8,54.3040,18.6560,'Gdańsk Lipce'],[323.6,54.3290,18.6300,'Gdańsk Orunia'],[326.0,54.3556,18.6436,'Gdańsk Główny']]}
+ [208.97,53.5960,19.5680,'Iława Główna'],[219.23,53.6560,19.4420,'Ząbrowo'],[232.42,53.7190,19.3370,'Susz'],[236,53.7400,19.2700,'– szlak Susz–Prabuty'],[242.29,53.7580,19.1990,'Prabuty'],
+ [258.5,53.9190,19.0320,'– Sztum'],[262.468,53.9560,19.0560,'Mleczewo'],[277.888,54.0360,19.0290,'Malbork'],[286.748,54.0600,18.9330,'Szymankowo'],[293.825,54.0760,18.8640,'Lisewo'],
+ [296.249,54.0917,18.7766,'Tczew'],[302.795,54.1440,18.7230,'Miłobądz'],[306.646,54.1736,18.6977,'Pszczółki'],[308.419,54.2010,18.6680,'Skowarcz'],
+ [317.123,54.2617,18.6366,'Pruszcz Gdański'],[322.056,54.3040,18.6560,'Gdańsk Lipce'],[324.538,54.3290,18.6300,'Gdańsk Orunia'],[327.741,54.3556,18.6436,'Gdańsk Główny']]}
  ,'131':{name:'131 Tczew – Laskowice Pom.',odd:'Laskowice→Tczew',even:'Tczew→Laskowice',kmMin:418,kmMax:499.5,step:5,clip:1,box:'53.45,18.35,54.12,18.85',anch:[
- [422.4,53.4947,18.4364,'Laskowice Pomorskie'],[436.0,53.5870,18.6200,'Warlubie'],[455.0,53.7360,18.6840,'Smętowo'],[462.0,53.7700,18.7300,'Morzeszczyn'],
- [480.0,53.9310,18.7020,'Pelplin'],[488.0,54.0007,18.7647,'Subkowy'],[498.6,54.0917,18.7766,'Tczew']]}
+ [422.552,53.4947,18.4364,'Laskowice Pomorskie'],[438.565,53.5884,18.6227,'Warlubie'],[457.25,53.7360,18.6840,'Smętowo'],[467.34,53.7700,18.7300,'Morzeszczyn'],
+ [477.619,53.9310,18.7020,'Pelplin'],[485.155,54.0007,18.7647,'Subkowy'],[497.919,54.0917,18.7766,'Tczew']]}
  ,'204':{name:'204 Malbork – Elbląg',odd:'Malbork→Elbląg',even:'Elbląg→Malbork',kmMin:-0.5,kmMax:30,step:2,clip:1,box:'54.00,18.98,54.22,19.48',anch:[
- [0.2,54.0360,19.0290,'Malbork'],[10.5,54.0599,19.2009,'Stare Pole'],[19.0,54.1050,19.3150,'Kmiecin'],[28.6,54.1664,19.4075,'Elbląg']]}
+ [0.25,54.0360,19.0290,'Malbork'],[10.995,54.0599,19.2009,'Stare Pole'],[19.0,54.1050,19.3150,'– Kmiecin'],[28.954,54.1510,19.4160,'Elbląg']]}
 };
+/* Pełne listy stacji i przystanków osobowych (km wg PLK/Wikipedia/Fotopolska; a = km przybliżony, skm = tylko pociągi SKM po torach linii 250) */
+const STOPS={"202":[[-1.013,"Gdańsk Śródmieście","skm"],[0,"Gdańsk Główny"],[1.07,"Gdańsk Stocznia","skm"],[2.5,"Gdańsk Politechnika","skm"],[4.18,"Gdańsk Wrzeszcz"],[5.44,"Gdańsk Zaspa","skm"],[6.97,"Gdańsk Przymorze-Uniwersytet","skm"],[8.03,"Gdańsk Oliwa"],[9.28,"Gdańsk Żabianka-AWFiS","skm"],[10.53,"Sopot Wyścigi","skm"],[11.66,"Sopot"],[13.5,"Sopot Kamienny Potok","skm"],[15.71,"Gdynia Orłowo"],[17.56,"Gdynia Redłowo","skm"],[19.37,"Gdynia Wzgórze Św. Maksymiliana","skm"],[20.99,"Gdynia Główna"],[21.83,"Gdynia Stocznia Uniwersytet Morski","skm"],[23.64,"Gdynia Grabówek","skm"],[25.01,"Gdynia Leszczynki","skm"],[26.17,"Gdynia Chylonia"],[27.25,"Gdynia Cisowa","skm"],[30.26,"Rumia Janowo","skm"],[31.849,"Rumia"],[35.536,"Reda"],[38.204,"Reda Pieleszewo"],[41.04,"Wejherowo Śmiechowo"],[42.893,"Wejherowo Nanice"],[43.995,"Wejherowo"],[48.608,"Gościcino Wejherowskie"],[54.566,"Luzino"],[59.411,"Strzebielino Morskie"],[63.653,"Bożepole Wielkie"],[70.508,"Godętowo"],[76.44,"Lębork Mosty"],[79.745,"Lębork"],[85.65,"Leśnice"],[87.81,"Pogorzelice"],[92.5,"Runowo Słupskie","a"],[98.46,"Potęgowo"],[103.0,"Głuszyno Pomorskie"],[105.99,"Strzyżyno Słupskie"],[109.3,"Łebień","a"],[112.65,"Damnica"],[122.25,"Jezierzyce Słupskie"],[126.5,"Siemianice","a"],[131.17,"Słupsk"],[139.58,"Reblino"],[144.37,"Sycewice"]],"250":[[-1.013,"Gdańsk Śródmieście"],[0.08,"Gdańsk Główny"],[1.074,"Gdańsk Stocznia"],[2.505,"Gdańsk Politechnika"],[4.18,"Gdańsk Wrzeszcz"],[5.437,"Gdańsk Zaspa"],[6.973,"Gdańsk Przymorze-Uniwersytet"],[8.031,"Gdańsk Oliwa"],[9.275,"Gdańsk Żabianka-AWFiS"],[10.528,"Sopot Wyścigi"],[11.68,"Sopot"],[13.502,"Sopot Kamienny Potok"],[15.71,"Gdynia Orłowo"],[17.557,"Gdynia Redłowo"],[19.37,"Gdynia Wzgórze Św. Maksymiliana"],[20.992,"Gdynia Główna"],[21.834,"Gdynia Stocznia Uniwersytet Morski"],[23.643,"Gdynia Grabówek"],[25.012,"Gdynia Leszczynki"],[26.172,"Gdynia Chylonia"],[27.246,"Gdynia Cisowa"],[30.262,"Rumia Janowo"],[32.5,"Rumia","a"]],"9":[[208.97,"Iława Główna"],[211.84,"Iława Miasto"],[219.23,"Ząbrowo"],[225.11,"Redaki"],[232.42,"Susz"],[242.29,"Prabuty"],[249.405,"Gdakowo"],[253.567,"Mikołajki Pomorskie"],[262.468,"Mleczewo"],[268.987,"Dąbrówka Malborska"],[272.39,"Gronajny"],[277.888,"Malbork"],[279.611,"Malbork Kałdowo"],[283.762,"Stogi Malborskie"],[286.748,"Szymankowo"],[293.825,"Lisewo"],[296.249,"Tczew"],[302.795,"Miłobądz"],[306.646,"Pszczółki"],[308.419,"Skowarcz"],[311.699,"Różyny"],[314.321,"Cieplewo"],[317.123,"Pruszcz Gdański"],[322.056,"Gdańsk Lipce"],[324.538,"Gdańsk Orunia"],[326.73,"Gdańsk Śródmieście","a"],[327.741,"Gdańsk Główny"]],"131":[[422.552,"Laskowice Pomorskie"],[438.565,"Warlubie"],[449.586,"Twarda Góra"],[457.25,"Smętowo"],[463.404,"Majewo"],[467.34,"Morzeszczyn"],[472.106,"Kulice Tczewskie"],[477.619,"Pelplin"],[485.155,"Subkowy"],[487.083,"Subkowy Centrum"],[492.077,"Czarlin"],[497.919,"Tczew"]],"204":[[0.25,"Malbork"],[5.04,"Królewo Malborskie"],[10.995,"Stare Pole"],[14.29,"Fiszewo"],[18.7,"Gronowo Elbląskie"],[28.954,"Elbląg"]]};
 let LINE='202'; try{const l=localStorage.getItem('line'); if(LINES[l]) LINE=l;}catch(e){}
 const WOS_KEY='wos-v2', ROZ_KEY='l202-roz';
 let WOS=BUILTIN;
@@ -838,8 +982,8 @@ function parseOsm(j){
   return {ms,ways,pois};
 }
 function setStatus(t,w){const s=document.getElementById('status');s.textContent=t;s.className=w?'warn':'';updChip(w);}
-function updChip(w){if(w!=null)updChip.w=w;const c=document.getElementById('lineChip');if(!c)return;let ex='';try{const to=WOS.valid&&parsePlDate(WOS.valid.to);if(to&&to-Date.now()<14*864e5)ex=' <span class="w">⚠ wykaz traci ważność</span>';}catch(e){}
-  c.innerHTML=`<b>Linia ${LINE}</b> · ${esc(wosName(WOS))} <svg class="ic"><use href="#i-chevron"/></svg>${updChip.w?' <span class="w">⚠ km przybliżone</span>':''}${ex}`;}
+function updChip(w){if(w!=null)updChip.w=w;const c=document.getElementById('lineChip');if(!c)return;let ex='';try{const to=WOS.valid&&parsePlDate(WOS.valid.to);if(to&&to-Date.now()<14*864e5)ex=' <span class="w">⚠ WOS ważny do dziś/wkrótce</span>';}catch(e){}
+  c.innerHTML=`<b>Linia ${LINE}</b> · ${esc(wosName(WOS))} <svg class="ic"><use href="#i-chevron"/></svg>${updChip.w?' <span class="w">⚠ km ≈</span>':''}${ex}`;}
 
 let geoTok=0;
 async function loadGeo(force){
@@ -871,7 +1015,7 @@ function applyGeo(d,src){
 /* ===== Stan jazdy ===== */
 let cur=null;          // {k, off, lat, lon, speed, acc}
 let autoDir=0, refKm=null, alerted=new Set(), follow=true, watchId=null, wake=null;
-const OPT={beep:true,voice:true,vib:true,over:true,poi:true,night:false,tol:3}; let muted=false;
+const OPT={beep:true,voice:true,vib:true,over:true,poi:true,night:false,tol:3,stop:true,stopD:1000,skmStops:true}; let muted=false;
 try{Object.assign(OPT,JSON.parse(localStorage.getItem('opts')||'{}'));}catch(e){}
 function saveOpt(){saveLS('opts',OPT);}
 const dirSel=document.getElementById('dirSel'), torSel=document.getElementById('torSel');
@@ -1041,11 +1185,44 @@ function poiZoom(){ if(!HASMAP||!poiLayer||!OPT.poi) return; const z=map.getZoom
   if(z>=11) poiLayer.addTo(map); else map.removeLayer(poiLayer);
   if(z>=14) sigLayer.addTo(map); else map.removeLayer(sigLayer); }
 if(HASMAP) map.on('zoomend',poiZoom);
+/* ===== Następny przystanek ===== */
+function stopsList(){
+  if(STOPS[LINE]) return STOPS[LINE].filter(s=>OPT.skmStops!==false||s[2]!=='skm').map(s=>({k:s[0],name:s[1],approx:s[2]==='a'?1:0}));
+  const st=POIS.filter(p=>p.t==='st'&&p.name);
+  if(st.length){ const m=new Map(); st.forEach(p=>{const o=m.get(p.name); if(!o||Math.abs(o.k-p.k)>1.5) m.set(p.name+(o?'#'+p.k.toFixed(1):''),{k:p.k,name:p.name});}); return [...m.values()]; }
+  return (LINES[LINE].anch||[]).filter(a=>!/^gr\.|–/.test(a[3])).map(a=>({k:a[0],name:a[3],approx:1}));
+}
+let stopAnn=new Set(), lastStopKey=null;
+function chime(){ if(!OPT.beep||muted) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  [[0,659],[0.28,523]].forEach(([t,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+    const a=actx.currentTime+t;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.32,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.9);o.start(a);o.stop(a+.95);}); }catch(e){} }
+const mSay=m=>m>=1?(Math.round(m*10)/10).toString().replace('.',',')+' kilometra':Math.round(m*1000/50)*50+' metrów';
+function renderStop(){
+  const el=document.getElementById('nstop');
+  if(!cur||cur.off>(mode==='osm'?300:3000)){el.hidden=true;return;}
+  const d=dir(), k=cur.k, list=stopsList();
+  let best=null;
+  list.forEach(s=>{const m=d>0?s.k-k:d<0?k-s.k:Math.abs(s.k-k); if(m<-0.05) return; if(!best||m<best.m) best={s,m:Math.max(0,m)};});
+  if(!best){el.hidden=true;return;}
+  const v=cur.kmh, eta=v&&v>3?Math.round(best.m/v*60):null;
+  el.hidden=false; el.classList.toggle('soon',best.m<=OPT.stopD/1000);
+  el.innerHTML=`<svg class="ic"><use href="#i-stacja"/></svg><div class="nm"><small>Następny przystanek${d?'':' (kierunek nieznany)'}</small><b>${esc(best.s.name)}</b></div>
+    <div class="ds">${fmtDist(best.m)}${best.s.approx?'*':''}<small>${eta!=null?(eta<1?'< 1 min':'ok. '+eta+' min'):'km '+fmtKm(best.s.k)}</small></div>
+    ${schIsStation(best.s.name)?`<button class="sb" data-sch="${esc(best.s.name)}"><svg class="ic"><use href="#i-schemat"/></svg>Schemat</button>`:''}`;
+  const sbb=el.querySelector('.sb'); if(sbb) sbb.onclick=e=>{e.stopPropagation(); openSch(sbb.dataset.sch);};
+  // zapowiedzi
+  const key=best.s.name+'@'+best.s.k.toFixed(2);
+  if(key!==lastStopKey){lastStopKey=key; stopAnn=new Set(); if(best.m<=OPT.stopD/1000) stopAnn.add('far');}
+  if(!OPT.stop||!d) return;
+  if(best.m<=OPT.stopD/1000&&best.m>0.4&&!stopAnn.has('far')){stopAnn.add('far');chime();vib([120,80,120]);say(`Za ${mSay(best.m)} przystanek ${best.s.name}`);}
+  if(best.m<=0.4&&!stopAnn.has('near')){stopAnn.add('near');stopAnn.add('far');chime();vib([200]);say(`Przystanek ${best.s.name}`);}
+}
+
 function renderPoi(){
   const el=document.getElementById('poi'); if(!OPT.poi||!cur||!POIS.length){el.innerHTML='';return;}
   const d=dir()||0, k=cur.k;
   const nxt=t=>{let best=null;POIS.forEach(p=>{if(p.t!==t)return;const m=d>0?p.k-k:d<0?k-p.k:Math.abs(p.k-k);if(m<-0.02)return;if(!best||m<best.m)best={p,m:Math.max(0,m)};});return best;};
-  const st=nxt('st'),lc=nxt('lc'),sg=nxt('sig');
+  const st=null,lc=nxt('lc'),sg=nxt('sig');
   el.innerHTML=[st&&`<span><svg class="ic"><use href="#i-stacja"/></svg>${esc(st.p.name||'stacja')} <b>${fmtDist(st.m)}</b></span>`,lc&&`<span><svg class="ic"><use href="#i-przejazd"/></svg>przejazd <b>${fmtDist(lc.m)}</b></span>`,sg&&`<span><svg class="ic"><use href="#i-semafor"/></svg>${esc(sg.p.ref||'semafor')} <b>${fmtDist(sg.m)}</b></span>`].filter(Boolean).join('');
 }
 
@@ -1071,7 +1248,7 @@ function update(lat,lon,speed,acc){
   if(acc){ if(!accCircle) accCircle=L.circle([lat,lon],{radius:acc,weight:1,color:'#2a7bf6',fillOpacity:.08}).addTo(map); else accCircle.setLatLng([lat,lon]).setRadius(acc);}
   if(follow){ if(map.getZoom()<14) map.setView([lat,lon],16,{animate:false}); else map.panTo([lat,lon],{animate:true,duration:.6,noMoveStart:true}); }
   }
-  renderNext(); renderPoi(); renderListSoon();
+  renderNext(); renderPoi(); renderStop(); renderListSoon();
 }
 let lastFix=null, listTimer=null;
 function renderListSoon(){ if($('listDlg').hidden) return; if(listTimer) return; listTimer=setTimeout(()=>{listTimer=null;renderList();},1500); }
@@ -1101,7 +1278,10 @@ function applyFilt(){
   vc.querySelectorAll('button').forEach(b=>b.onclick=()=>{FILT.vmax=+b.dataset.v;saveLS('wosfilt',FILT);applyFilt();refreshAll();});
 }
 document.querySelectorAll('.tg button[data-f]').forEach(b=>b.onclick=()=>{const k=b.dataset.f;FILT[k]=!FILT[k];saveLS('wosfilt',FILT);applyFilt();refreshAll();});
-function applyOpts(){
+function applyStopChips(){ const c=document.getElementById('stopDChips'); if(!c) return;
+  c.innerHTML=[500,1000,1500,2000].map(v=>`<button data-sd="${v}" class="${OPT.stopD===v?'on':''}">${v<1000?v+' m':(v/1000).toString().replace('.',',')+' km'}</button>`).join('');
+  c.querySelectorAll('button').forEach(b=>b.onclick=()=>{OPT.stopD=+b.dataset.sd;saveOpt();applyStopChips();});}
+function applyOpts(){ applyStopChips(); try{ if(VS.on) vRender(); }catch(e){}
   document.querySelectorAll('.tg button[data-k]').forEach(b=>{const on=!!OPT[b.dataset.k];b.classList.toggle('on',on);b.textContent=on?'wł.':'wył.';b.setAttribute('aria-pressed',on);});
   document.documentElement.classList.toggle('night',OPT.night);
   document.querySelector('meta[name=theme-color]').content=OPT.night?'#0b0807':'#14181d';
@@ -1109,7 +1289,7 @@ function applyOpts(){
   const mb=document.getElementById('muteBtn'); mb.innerHTML=`<svg class="ic"><use href="#i-${muted?'cisza':'glos'}"/></svg>`; mb.classList.toggle('muted',muted);
 }
 document.querySelectorAll('.tg button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;OPT[k]=!OPT[k];saveOpt();applyOpts();
-  if(k==='poi'){drawPois();renderPoi();} if(k==='voice'&&OPT.voice) say('Komunikaty głosowe włączone'); if(k==='over') renderNext();});
+  if(k==='poi'){drawPois();renderPoi();} if(k==='stop'&&OPT.stop){chime();say('Zapowiedzi przystanków włączone');} if(k==='voice'&&OPT.voice) say('Komunikaty głosowe włączone'); if(k==='over') renderNext(); if(k==='skmStops'){lastStopKey=null; try{renderStop();}catch(e){}}});
 document.getElementById('muteBtn').onclick=()=>{muted=!muted; if(muted&&window.speechSynthesis) speechSynthesis.cancel(); applyOpts();};
 applyOpts(); applyFilt();
 const followBtn=document.getElementById('followBtn');
@@ -1617,6 +1797,771 @@ function setupLine(){
   const n=WOS.notes&&WOS.notes[LINE], nb=document.getElementById('note');
   nb.hidden=!n; if(n) nb.innerHTML='<b>Uwaga linii '+LINE+':</b> '+esc(n);
 }
+/* ===== Schematy stacji (tory, tarcze, rozjazdy) ===== */
+// przystanki osobowe bez rozjazdów – lista domyślnie pokazuje tylko stacje
+const SCH_HALTS=new Set(['Gdańsk Śródmieście','Gdańsk Stocznia','Gdańsk Politechnika','Gdańsk Zaspa','Gdańsk Przymorze-Uniwersytet','Gdańsk Żabianka-AWFiS','Sopot Wyścigi','Sopot Kamienny Potok','Gdynia Redłowo','Gdynia Wzgórze Św. Maksymiliana','Gdynia Stocznia Uniwersytet Morski','Gdynia Grabówek','Gdynia Leszczynki','Rumia Janowo','Reda Pieleszewo','Wejherowo Śmiechowo','Wejherowo Nanice','Gościcino Wejherowskie','Lębork Mosty','Leśnice','Runowo Słupskie','Głuszyno Pomorskie','Strzyżyno Słupskie','Łebień','Siemianice','Reblino','Sycewice','Iława Miasto','Malbork Kałdowo','Lisewo','Miłobądz','Skowarcz','Różyny','Cieplewo','Gdańsk Lipce','Gdańsk Orunia','Majewo','Kulice Tczewskie','Subkowy Centrum','Czarlin','Królewo Malborskie','Fiszewo','Gdakowo','Mleczewo','Gronajny','Stogi Malborskie','Ząbrowo','Redaki','Dąbrówka Malborska']);
+const schIsStation=n=>!SCH_HALTS.has(n);
+const SEM='https://semaforek.kolej.org.pl/wiki/';
+// MD5 (MediaWiki trzyma pliki w images/x/xy/ wg md5 nazwy)
+function md5(str){const u=unescape(encodeURIComponent(str)),n=u.length,w=[];for(let i=0;i<n;i++)w[i>>2]|=u.charCodeAt(i)<<((i%4)*8);w[n>>2]|=0x80<<((n%4)*8);const L=(((n+8)>>6)+1)*16;w[L-2]=n*8;for(let i=0;i<L;i++)w[i]=w[i]|0;
+ const K=[],S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)|0;
+ let a0=0x67452301,b0=0xefcdab89|0,c0=0x98badcfe|0,d0=0x10325476;
+ for(let o=0;o<L;o+=16){let a=a0,b=b0,c=c0,d=d0;for(let i=0;i<64;i++){let f,g;const r=i>>4;
+  if(r===0){f=(b&c)|(~b&d);g=i;}else if(r===1){f=(d&b)|(~d&c);g=(5*i+1)%16;}else if(r===2){f=b^c^d;g=(3*i+5)%16;}else{f=c^(b|~d);g=(7*i)%16;}
+  const t=d;d=c;c=b;const x=(a+f+K[i]+w[o+g])|0,sh=S[r*4+(i%4)];b=(b+((x<<sh)|(x>>>(32-sh))))|0;a=t;}
+  a0=(a0+a)|0;b0=(b0+b)|0;c0=(c0+c)|0;d0=(d0+d)|0;}
+ return [a0,b0,c0,d0].map(v=>{let h='';for(let i=0;i<4;i++)h+=((v>>>(i*8))&255).toString(16).padStart(2,'0');return h;}).join('');}
+const semUrl=f=>{const h=md5(f);return SEM+'images/'+h[0]+'/'+h.slice(0,2)+'/'+encodeURIComponent(f).replace(/%2F/g,'/');};
+const ascii=t=>t.replace(/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g,c=>({ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z',Ą:'A',Ć:'C',Ę:'E',Ł:'L',Ń:'N',Ó:'O',Ś:'S',Ź:'Z',Ż:'Z'}[c]));
+function schCandidates(name,full){
+  const b=ascii(name).replace(/\s+/g,'_'), d=name.replace(/\s+/g,'_'), yr=new Date().getFullYear(), out=[];
+  const bases=[...new Set([b,b.replace(/-/g,'_'),d])];
+  bases.forEach(x=>out.push(x+'.png'));
+  if(full!==false){ for(let y=yr;y>=2012;y--) out.push(b+y+'.png'); [2,3].forEach(i=>out.push(b+i+'.png')); for(let y=yr;y>=2018;y--) out.push(b+'_'+y+'.png'); out.push(b+'.jpg',b+'.gif'); }
+  return [...new Set(out)].map(semUrl);
+}
+// pamięć: własne obrazy w IndexedDB, linki/notatki w localStorage
+let schDB=null;
+function schIdb(){return schDB||(schDB=new Promise((ok,no)=>{try{const r=indexedDB.open('mwos-sch',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}}));}
+async function schImgGet(n){try{const db=await schIdb();return await new Promise(ok=>{const q=db.transaction('img').objectStore('img').get(n);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}catch(e){return null;}}
+async function schImgPut(n,blob){const db=await schIdb();return new Promise(ok=>{const t=db.transaction('img','readwrite');blob?t.objectStore('img').put(blob,n):t.objectStore('img').delete(n);t.oncomplete=()=>ok();t.onerror=()=>ok();});}
+let SCHM={}; try{SCHM=JSON.parse(localStorage.getItem('sch-meta')||'{}');}catch(e){}
+const schMeta=n=>SCHM[n]||(SCHM[n]={});
+const schSave=()=>{try{localStorage.setItem('sch-meta',JSON.stringify(SCHM));}catch(e){}};
+function tryImg(url,ms=9000){return new Promise(ok=>{const im=new Image();let done=0;const fin=v=>{if(done)return;done=1;clearTimeout(t);ok(v);};const t=setTimeout(()=>fin(null),ms);im.onload=()=>fin(im.naturalWidth>20?url:null);im.onerror=()=>fin(null);im.src=url;});}
+async function schFind(name,force){
+  const m=schMeta(name);
+  if(m.url) return m.url;
+  if(m.auto&&!force) return m.auto;
+  if(!force&&m.miss&&Date.now()-m.miss<7*864e5) return null;
+  if(!navigator.onLine) return null;
+  for(const u of schCandidates(name,schIsStation(name))){ const r=await tryImg(u,7000); if(r){m.auto=r;delete m.miss;schSave();return r;} }
+  if(navigator.onLine){m.miss=Date.now();schSave();}
+  return null;
+}
+// stan przeglądarki
+let schStop=null, schToken=0, schReq=0, schObjUrl=null, schOnly=true;
+const SV={s:1,x:0,y:0,iw:1,ih:1,r:0};
+function schList(){return (STOPS[LINE]||[]).filter(x=>OPT.skmStops!==false||x[2]!=='skm').map(x=>({k:x[0],name:x[1]}));}
+function schBox(){const v=$$('schView');return {W:v.clientWidth,H:v.clientHeight};}
+function schEff(){return SV.r?{w:SV.ih,h:SV.iw}:{w:SV.iw,h:SV.ih};}
+function schApply(){const im=$$('schImg'),w=SV.iw*SV.s,h=SV.ih*SV.s;im.style.width=w+'px';im.style.height=h+'px';im.style.transform=`translate(${SV.x}px,${SV.y}px) translate(${SV.r?h:0}px,0) rotate(${SV.r}deg)`; schDraw(); if(VS.on) vRAF();}
+function schFitS(){const {W,H}=schBox(),e=schEff();return Math.min(W/e.w,H/e.h);}
+function schFit(){const {W,H}=schBox(),e=schEff();SV.s=schFitS();SV.x=(W-e.w*SV.s)/2;SV.y=(H-e.h*SV.s)/2;schApply();}
+function schZoomAt(f,px,py){const mn=schFitS()*0.8,mx=Math.max(8,schFitS()*12);const ns=Math.min(mx,Math.max(mn,SV.s*f));const k=ns/SV.s;SV.x=px-(px-SV.x)*k;SV.y=py-(py-SV.y)*k;SV.s=ns;schApply();}
+function schMsg(html){const m=$$('schMsg');if(html){m.innerHTML=html;m.hidden=false;}else m.hidden=true;}
+async function schShow(name){
+  if(schStop&&schStop!==name&&!$$('schDlg').hidden) schSaveView();
+  schStop=name; const tok=++schToken; const m=schMeta(name), list=schList(), it=list.find(x=>x.name===name);
+  $$('schName').textContent=name;
+  $$('schSub').textContent=(it?'km '+fmtKm(it.k)+' · ':'')+'linia '+LINE+(schIsStation(name)?'':' · przystanek osobowy');
+  const nt=$$('schNote'); nt.textContent=m.note||''; nt.hidden=!m.note;
+  const im=$$('schImg'); im.hidden=true; $$('schLbl').hidden=true; DRAW.sel=null;
+  if(VSCH[name]&&!m.img){ if(DRAW.on) schDrawMode(false); vStart(name); schMsg(null); schRenderPlans(); schDraw(); schFootLbl();
+    if(m.view) schRestore(m.view); else vDefaultView(); $$('schRot').classList.toggle('on',!!SV.r); vPanel(); vRender(); return; }
+  VS.on=false; $$('schVec').innerHTML=''; $$('schRoute').hidden=true; schFootLbl(); schDraw(); schRenderPlans();
+  schMsg('<b>Wczytuję schemat…</b>');
+  let src=null; await schIdxReady; const blob=(await schImgGet(name))||(await schImgGet('pre:'+name)); if(tok!==schToken) return;
+  if(blob){ if(schObjUrl) URL.revokeObjectURL(schObjUrl); schObjUrl=URL.createObjectURL(blob); src=schObjUrl; }
+  else if(m.url) src=m.url;
+  else if(SCHIDX[name]) src='schematy/'+encodeURIComponent(SCHIDX[name].file);
+  else src=await schFind(name); if(tok!==schToken) return;
+  if(!src){ schMsg(`<b>${esc(name)}</b>${schIsStation(name)?'Nie znalazłem schematu w Semaforku'+(navigator.onLine?'':' (brak internetu)')+'.':'To przystanek osobowy – zwykle bez rozjazdów.'}<br>Dodaj własny: <u>Notatka / zmień</u> → zdjęcie, zrzut ekranu albo link.`); return; }
+  im.onload=()=>{ if(tok!==schToken) return; SV.iw=im.naturalWidth; SV.ih=im.naturalHeight; SV.r=OPT.schRot!==false&&SV.iw>SV.ih*1.3&&schBox().H>schBox().W?90:0; $$('schRot').classList.toggle('on',!!SV.r); im.hidden=false; schMsg(null); if(m.view){ schRestore(m.view); $$('schRot').classList.toggle('on',!!SV.r);} else schFit(); };
+  im.onerror=()=>{ if(tok!==schToken) return; if(SCHIDX[name]&&src.startsWith('schematy/')){ delete SCHIDX[name]; schShow(name); return; } if(m.auto===src){delete m.auto;schSave();} schMsg(`<b>${esc(name)}</b>Nie udało się wczytać obrazka${navigator.onLine?'':' – brak internetu'}.`); };
+  im.src=src;
+}
+// wgrane schematy (folder schematy/ w repozytorium, uzupełniany przez GitHub Actions)
+let SCHIDX={};
+const schIdxReady=(location.protocol.startsWith('http')?fetch('schematy/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){try{localStorage.setItem('sch-idx',JSON.stringify(j));}catch(e){} return j;} throw 0; }).catch(()=>{try{return JSON.parse(localStorage.getItem('sch-idx')||'{}');}catch(e){return {};}}):Promise.resolve({}))
+  .then(j=>{SCHIDX=j||{}; schDlInfo(); return SCHIDX;});
+let SCHDL={}; try{SCHDL=JSON.parse(localStorage.getItem('sch-dl')||'{}');}catch(e){}
+function schDlInfo(){ const el=$$('schDlInfo'); if(!el) return; const n=Object.keys(SCHIDX).length, have=Object.keys(SCHIDX).filter(k=>SCHDL[k]===SCHIDX[k].ts).length;
+  const b=$$('schDlAll');
+  if(!n){ el.textContent=location.protocol.startsWith('http')?'Brak wgranych schematów na stronie – schematy wczytują się z Semaforka.':'Plik otwarty lokalnie – wgrane schematy działają na stronie GitHub.'; b.hidden=true; return; }
+  b.hidden=false; const mb=Math.round(Object.values(SCHIDX).reduce((a,x)=>a+(x.size||0),0)/1048576);
+  el.textContent=`Wgranych schematów: ${n} (ok. ${mb} MB). W telefonie zapisane: ${have}/${n}${have<n?' – zapisz, żeby działały bez zasięgu.':' ✓ działa bez internetu.'}`; }
+$$('schDlAll').onclick=async()=>{ const b=$$('schDlAll'); if(b.disabled) return; b.disabled=true;
+  try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+  const keys=Object.keys(SCHIDX).filter(k=>SCHDL[k]!==SCHIDX[k].ts); let i=0, bad=0;
+  for(const k of keys){ i++; b.textContent=`Zapisuję ${i}/${keys.length}…`;
+    try{ const r=await fetch('schematy/'+encodeURIComponent(SCHIDX[k].file)); if(!r.ok) throw 0; await schImgPut('pre:'+k,await r.blob()); SCHDL[k]=SCHIDX[k].ts; }catch(e){bad++;}
+    if(i%5===0) try{localStorage.setItem('sch-dl',JSON.stringify(SCHDL));}catch(e){} }
+  try{localStorage.setItem('sch-dl',JSON.stringify(SCHDL));}catch(e){}
+  b.disabled=false; b.textContent=bad?`Gotowe – ${bad} nie udało się, spróbuj ponownie`:'⬇ Zapisz wszystkie schematy w telefonie'; schDlInfo(); schRenderList(); };
+/* ===== Manewry: podświetlanie torów, tarcz i rozjazdów na schemacie ===== */
+const SCOL={y:'#F5C518',g:'#22C55E',r:'#EF4444',b:'#3B82F6',v:'#A855F7'};
+const DRAW={on:false,tool:'line',c:'y',sel:null};
+function schPlans(){ const m=schMeta(schStop); return m.plans||(m.plans=[]); }
+function schPlan(create){ if(!schStop) return null; const m=schMeta(schStop), ps=schPlans(); let pl=ps.find(p=>p.id===m.plan);
+  if(!pl&&ps.length&&!create) pl=null;
+  if(!pl&&create){ pl=ps.find(p=>p.id===m.plan)||{id:Date.now().toString(36),name:'Manewr '+(ps.length+1),items:[]}; if(!ps.includes(pl)) ps.push(pl); m.plan=pl.id; m.hide=false; schRenderPlans(); }
+  return pl; }
+function i2s(px,py){ if(SV.r){const h=SV.ih*SV.s; return [SV.x+h-py*SV.s, SV.y+px*SV.s];} return [SV.x+px*SV.s,SV.y+py*SV.s]; }
+function s2i(X,Y){ if(SV.r){const h=SV.ih*SV.s; return [(Y-SV.y)/SV.s,(SV.x+h-X)/SV.s];} return [(X-SV.x)/SV.s,(Y-SV.y)/SV.s]; }
+function schDraw(){ const svg=$$('schOv'); if(!svg) return; if(VS.on){svg.innerHTML='';return;} const m=schStop?schMeta(schStop):{}; const pl=schPlan();
+  if($$('schImg').hidden||!pl||m.hide){ svg.innerHTML=''; return; }
+  const out=[];
+  pl.items.forEach(it=>{ const col=SCOL[it.c]||SCOL.y, sel=it===DRAW.sel;
+    if(it.t==='line'){ const pts=it.pts.map(q=>i2s(q[0],q[1])); const d=pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+      if(sel) out.push(`<polyline points="${d}" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`);
+      out.push(`<polyline points="${d}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`);
+      const a=pts[pts.length-1], b=pts[Math.max(0,pts.length-3)], ang=Math.atan2(a[1]-b[1],a[0]-b[0]);
+      const ar=[[a[0]+Math.cos(ang)*12,a[1]+Math.sin(ang)*12],[a[0]+Math.cos(ang+2.4)*12,a[1]+Math.sin(ang+2.4)*12],[a[0]+Math.cos(ang-2.4)*12,a[1]+Math.sin(ang-2.4)*12]];
+      out.push(`<polygon points="${ar.map(q=>q.join(',')).join(' ')}" fill="${col}" stroke="#111" stroke-width="1.5"/>`);
+      const s0=pts[0]; out.push(`<circle cx="${s0[0]}" cy="${s0[1]}" r="12" fill="${col}" stroke="#111" stroke-width="2"/><text x="${s0[0]}" y="${s0[1]+4.5}" text-anchor="middle" style="stroke:none;fill:#111">${it.step}</text>`);
+      if(it.label) out.push(`<text x="${s0[0]+17}" y="${s0[1]-12}" fill="#111">${esc(it.label)}</text>`);
+    } else { const [X,Y]=i2s(it.x,it.y);
+      const shape=it.t==='sig'?`<circle cx="${X}" cy="${Y}" r="${sel?15:12}" fill="${col}" stroke="${sel?'#fff':'#111'}" stroke-width="${sel?4:2.5}"/><circle cx="${X}" cy="${Y}" r="4" fill="#111"/>`
+        :`<rect x="${X-11}" y="${Y-11}" width="22" height="22" transform="rotate(45 ${X} ${Y})" fill="${col}" stroke="${sel?'#fff':'#111'}" stroke-width="${sel?4:2.5}"/>`;
+      out.push(shape);
+      if(it.label){ const w=it.label.length*8+14, W=schBox().W, lx=X+16+w>W-66?X-16-w:X+16; out.push(`<rect x="${lx}" y="${Y-13}" width="${w}" height="26" rx="7" fill="#111" opacity=".85"/><text x="${lx+7}" y="${Y+5}" style="stroke:none;fill:${col}">${esc(it.label)}</text>`); }
+    } });
+  svg.innerHTML=out.join(''); }
+function schHit(X,Y){ const pl=schPlan(); if(!pl||schMeta(schStop).hide) return null; let best=null,bd=1e9;
+  pl.items.forEach(it=>{ let d;
+    if(it.t==='line'){ const pts=it.pts.map(q=>i2s(q[0],q[1])); d=Math.hypot(pts[0][0]-X,pts[0][1]-Y)-6;
+      for(let i=1;i<pts.length;i++){ const [x1,y1]=pts[i-1],[x2,y2]=pts[i],dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((X-x1)*dx+(Y-y1)*dy)/L)); d=Math.min(d,Math.hypot(x1+t*dx-X,y1+t*dy-Y)); } }
+    else { const [sx,sy]=i2s(it.x,it.y); d=Math.hypot(sx-X,sy-Y)-6; }
+    if(d<bd){bd=d;best=it;} });
+  return bd<20?best:null; }
+const SCH_QK={sig:['stój','uwaga','Tm','Ms2 na wjazd','Ms1 – ruszać'],sw:['na wprost','na bok','zwrotnica ręczna','uwaga'],line:['z toru','na tor','odstawić','podczepić']};
+function schSelect(it,isNew){ DRAW.sel=it; schDraw(); const L=$$('schLbl'); L.hidden=false; const inp=$$('schLblIn');
+  inp.placeholder=it.t==='sig'?'Tarcza, np. Tm12 – stój':it.t==='sw'?'Rozjazd, np. 35 – na bok':'Opis jazdy, np. z toru 3 na tor 7';
+  inp.value=it.label||''; L.dataset.new=isNew?1:'';
+  $$('schLblQk').innerHTML=(SCH_QK[it.t]||[]).map(q=>`<button>${esc(q)}</button>`).join('');
+  $$('schLblQk').querySelectorAll('button').forEach(b=>b.onclick=()=>{inp.value=(inp.value?inp.value.trim()+' ':'')+b.textContent;inp.focus();});
+  if(DRAW.on) setTimeout(()=>inp.focus(),50); }
+function schLblClose(){ $$('schLbl').hidden=true; DRAW.sel=null; schDraw(); }
+let schFlashT; function schFlash(it){ DRAW.sel=it; schDraw(); clearTimeout(schFlashT); schFlashT=setTimeout(()=>{DRAW.sel=null;schDraw();},1500); if(it.label) say(it.label); }
+function schRenderPlans(){ const el=$$('schPlans'); if(!el) return; if(!schStop||VS.on){el.innerHTML='';return;}
+  const m=schMeta(schStop), ps=m.plans||[];
+  let h=ps.map(p=>`<button data-p="${p.id}" class="${p.id===m.plan?(m.hide?'on off':'on'):''}">${esc(p.name)}</button>`).join('');
+  if(DRAW.on) h+=`<button data-p="+">+ nowy</button>`;
+  if(DRAW.on&&!ps.length) h+=`<small>1 palec – rysuj, 2 palce – przesuń</small>`;
+  el.innerHTML=h;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const id=b.dataset.p;
+    if(id==='+'){ const pl={id:Date.now().toString(36),name:'Manewr '+(ps.length+1),items:[]}; ps.push(pl); m.plans=ps; m.plan=pl.id; m.hide=false; schSave(); schRenderPlans(); schDraw(); schPlanName(pl); return; }
+    if(id===m.plan){ if(DRAW.on) schPlanName(ps.find(p=>p.id===id)); else { m.hide=!m.hide; schSave(); schRenderPlans(); schDraw(); } return; }
+    m.plan=id; m.hide=false; schSave(); schRenderPlans(); schDraw(); }); }
+function schPlanName(pl){ DRAW.sel={t:'plan',pl}; const L=$$('schLbl'); L.hidden=false; const inp=$$('schLblIn'); inp.placeholder='Nazwa planu, np. Odstawienie na tor 7'; inp.value=pl.name; $$('schLblQk').innerHTML=''; setTimeout(()=>{inp.focus();inp.select();},50); }
+function schDrawMode(on){ DRAW.on=on; $$('schFoot').hidden=on; $$('schDrawBar').hidden=!on; $$('schColors').hidden=!on; if(!on) schLblClose();
+  if(on&&schStop){ const m=schMeta(schStop); if(m.hide){m.hide=false;schSave();} }
+  $$('schDrawBar').querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===DRAW.tool));
+  $$('schColors').innerHTML=Object.entries(SCOL).map(([k,c])=>`<button data-c="${k}" class="${k===DRAW.c?'on':''}" style="background:${c}" aria-label="kolor"></button>`).join('');
+  $$('schColors').querySelectorAll('button').forEach(b=>b.onclick=()=>{ DRAW.c=b.dataset.c; if(DRAW.sel&&DRAW.sel.t!=='plan'){DRAW.sel.c=DRAW.c;schSave();schDraw();} schDrawMode(true); });
+  schRenderPlans(); schDraw(); }
+$$('schDrawBtn').onclick=()=>{ if(schStop&&VSCH[schStop]){ const m=schMeta(schStop); if(VS.on){ schSaveView(); m.img=1; delete m.view; } else { m.img=0; delete m.view; } schSave(); schShow(schStop); return; } if($$('schImg').hidden){ schMsg('<b>Najpierw potrzebny schemat</b>Dodaj go w „Notatka” albo wybierz inną stację.'); return; } schDrawMode(true); };
+$$('schDrawDone').onclick=()=>{ schSave(); schDrawMode(false); };
+$$('schDrawBar').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{ DRAW.tool=b.dataset.tool; schLblClose(); schDrawMode(true); });
+$$('schUndo').onclick=()=>{ const pl=schPlan(); if(pl&&pl.items.length){ pl.items.pop(); schSave(); schLblClose(); } };
+$$('schLblOk').onclick=()=>{ const it=DRAW.sel, v=$$('schLblIn').value.trim(); if(it){ if(it.t==='plan'){ if(v) it.pl.name=v; schRenderPlans(); } else it.label=v; schSave(); } schLblClose(); };
+$$('schLblIn').onkeydown=e=>{ if(e.key==='Enter') $$('schLblOk').click(); };
+$$('schLblDel').onclick=()=>{ const it=DRAW.sel; if(!it) return; const m=schMeta(schStop);
+  if(it.t==='plan'){ m.plans=(m.plans||[]).filter(p=>p!==it.pl); m.plan=m.plans.length?m.plans[m.plans.length-1].id:undefined; schRenderPlans(); }
+  else { const pl=schPlan(); if(pl) pl.items=pl.items.filter(i=>i!==it); }
+  schSave(); schLblClose(); };
+/* ===== Schematy wektorowe: przebiegi manewrowe od tarczy do tarczy ===== */
+const VSCH={
+'Smętowo':{ox:650,oy:150,w:6800,h:580,src:'Semaforek, A. Karwat, stan XI 2025',
+ n:{L1:[700,645],s1:[1300,645],s7:[1825,645],s25:[3240,645],s43:[5655,645],s47:[6355,645],s48:[6415,645],R1:[7400,645],
+    L2:[700,608],s2:[1415,608],s3:[1510,608],s6:[1700,608],s24:[3240,608],s44:[5655,608],s45:[6160,608],s46:[6230,608],s49:[6550,608],R2:[7400,608],
+    E20:[1458,572],s4:[1620,572],s5:[1700,572],E18:[1561,537],s8:[1897,462],E17:[2535,215],s9:[2030,462],s10:[2110,462],s11:[2135,437],s13:[2275,391],
+    s35:[4405,452],s37:[4439,413],s38:[4520,452],s41:[4629,489],s42:[4737,523],E13:[4905,452],E238:[6800,640]},
+ e:[['1a','L1','s1','1',1],['1b','s1','s7','1',1],['1c','s7','s25','1',1,[],2900],['1d','s25','s43','1',1,[],4400],['1e','s43','s47','1',1],['1f','s47','s48','1',1],['1g','s48','R1','1',1,[],7000],
+    ['2a','L2','s2','2',1],['2b','s2','s3','2',1],['2c','s3','s6','2',1],['2d','s6','s24','2',1,[],2900],['2e','s24','s44','2',1,[],4400],['2f','s44','s45','2',1],['2g','s45','s46','2',1],['2h','s46','s49','2',1],['2i','s49','R2','2',1,[],7000],
+    ['x12','s1','s2'],['x34','s3','s4','',1],['x67','s6','s7'],['x4647','s46','s47'],['x4849','s48','s49'],
+    ['t20','E20','s4','20'],['x45','s4','s5','',1],['t3','s5','s42','3',0,[[2400,572],[2900,524]],3600],['x59','s5','s9','',1],
+    ['t18','E18','s8','18',0,[[1700,520],[1850,475]],1700],['t17','s8','E17','17',0,[],2300],['h89','s8','s9'],['h910','s9','s10','',1],
+    ['t5','s10','s35','5',0,[[2900,452]],3600],['t4','s10','s41','4',1,[[2150,480],[2250,500],[2900,500],[3240,488]],3600],
+    ['d911','s9','s11'],['d1113','s11','s13'],['t11','s13','s37','11',0,[[2575,290],[2900,200],[3100,178],[3950,175],[4150,200],[4300,330]],3600],
+    ['t6','s11','s35','6',0,[[2160,435],[2900,405],[3950,404],[4200,410]],3600],['t7','s13','s37','7',0,[[2310,380],[2900,368],[3950,368],[4250,380]],3600],
+    ['d3738','s37','s38'],['t5r','s35','s38','5'],['t13','s38','E13','13',0,[],4800],['d3841','s38','s41'],['d4142','s41','s42'],
+    ['t4r','s41','E238','4',1,[[5000,489],[5300,470],[5600,410],[5750,320],[5900,298],[6300,320],[6600,430],[6765,595]],5300],
+    ['t103','s42','s45','103',0,[[4800,524],[5100,524],[5250,537],[5640,537],[5750,572],[6050,572]],5345],
+    ['t32','s24','s44','32',0,[[3300,580],[3420,572],[5450,572]],3600],['t31','s25','s43','31',0,[[3300,670],[3420,681],[5450,681]],3600]],
+ sw:{1:['s1','1a','1b','x12'],2:['s2','2b','2a','x12'],3:['s3','2b','2c','x34'],4:['s4','x45','t20','x34'],5:['s5','x45','t3','x59'],6:['s6','2c','2d','x67'],7:['s7','1c','1b','x67'],
+    8:['s8','t18','t17','h89'],10:['s10','h910','t5','t4'],11:['s11','d911','d1113','t6'],13:['s13','d1113','t11','t7'],24:['s24','2d','2e','t32'],25:['s25','1c','1d','t31'],
+    35:['s35','t5r','t5','t6'],37:['s37','d3738','t11','t7'],42:['s42','t103','t3','d4142'],43:['s43','1e','1d','t31'],44:['s44','2f','2e','t32'],45:['s45','2g','2f','t103'],
+    46:['s46','2g','2h','x4647'],47:['s47','1f','1e','x4647'],48:['s48','1f','1g','x4849'],49:['s49','2i','2h','x4849']},
+ dks:{9:['s9','h89','x59','h910','d911'],38:['s38','t5r','d3738','t13','d3841'],41:['s41','t4','d3841','t4r','d4142']},
+ sig:[['A','1a',897,'R','s'],['A2','2a',897,'R','s'],['Tm1','t20',1480,'R','m'],['C','2d',2025,'L','s'],['D','t3',2145,'L','s'],['E','t4',2320,'L','s'],['F','t5',2320,'L','s'],
+    ['G','t6',2395,'L','s'],['H','t7',2450,'L','s'],['J','t11',2575,'L','s'],['K','t31',3420,'L','s'],['L','t32',3420,'L','s'],['Sz1c','1d',3430,'L','z'],
+    ['M','t11',4065,'R','s'],['N','t7',4095,'R','s'],['O','t6',4095,'R','s'],['P','t5',4095,'R','s'],['R','t4',4230,'R','s'],['S','t3',4230,'R','s'],
+    ['U','t4r',5140,'L','s'],['T','t103',5205,'L','s'],['W','t103',5540,'R','s'],['V','t32',5400,'R','s'],['Sz2b','2e',5400,'R','z'],['X','1d',5400,'R','s'],['Y','t31',5400,'R','s'],
+    ['Z','2i',7237,'L','s'],['Z1','1g',7237,'L','s']],
+ plat:[[2420,655,3215,690,'Peron 1'],[2420,540,3215,598,'Peron 2'],[2780,458,3215,482,'Peron 3']],
+ dirs:[['L1','← Twarda Góra (tor 1)'],['L2','← Twarda Góra (tor 2)'],['R1','Morzeszczyn (tor 1) →'],['R2','Morzeszczyn (tor 2) →'],['E238','Opalenie Tczewskie (238) →'],['E20','kozioł'],['E18','kozioł'],['E17','rampa'],['E13','kozioł']]}
+,
+'Bożepole Wielkie':{ox:0,oy:30,w:3910,h:170,src:'Semaforek',
+ n:{L:[0,175],s1:[1216,97],s3:[1321,97],s13:[2800,97],s14:[2901,97],R:[3900,97],E12:[1202,59],s2:[1329,59],s11:[2696,59],E22:[2792,59],
+    E13:[1307,126],s4:[1404,126],s10:[1841,126],s12:[2787,118],E23:[2884,120],E5:[2324,161]},
+ e:[['1a','L','s1','',1,[[400,140],[800,100]]],['1b','s1','s3','1',1],['1c','s3','s13','1',1,[],2050],['1d','s13','s14','1',1],['1e','s14','R','',1],
+    ['t12','E12','s2','12'],['d12','s1','s2'],['t2','s2','s11','2',0,[],2050],['t22','s11','E22','22'],['c1113','s11','s13','',0,[[2740,70]]],
+    ['t13','E13','s4','13'],['d34','s3','s4'],['t3','s4','s10','3',0,[],1600],['t3b','s10','s12','3',0,[[2700,126]],2050],['t23','s12','E23','23'],['d1214','s12','s14'],['t5','s10','E5','5',0,[[1900,150],[1980,161]],2050]],
+ sw:{1:['s1','1a','1b','d12'],2:['s2','t2','t12','d12'],3:['s3','1b','1c','d34'],4:['s4','t3','t13','d34'],10:['s10','t3','t3b','t5'],11:['s11','t2','t22','c1113'],12:['s12','t3b','t23','d1214'],13:['s13','1d','1c','c1113'],14:['s14','1e','1d','d1214']},
+ dks:{},
+ sig:[['A','1a',540,'R','s'],['Tm1','1a',855,'R','m'],['D','t2',1526,'L','s'],['C','1c',1526,'L','s'],['B','t3',1526,'L','s'],['Tm5','t3',1793,'R','m'],['Tm7','t3b',1926,'L','m'],['Tm6','t5',1921,'R','m'],
+    ['E','t2',2582,'R','s'],['F','1c',2582,'R','s'],['G','t3b',2690,'R','s'],['Tm11','1e',3108,'L','m'],['K','1e',3356,'L','s']],
+ plat:[[2160,103,2586,124,'Peron 2'],[2230,138,2696,150,'Peron 1']],
+ dirs:[['L','← Strzebielino Morskie'],['R','Godętowo / Lębork →'],['E12','kozioł'],['E22','kozioł'],['E13','kozioł'],['E23','kozioł'],['E5','rampa']]}
+,
+'Damnica':{ox:0,oy:100,w:4480,h:170,src:'Semaforek',
+ n:{L:[0,189],s5:[1277,163],s6:[1377,163],s7:[1464,163],s12:[2944,163],s14:[3318,163],R:[4470,163],
+    E7:[720,219],s1:[1023,219],s3:[1175,188],s8:[1570,188],s11:[2232,200],s9:[2039,256],E9a:[2238,253]},
+ e:[['1a','L','s5','',1,[[650,186],[1000,172]]],['1b','s5','s6','1',1],['1c','s6','s7','1',1],['1d','s7','s12','1',1,[],1900],['1e','s12','s14','1',1],['1f','s14','R','',1],
+    ['t7','E7','s1','7',0,[],850],['c13','s1','s3','',0,[[1100,200]]],['t3a','s3','s8','3'],['t3b','s8','s11','3',0,[],1900],['t3c','s11','s14','3',0,[[2900,200],[3150,200],[3250,180]],3000],
+    ['d35','s3','s5'],['t2','s6','s12','2',0,[[1430,140],[1500,136],[2740,136],[2850,150]],1900],['x78','s7','s8'],
+    ['t9','s1','s9','9',0,[[1300,219],[1500,250],[1600,256]],1800],['t9a','s9','E9a','',0,[]],['d911','s9','s11']],
+ sw:{1:['s1','t7','t9','c13'],'3e':['s3','c13','t3a','d35'],'5e':['s5','1b','1a','d35'],'6e':['s6','1b','1c','t2'],'7e':['s7','1c','1d','x78'],'8e':['s8','t3b','t3a','x78'],
+    9:['s9','t9','t9a','d911'],11:['s11','t3c','t3b','d911'],12:['s12','1e','1d','t2'],14:['s14','1f','1e','t3c']},
+ dks:{},
+ sig:[['A','1a',750,'R','s'],['D','t2',1570,'L','s'],['B','1d',1680,'L','s'],['C','t3b',1660,'L','s'],['E','t2',2748,'R','s'],['G','1d',2748,'R','s'],['F','t3c',2818,'R','s'],['H','1f',3637,'L','s']],
+ plat:[[2255,171,2742,194,'Peron 2'],[2250,207,2740,213,'Peron 1']],
+ dirs:[['L','← Potęgowo / Lębork'],['R','Jezierzyce Słupskie / Słupsk →'],['E7','kozioł'],['E9a','rampa']]}
+,
+'Godętowo':{ox:0,oy:0,w:3390,h:800,ys:1.2,src:'Semaforek',
+ n:{L:[0,688],s1:[1038,688],s2:[1120,688],s11:[2412,576],s12:[2505,528],R:[3388,10],E12:[1104,661],s4:[1224,661],s9:[2306,568],E22:[2412,545],
+    E13:[1044,727],s3:[1164,727],s5:[1460,727],s10:[2408,594],E23:[2542,555],E15:[1460,756],s6:[1563,756],E5:[1906,750]},
+ e:[['1a','L','s1','',1],['1b','s1','s2','1',1],['1c','s2','s11','1',1,[[1900,686],[2150,660],[2350,600]],1900],['1d','s11','s12','1',1],['1e','s12','R','',1,[[2800,400],[3100,170]]],
+    ['d13','s1','s3'],['t13','E13','s3','13'],['d24','s2','s4'],['t12','E12','s4','12'],['t2','s4','s9','2',0,[[1900,661],[2150,635],[2250,590]],1900],['t22','s9','E22','22'],['d911','s9','s11'],
+    ['t3a','s3','s5','3'],['t3','s5','s10','3',0,[[1900,716],[2150,690],[2350,620]],1900],['t23','s10','E23','23'],['d1012','s10','s12'],
+    ['d56','s5','s6'],['t15','E15','s6','15'],['t5','s6','E5','5',0,[],1800]],
+ sw:{1:['s1','1a','1b','d13'],2:['s2','1b','1c','d24'],3:['s3','t3a','t13','d13'],4:['s4','t2','t12','d24'],'5r':['s5','t3a','t3','d56'],'6r':['s6','t5','t15','d56'],
+    9:['s9','t2','t22','d911'],10:['s10','t3','t23','d1012'],11:['s11','1d','1c','d911'],12:['s12','1e','1d','d1012']},
+ dks:{},
+ sig:[['A','1a',766,'R','s'],['D','t2',1350,'L','s'],['C','1c',1350,'L','s'],['B','t3',1350,'L','s'],['G','t2',2250,'R','s'],['H','1c',2270,'R','s'],['J','t3',2270,'R','s'],['K','1e',2771,'L','s']],
+ plat:[[1330,695,1700,718,'Peron']],
+ dirs:[['L','← Bożepole Wielkie'],['R','Lębork →'],['E12','kozioł'],['E13','kozioł'],['E22','kozioł'],['E23','kozioł'],['E15','kozioł'],['E5','rampa']]}
+,
+'Luzino':{ox:0,oy:80,w:1570,h:370,ys:2,src:'Semaforek (P. Okrzesik)',
+ n:{L:[20,121],s1:[289,121],s9:[1294,259],R:[1560,440],E13:[279,147],s2:[365,147],s3:[506,147],s7:[945,147],s8:[1225,245],E23:[1287,277],
+    E15:[479,172],s4:[581,172],s5:[817,172],s6:[871,172],E25:[958,172],E7:[640,280]},
+ e:[['1a','L','s1','',1],['1b','s1','s9','1',1,[[1000,124],[1100,140],[1200,175]],700],['1c','s9','R','',1,[[1400,340]]],
+    ['d12','s1','s2'],['t13','E13','s2','13'],['t3a','s2','s3','3'],['t3','s3','s7','3',0,[],700],['t3b','s7','s8','3',0,[[1050,165],[1150,210]]],
+    ['d34','s3','s4'],['t15','E15','s4','15'],['t5a','s4','s5','5',0,[],700],['t5b','s5','s6','5'],['t25','s6','E25','25'],['t7','E7','s5','7',0,[[699,228],[770,180]]],['d67','s6','s7'],
+    ['t23','s8','E23','23'],['d89','s8','s9']],
+ sw:{1:['s1','1a','1b','d12'],2:['s2','t3a','t13','d12'],3:['s3','t3a','t3','d34'],4:['s4','t5a','t15','d34'],5:['s5','t5b','t5a','t7'],6:['s6','t5b','t25','d67'],7:['s7','t3b','t3','d67'],8:['s8','t3b','t23','d89'],9:['s9','1c','1b','d89']},
+ dks:{},
+ sig:[['A','1a',81,'R','s'],['C','1b',463,'L','s'],['B','t3',463,'L','s'],['H','1b',1199,'R','s'],['I','t3b',1181,'R','s'],['K','1c',1501,'L','s']],
+ plat:[[470,100,880,112,'Peron 1'],[470,126,880,140,'Peron 2']],
+ dirs:[['L','← Gościcino / Wejherowo'],['R','Strzebielino Morskie →'],['E13','kozioł'],['E15','kozioł'],['E25','kozioł'],['E7','tor 7'],['E23','kozioł']]}
+,
+'Mikołajki Pomorskie':{ox:0,oy:30,w:4100,h:780,ys:1,src:'Semaforek',
+ n:{L2:[0,57],s2:[980,302],s4:[1082,302],s5:[1142,302],s22:[2620,460],s23:[2697,475],s24:[2752,488],R2:[4100,760],
+    L1:[0,85],s1:[980,330],s3:[1082,330],s13:[1776,330],s21:[2598,480],s25:[2846,535],R1:[4100,790],
+    E3:[1412,360],s26:[1688,360],E23:[1854,360],E5:[1269,388],sb25:[1617,388],E25:[1705,388]},
+ e:[['2a','L2','s2','2',1,[[425,170],[850,297]],600],['2b','s2','s4','2',1],['2c','s4','s5','2',1],['2d','s5','s22','2',1,[[1800,302],[2100,320],[2300,350],[2580,445]],1900],['2e','s22','s23','2',1],['2f','s23','s24','2',1],['2g','s24','R2','2',1,[[3200,600],[3700,700]],3400],
+    ['1a','L1','s1','1',1,[[425,200],[850,327]],600],['1b','s1','s3','1',1],['1c','s3','s13','1',1],['1d','s13','s21','1',1,[[2100,350],[2300,385]],1900],['1e','s21','s25','1',1],['1f','s25','R1','1',1,[[3200,630],[3700,735]],3400],
+    ['x23','s2','s3'],['x14','s1','s4'],['t4','s5','s22','4',0,[[1250,262],[1350,255],[1800,258],[2100,285],[2400,350],[2580,440]],1900],
+    ['t3','E3','s26','3'],['t23','s26','E23','23'],['t5','E5','sb25','5',0,[],1450],['t25','sb25','E25','25'],['d2526','sb25','s26'],['d2613','s26','s13'],['x2123','s21','s23'],['x2425','s24','s25']],
+ sw:{2:['s2','2a','2b','x23'],1:['s1','1a','1b','x14'],3:['s3','1c','1b','x23'],4:['s4','2c','2b','x14'],5:['s5','2c','2d','t4'],13:['s13','1d','1c','d2613'],'25b':['sb25','t5','t25','d2526'],
+    22:['s22','2e','2d','t4'],21:['s21','1e','1d','x2123'],23:['s23','2f','2e','x2123'],24:['s24','2f','2g','x2425'],25:['s25','1f','1e','x2425']},
+ dks:{26:['s26','t3','d2526','t23','d2613']},
+ sig:[['A2','2a',609,'R','s'],['B','1a',609,'R','s'],['Tm1','2a',933,'R','m'],['Tm2','1a',933,'R','m'],['E','t4',1341,'L','s'],['D','2d',1341,'L','s'],
+    ['G','2d',2234,'R','s'],['J','1d',2212,'R','s'],['Tm11','2g',2818,'L','m'],['Tm12','1f',2868,'R','m'],['L','2g',3028,'L','s'],['K','1f',3028,'L','s']],
+ plat:[[1230,270,1530,295,'Peron 2'],[990,337,1300,345,'Peron 1']],
+ dirs:[['L2','← Prabuty (tor 2)'],['L1','← Prabuty (tor 1)'],['R2','Mleczewo / Malbork (tor 2) →'],['R1','Mleczewo / Malbork (tor 1) →'],['E3','kozioł'],['E23','kozioł'],['E5','ładownia'],['E25','kozioł']]}
+,
+'Morzeszczyn':{ox:0,oy:90,w:4500,h:230,src:'Semaforek',
+ n:{L2:[20,169],s2:[1112,169],s3:[1162,169],s5:[1269,169],s16:[2771,169],s21:[3112,169],s26:[3505,169],R2:[4480,169],
+    L1:[20,198],s1:[1012,198],s6:[1372,198],s7:[1437,198],s22:[3216,198],s24:[3310,198],s25:[3414,198],R1:[4480,198],
+    E14:[720,141],s4:[1259,141],s14:[2610,141],s15:[2687,141],E24:[2794,141],s13:[2524,114],E26:[3006,114],
+    E13:[1400,226],s8:[1540,226],s9:[1619,226],s23:[3158,245],R3:[4480,300]},
+ e:[['2a','L2','s2','2',1,[],500],['2b','s2','s3','2',1],['2c','s3','s5','2',1],['2d','s5','s16','2',1,[],2000],['2e','s16','s21','2',1],['2f','s21','s26','2',1],['2g','s26','R2','2',1,[],4200],
+    ['1a','L1','s1','1',1,[],500],['1b','s1','s6','1',1],['1c','s6','s7','1',1],['1d','s7','s22','1',1,[],2000],['1e','s22','s24','1',1],['1f','s24','s25','1',1],['1g','s25','R1','1',1,[],4200],
+    ['x12','s1','s2'],['d34','s3','s4'],['t14','E14','s4','14',0,[],800],['t4a','s4','s14','4',0,[],2000],['t4b','s14','s15','4'],['t24','s15','E24','24'],
+    ['t6a','s4','s13','6',0,[[1330,120],[1400,114]],2000],['t26','s13','E26','26',0,[],2850],['x1314','s13','s14'],['x1516','s15','s16'],['x56','s5','s6'],['x78','s7','s8'],
+    ['t13','E13','s8','13',0,[],1460],['t3a','s8','s9','3',1],['t3','s9','s23','3',1,[[2400,226],[2600,245]],2000],['t5','s9','s23','5',0,[[1700,254],[2500,255],[2900,272],[3050,265]],2000],
+    ['t3r','s23','R3','',1,[[3700,240],[4000,270]]],['d2324','s23','s24'],['x2122','s21','s22'],['x2526','s25','s26']],
+ sw:{1:['s1','1a','1b','x12'],2:['s2','2b','2a','x12'],3:['s3','2b','2c','d34'],5:['s5','2c','2d','x56'],6:['s6','1c','1b','x56'],7:['s7','1c','1d','x78'],8:['s8','t3a','t13','x78'],
+    9:['s9','t3a','t3','t5'],13:['s13','t6a','t26','x1314'],14:['s14','t4b','t4a','x1314'],15:['s15','t4b','t24','x1516'],16:['s16','2e','2d','x1516'],21:['s21','2e','2f','x2122'],
+    22:['s22','1e','1d','x2122'],24:['s24','1f','1e','d2324'],25:['s25','1f','1g','x2526'],26:['s26','2g','2f','x2526']},
+ dks:{4:['s4','t14','d34','t4a','t6a'],23:['s23','t3','t5','t3r','d2324']},
+ sig:[['A','2a',625,'R','s'],['B','1a',625,'R','s'],['Tm1','1a',981,'R','m'],['Tm2','2b',1131,'R','m'],['Tm3','t14',1156,'R','m'],['Tm4','1b',1169,'L','m'],['Tm5','t6a',1385,'L','m'],['Tm6','1c',1394,'R','m'],['Tm7','t3a',1600,'R','m'],
+    ['H','t4a',1475,'L','s'],['G','2d',1475,'L','s'],['F','1d',1665,'L','s'],['E','t3',1777,'L','s'],['D','t5',1777,'L','s'],
+    ['Tm22','t6a',2500,'R','m'],['Tm23','t4a',2545,'R','m'],['L','t4a',2597,'R','s'],['M','2d',2597,'R','s'],['Tm24','t4b',2647,'L','m'],['Tm25','2e',2810,'L','m'],
+    ['N','1d',3037,'R','s'],['O','t3',2989,'R','s'],['P','t5',2989,'R','s'],['Tm26','2e',3080,'R','m'],['Tm27','t3r',3242,'L','m'],['Tm28','1f',3340,'L','m'],['Tm29','2f',3430,'R','m'],['Tm30','2g',3541,'L','m'],
+    ['U','2g',3864,'L','s'],['T','1g',3864,'L','s'],['S','t3r',3781,'L','s']],
+ plat:[[2500,206,3020,240,'Peron 2'],[2810,154,3500,164,'Peron 1']],
+ dirs:[['L1','← Smętowo (tor 1)'],['L2','← Smętowo (tor 2)'],['R1','Pelplin (tor 1) →'],['R2','Pelplin (tor 2) →'],['R3','Gniew (244) →'],['E14','kozioł'],['E24','kozioł'],['E26','kozioł'],['E13','kozioł']]}
+,
+'Gdańsk Oliwa':{ox:0,oy:60,w:3510,h:760,ys:1.2,src:'Semaforek',
+ n:{W2:[0,740],R2:[3510,99],W1:[0,775],R1:[3510,127],W501:[0,808],s52:[1309,271],s53:[1360,262],R501:[3510,156],W502:[40,816],s51:[1197,323],s54:[1487,268],R502:[3510,184]},
+ e:[['2','W2','R2','2',1,[[100,680],[500,406],[900,273],[1100,247],[1500,167],[1700,127],[2000,99]],2200],
+    ['1','W1','R1','1',1,[[100,713],[500,432],[900,304],[1100,276],[1500,196],[1700,163],[2000,156],[2500,150],[3000,132]],2200],
+    ['a501','W501','s52','501',1,[[100,746],[500,465],[900,335],[1100,312]],800],['b501','s52','s53','501',1],['c501','s53','R501','501',1,[[1500,234],[1700,197],[2000,184],[2600,184],[3000,160]],2200],
+    ['a502','W502','s51','502',1,[[100,780],[500,498],[900,386],[1100,343]],800],['b502','s51','s54','502',1,[[1300,303]]],['c502','s54','R502','502',1,[[1500,265],[1700,242],[2000,241],[2600,241],[3000,190]],2200],
+    ['x5152','s51','s52'],['x5354','s53','s54']],
+ sw:{51:['s51','a502','b502','x5152'],52:['s52','b501','a501','x5152'],53:['s53','b501','c501','x5354'],54:['s54','c502','b502','x5354']},
+ dks:{},
+ sig:[['P','a501',870,'R','s'],['R','a502',935,'R','s'],['T','c501',1944,'L','s'],['S','c502',1944,'L','s']],
+ plat:[[2020,106,2900,148,'Peron 1'],[2260,192,2900,233,'Peron 2 (SKM)']],
+ dirs:[['W2','← Gdańsk Wrzeszcz (tor 2)'],['W1','← Gdańsk Wrzeszcz (tor 1)'],['W501','← Przymorze (SKM 501)'],['W502','← Przymorze (SKM 502)'],['R2','Sopot (tor 2) →'],['R1','Sopot (tor 1) →'],['R501','Żabianka (SKM 501) →'],['R502','Żabianka (SKM 502) →']]}
+,
+'Gdynia Orłowo':{ox:150,oy:240,w:4260,h:300,ys:2,src:'Semaforek',
+ n:{W2:[200,265],s1:[1129,416],s5:[1449,405],s6:[1491,400],s26:[3101,391],s28:[3177,391],s30:[3216,391],R2:[4396,422],
+    W1:[200,300],s2:[1234,447],s3:[1318,447],s4:[1424,447],s22:[2905,418],s25:[2997,418],s29:[3314,418],R1:[4396,450],
+    s7:[1584,365],E14:[1422,374],s8:[1657,337],s9:[1745,306],s13:[2499,306],s24:[3019,362],s27:[3074,362],E24:[3462,362],
+    s14:[2483,334],s17:[2718,334],s23:[2926,334],E26:[3374,295],s15:[2581,306],s16:[2625,306],E18:[3095,306],
+    W502:[200,350],s52:[2734,486],s53:[2783,483],R502:[4396,479],W501:[200,385],s51:[2642,525],s54:[2878,502],R501:[4396,507]},
+ e:[['2a','W2','s1','2',1,[[600,350],[1000,418]],700],['2b','s1','s5','2',1],['2c','s5','s6','2',1],['2d','s6','s26','2',1,[[1600,398],[1700,391]],2300],['2e','s26','s28','2',1],['2f','s28','s30','2',1],['2g','s30','R2','2',1,[[4000,407]],3900],
+    ['1a','W1','s2','1',1,[[600,386],[1000,447]],700],['1b','s2','s3','1',1],['1c','s3','s4','1',1],['1d','s4','s22','1',1,[[2600,439],[2800,422]],2300],['1e','s22','s25','1',1],['1f','s25','s29','1',1],['1g','s29','R1','1',1,[[4000,435]],3900],
+    ['x12','s1','s2'],['x35','s3','s5'],['d67','s6','s7'],['t14','E14','s7','14'],['d78','s7','s8'],['d89','s8','s9'],
+    ['t4a','s7','s24','4',0,[[1700,362]],2300],['t4b','s24','s27','4'],['t24','s27','E24','24'],
+    ['t6a','s8','s14','6',0,[[1700,334]],2300],['t6b','s14','s17','16'],['t6c','s17','s23','16'],['t26','s23','E26','26',0,[[3200,320]]],
+    ['t8a','s9','s13','8',0,[[1800,306]],2300],['t8b','s13','s15','18'],['t8c','s15','s16','18'],['t18','s16','E18','18',0,[],2900],
+    ['t10','s9','s13','10',0,[[1800,285],[1950,270],[2200,279],[2400,295]],2100],
+    ['x1415','s14','s15'],['x1617','s16','s17'],['d2324','s23','s24'],['x2728','s27','s28'],['x2526','s25','s26'],['x3029','s30','s29'],
+    ['t3','s4','s22','3',0,[[1500,476],[2600,469],[2750,460],[2850,430]],2300],
+    ['a502','W502','s52','502',1,[[600,441],[1000,526],[1400,525],[2000,504],[2300,504]],2300],['b502','s52','s53','502',1],['c502','s53','R502','502',1,[[2900,471],[3400,448],[4000,464]],3600],
+    ['a501','W501','s51','501',1,[[600,470],[1000,554],[1400,556],[2300,557]],2300],['b501','s51','s54','501',1],['c501','s54','R501','501',1,[[3100,483],[3400,476],[4000,492]],3600],
+    ['x5152','s51','s52'],['x5354','s53','s54']],
+ sw:{1:['s1','2a','2b','x12'],2:['s2','1b','1a','x12'],3:['s3','1b','1c','x35'],5:['s5','2c','2b','x35'],6:['s6','2c','2d','d67'],4:['s4','1c','1d','t3'],
+    8:['s8','d78','d89','t6a'],9:['s9','d89','t10','t8a'],13:['s13','t8b','t8a','t10'],14:['s14','t6b','t6a','x1415'],15:['s15','t8c','t8b','x1415'],16:['s16','t8c','t18','x1617'],17:['s17','t6c','t6b','x1617'],
+    23:['s23','t6c','t26','d2324'],24:['s24','t4b','t4a','d2324'],27:['s27','t4b','t24','x2728'],22:['s22','1e','1d','t3'],25:['s25','1e','1f','x2526'],26:['s26','2e','2d','x2526'],
+    28:['s28','2f','2e','x2728'],30:['s30','2f','2g','x3029'],29:['s29','1g','1f','x3029'],51:['s51','a501','b501','x5152'],52:['s52','b502','a502','x5152'],53:['s53','b502','c502','x5354'],54:['s54','c501','b501','x5354']},
+ dks:{7:['s7','t14','d67','t4a','d78']},
+ sig:[['A','2a',573,'R','s'],['B','1a',580,'R','s'],['D','1d',1630,'L','s'],['C','t3',1630,'L','s'],['F','t4a',1760,'L','s'],['E','2d',1760,'L','s'],
+    ['P','a502',2380,'R','s'],['R','a501',2380,'R','s'],['J','1d',2600,'R','s'],['K','t3',2650,'R','s'],['G','t4a',2904,'R','s'],['H','2d',2904,'R','s'],['Tm3','t4a',2899,'L','m'],
+    ['Tm4','t24',3210,'L','m'],['Tm5','1g',3358,'L','m'],['T','c502',3309,'L','s'],['Szn501','c501',3290,'L','z'],['M','2g',3593,'L','s'],['Szn1','1g',3593,'L','z']],
+ plat:[[2010,398,2430,438,'Peron 2'],[2000,510,2420,548,'Peron 1']],
+ dirs:[['W2','← Gdynia Gł. (tor 2)'],['W1','← Gdynia Gł. (tor 1)'],['W502','← Gdynia Redłowo (SKM)'],['W501','← (SKM 501)'],['R2','Sopot (tor 2) →'],['R1','Sopot (tor 1) →'],['R502','Sopot Kam. Potok (SKM) →'],['R501','(SKM 501) →'],
+   ['E14','kozioł'],['E24','kozioł'],['E26','bocznica Nordon'],['E18','kozioł']]}
+,
+'Pelplin':{ox:400,oy:10,w:4550,h:540,src:'Semaforek',
+ n:{L2:[440,265],s1:[1086,124],s3:[1455,123],s29:[3710,133],s30:[3920,133],R2:[4900,133],
+    L1:[440,320],s2:[1234,161],s4:[1393,161],s27:[3542,161],s28:[3603,161],s31:[4022,161],R1:[4900,161],
+    Ecu:[1300,25],E13:[1371,190],s5:[1508,190],s6:[1567,190],s26:[3450,190],E23:[4040,190],
+    s7:[1645,212],s8:[1664,219],s25:[3368,218],s9:[1750,247],s24:[2757,247],s10:[1834,275],s23:[2670,275],s22:[2583,303],
+    E31:[1540,275],s12:[1800,330],E33:[1580,333],s11:[1815,336],s14:[1934,379],s21:[2357,379],s20:[2270,407],
+    E50:[1775,492],E201:[2000,535],s201:[2209,422]},
+ e:[['2a','L2','s1','2',1,[[700,200],[900,150]]],['2b','s1','s3','2',1],['2c','s3','s29','2',1,[[2250,123],[2550,133]],2700],['2d','s29','s30','2',1],['2e','s30','R2','2',1,[],4500],
+    ['1a','L1','s2','1',1,[[700,250],[900,195],[1100,165]]],['1b','s2','s4','1',1],['1c','s4','s27','1',1,[],2700],['1d','s27','s28','1',1],['1e','s28','s31','1',1],['1f','s31','R1','1',1,[],4500],
+    ['x12','s1','s2'],['cuk','s3','Ecu','',0,[[1380,90]]],['x45','s4','s5'],['t13','E13','s5','13',0,[],1430],['t3a','s5','s6','3'],['t3','s6','s26','3',0,[],2200],['t23','s26','E23','23',0,[],3800],
+    ['d67','s6','s7'],['d78','s7','s8'],['t5','s8','s25','5',0,[],2200],['d89','s8','s9'],['d910','s9','s10'],
+    ['t7a','s9','s24','7',0,[],2200],['t7b','s24','s25','7',0,[[3270,247],[3300,240],[3340,226]]],
+    ['t9','s10','s23','9',0,[],2200],['t11','s10','s22','11',0,[[1900,295],[1960,303]],2200],
+    ['st712','s7','s12'],['t31','E31','s12','31',0,[[1620,276],[1700,290],[1760,315]],1600],['d1211','s12','s11'],['t33','E33','s11','33',0,[],1680],
+    ['d1114','s11','s14'],['t17','s14','s21','17',0,[],2150],['t19','s14','s20','19',0,[[2000,400],[2050,407]],2150],
+    ['t50','E50','s201','50',0,[[1900,460],[2050,445],[2160,445]],2050],['t201','E201','s201','201',0,[[2100,500],[2170,450]],2090],
+    ['g20','s201','s20'],['g21','s20','s21'],['g22','s21','s22'],['g23','s22','s23'],['g24','s23','s24'],
+    ['d2526','s25','s26'],['d2627','s26','s27'],['x2829','s28','s29'],['x3031','s30','s31']],
+ sw:{1:['s1','2a','2b','x12'],2:['s2','1b','1a','x12'],3:['s3','2c','2b','cuk'],4:['s4','1b','1c','x45'],5:['s5','t3a','t13','x45'],6:['s6','t3a','t3','d67'],
+    7:['s7','d67','d78','st712'],8:['s8','d78','d89','t5'],9:['s9','d89','d910','t7a'],10:['s10','d910','t11','t9'],12:['s12','d1211','t31','st712'],11:['s11','d1114','d1211','t33'],
+    14:['s14','d1114','t19','t17'],201:['s201','g20','t50','t201'],20:['s20','g21','g20','t19'],21:['s21','g22','g21','t17'],22:['s22','g23','g22','t11'],23:['s23','g24','g23','t9'],
+    24:['s24','t7b','t7a','g24'],'25e':['s25','d2526','t5','t7b'],'27e':['s27','1d','1c','d2627'],'28e':['s28','1d','1e','x2829'],'29e':['s29','2d','2c','x2829'],'30e':['s30','2d','2e','x3031'],'31e':['s31','1f','1e','x3031']},
+ dks:{'26e':['s26','t3','d2526','t23','d2627']},
+ sig:[['A2','2a',445,'R','s'],['A','1a',466,'R','s'],['D','2c',1491,'L','s'],['D1','1c',1578,'L','s'],['C','t3',1839,'L','s'],['B','t5',1839,'L','s'],
+    ['G2','2c',3101,'R','s'],['G','1c',3101,'R','s'],['H','t3',3204,'R','s'],['J','t5',3204,'R','s'],['K','2e',4332,'L','s'],['K1','1f',4332,'L','s']],
+ plat:[[1490,106,2070,118,'Peron 1'],[1590,131,2070,154,'Peron 2']],
+ dirs:[['L1','← Morzeszczyn (tor 1)'],['L2','← Morzeszczyn (tor 2)'],['R1','Subkowy (tor 1) →'],['R2','Subkowy (tor 2) →'],['Ecu','cukrownia'],['E50','Cukrownia Pelplin'],['E201','bocznica'],['E13','rampa'],['E31','kozioł'],['E33','garaż'],['E23','kozioł']]}
+,
+'Pogorzelice':{ox:0,oy:0,w:3564,h:520,ys:1.6,src:'Semaforek',
+ n:{L:[0,505],s1:[717,325],s12:[2695,142],R:[3560,20],s5:[1228,168],s6:[1390,78],s10:[2345,101],E6:[1847,38]},
+ e:[['1a','L','s1','',1,[[300,420]]],['1b','s1','s12','1',1,[[1000,250],[1600,147],[2300,142]],1900],['1c','s12','R','',1,[[3100,80]]],
+    ['t2a','s1','s5','2',0,[[800,295],[900,270],[1100,200]]],['t2','s5','s10','2',0,[[1600,111],[2300,101]],1900],['t2b','s10','s12','2',0,[[2600,110]]],
+    ['c56','s5','s6','',0,[[1300,120]]],['t4','s6','s10','4',0,[[1600,68],[2300,68]],1900],['t6','s6','E6','6',0,[[1450,50],[1550,40]],1700]],
+ sw:{1:['s1','1a','1b','t2a'],5:['s5','t2a','t2','c56'],'6r':['s6','c56','t4','t6'],10:['s10','t2b','t2','t4'],12:['s12','1c','1b','t2b']},
+ dks:{},
+ sig:[['A','1a',498,'R','s'],['Tm1','1a',668,'R','m'],['Tm2','t2a',849,'L','m'],['B','1b',969,'L','s'],['Tm3','t2a',1190,'L','m'],['C','t2',1340,'L','s'],['D','t4',1537,'L','s'],
+    ['E','t4',2157,'R','s'],['F','t2',2157,'R','s'],['G','1b',2324,'R','s'],['Tm11','t2b',2400,'L','m'],['Tm12','t2b',2527,'L','m'],['Tm13','1c',2775,'L','m'],['H','1c',2962,'L','s']],
+ plat:[[1650,76,2060,94,'Peron 1'],[1650,118,2060,136,'Peron 2']],
+ dirs:[['L','← Lębork'],['R','Potęgowo / Słupsk →'],['E6','kozioł']]}
+,
+'Potęgowo':{ox:0,oy:40,w:4680,h:190,src:'Semaforek',
+ n:{L:[0,190],s1:[1243,172],s8:[1670,176],s15:[3416,176],s16:[3481,176],R:[4670,176],E6:[850,100],s2:[1328,108],s4:[1450,108],E4:[2567,103],E10:[2280,61],s5:[1424,137]},
+ e:[['1a','L','s1','',1,[[500,183],[1000,175]]],['1b','s1','s8','1',1],['1c','s8','s15','1',1,[],2200],['1d','s15','s16','1',1],['1e','s16','R','',1],
+    ['t6','E6','s2','6',0,[[1000,106]],1000],['t4a','s2','s4','4'],['t4','s4','E4','4',0,[],2200],['t10','s4','E10','10',0,[[1550,80],[1650,63]],2000],['d25','s2','s5'],['c15','s1','s5','',0,[[1300,150],[1380,138]]],
+    ['t2','s5','s16','2',0,[[2900,137],[3250,140],[3380,165]],2200],['t3','s8','s15','3',0,[[1750,204],[3200,204],[3350,190]],2200]],
+ sw:{'1e':['s1','1a','1b','c15'],2:['s2','t6','t4a','d25'],4:['s4','t4a','t4','t10'],5:['s5','t2','d25','c15'],'8e':['s8','1b','1c','t3'],'15e':['s15','1d','1c','t3'],'16e':['s16','1e','1d','t2']},
+ dks:{},
+ sig:[['A','1a',715,'R','s'],['D','t2',1770,'L','s'],['C','1c',1730,'L','s'],['B','t3',1830,'L','s'],['E','t2',3264,'R','s'],['F','1c',3170,'R','s'],['G','t3',3135,'R','s'],['H','1e',4003,'L','s']],
+ plat:[[2640,103,3170,133,'Peron 1'],[2640,145,3170,170,'Peron 2']],
+ dirs:[['L','← Pogorzelice / Lębork'],['R','Damnica / Słupsk →'],['E6','kozioł'],['E4','rampa'],['E10','droga ładunkowa']]}
+,
+'Reda':{ox:0,oy:20,w:4860,h:1120,ys:1,src:'Semaforek',
+ n:{W2:[0,936],W1:[0,965],s1:[979,965],s2:[1087,935],s3:[1136,934],s4:[1212,932],s5:[1260,965],s6:[1315,965],s7:[1417,993],s8:[1468,993],s9:[1640,1045],
+    ET:[1080,1075],s16:[2154,1050],E27:[2455,1050],s18:[2324,992],E108:[2147,827],E106:[2147,856],s19:[2606,840],E109:[2850,838],s20:[2701,871],
+    s24:[2777,900],s21:[2895,896],s23:[3035,935],s22:[3027,964],s25:[3118,927],s27:[3233,882],s28:[3171,925],s29:[3274,950],E11:[3002,990],s31:[3427,940],
+    R2:[4560,60],R1:[4580,70],RH:[4858,419]},
+ e:[['2a','W2','s2','2',1,[],500],['2b','s2','s3','2',1],['2c','s3','s4','2',1],['2d','s4','s24','2',1,[[1450,926],[2300,914],[2600,908]],1900],['2e','s24','s21','2',1],['2f','s21','s27','2',1],['2g','s27','R2','2',1,[[3500,828],[3800,711],[4100,520],[4400,250]]],
+    ['1a','W1','s1','1',1,[],500],['1b','s1','s5','1',1],['1c','s5','s6','1',1],['1d','s6','s23','1',1,[[2300,965],[2700,955],[2950,942]],1900],['1e','s23','s25','1',1],['1f','s25','s28','1',1],['1g','s28','R1','1',1,[[3250,919],[3500,862],[3800,740],[4100,550],[4400,280]]],
+    ['x12','s1','s2'],['x35','s3','s5'],['t4','s4','s20','4',0,[[1300,905],[1450,889],[2300,886],[2600,878]],1900],['x67','s6','s7'],['t51','ET','s7','51',0,[[1250,1030],[1350,1000]]],
+    ['t3a','s7','s8','3',1],['t3','s8','s18','3',1,[],1900],['t3b','s18','s22','3',1,[[2700,986],[2950,970]],2600],['t3c','s22','s29','3',1],['t3d','s29','s31','3',1,[[3350,945]]],['tH','s31','RH','',1,[[3500,909],[3800,820],[4100,720],[4300,690]]],
+    ['c89','s8','s9','',0,[[1520,1020],[1600,1040]]],['t9','s9','s16','9',0,[[1700,1072],[2050,1072],[2120,1060]],1850],['t7','s9','s16','7',0,[[1700,1050]],1850],['t27','s16','E27','27'],['d1618','s16','s18'],
+    ['t108','E108','s19','108',0,[[2450,827],[2560,833]],2250],['t106','E106','s19','106',0,[[2560,856]],2250],['t109','s19','E109','109'],['d1920','s19','s20'],['d2024','s20','s24'],
+    ['x2123','s21','s23'],['d2225','s22','s25'],['d2527','s25','s27'],['x2829','s28','s29'],['t11','E11','s31','11',0,[[3250,1000],[3350,975]],3100]],
+ sw:{1:['s1','1a','1b','x12'],2:['s2','2b','2a','x12'],3:['s3','2b','2c','x35'],4:['s4','2c','2d','t4'],5:['s5','1c','1b','x35'],6:['s6','1c','1d','x67'],7:['s7','t3a','t51','x67'],8:['s8','t3a','t3','c89'],
+    9:['s9','c89','t9','t7'],18:['s18','t3b','t3','d1618'],20:['s20','d2024','t4','d1920'],24:['s24','2e','2d','d2024'],21:['s21','2e','2f','x2123'],23:['s23','1e','1d','x2123'],
+    22:['s22','t3b','t3c','d2225'],27:['s27','2g','2f','d2527'],28:['s28','1f','1g','x2829'],29:['s29','t3d','t3c','x2829'],31:['s31','tH','t3d','t11']},
+ dks:{16:['s16','t7','t9','t27','d1618'],19:['s19','t106','t108','t109','d1920'],25:['s25','1e','d2225','1f','d2527']},
+ sig:[['Szn2','2a',680,'R','z'],['A','1a',680,'R','s'],['E','t4',1427,'L','s'],['D','2d',1555,'L','s'],['C1','1d',1661,'L','s'],['C','t3',1661,'L','s'],
+    ['K4','t4',2594,'R','s'],['K2','2d',2678,'R','s'],['L','1d',2744,'R','s'],['M','t3c',3040,'R','s'],['P','t11',3266,'R','s'],
+    ['S','2g',3845,'L','s'],['Sz1','1g',3845,'L','z'],['R','tH',3885,'L','s']],
+ plat:[[2250,920,2830,950,'Peron 2'],[2600,995,2950,1010,'Peron 1'],[3010,995,3250,1008,'Peron 1a']],
+ dirs:[['W2','← Rumia (tor 2)'],['W1','← Rumia (tor 1)'],['R2','Wejherowo (tor 2) →'],['R1','Wejherowo (tor 1) →'],['RH','Hel (213) →'],['ET','Transbud'],['E27','kozioł'],['E108','kozioł'],['E106','kozioł'],['E109','kozioł'],['E11','kozioł']]}
+,
+'Rumia':{ox:0,oy:80,w:5600,h:310,ys:2.2,src:'Semaforek',
+ n:{W1:[0,276],W2:[0,304],W3:[0,332],W4:[0,361],s1:[1652,233],s6:[1925,236],s2:[1746,263],s4:[1831,265],s3:[1746,292],s5:[1831,294],s7:[1652,318],s8:[1925,323],
+    E14:[1615,194],s9:[2115,172],s10:[2902,147],E12:[3300,95],s29:[3561,147],E16:[3784,170],s30:[3661,176],
+    s31:[3731,204],s32:[3802,204],s38:[4177,204],R2:[5590,204],s35:[3901,233],s36:[4007,233],s37:[4077,233],R1:[5590,232],s33:[3837,261],s34:[3913,261],E13:[4118,261]},
+ e:[['L1a','W1','s1','2',1,[[800,247],[1400,231]],600],['L1b','s1','s6','2',1],['L1c','s6','s31','2',1,[[2050,238],[2300,225],[2600,207],[2900,204]],3100],['L1d','s31','s32','2',1],['L1e','s32','s38','2',1],['L1f','s38','R2','2',1,[],4600],
+    ['L2a','W2','s2','1',1,[[800,275],[1400,259]],600],['L2b','s2','s4','1',1],['L2c','s4','s35','1',1,[[2050,269],[2600,270],[2900,264],[3200,251],[3500,238],[3750,233]],3100],['L2d','s35','s36','1',1],['L2e','s36','s37','1',1],['L2f','s37','R1','1',1,[],4600],
+    ['L3a','W3','s3','3',1,[[800,303],[1400,287]],600],['L3b','s3','s5','3',1],['L3d','s5','s33','3',1,[[2050,297],[2600,298],[2900,292],[3200,279],[3500,264],[3800,261]],3100],['L3e','s33','s34','3',1],['t13','s34','E13','13',0,[],4050],
+    ['L4a','W4','s7','5',1,[[800,332],[1400,316]],600],['L4b','s7','s8','5',1],['L4c','s8','s33','5',1,[[2050,326],[2600,327],[2900,320],[3200,307],[3500,292],[3700,285],[3800,268]],3100],
+    ['d12','s1','s2'],['d25','s2','s5'],['d73','s7','s3'],['d34','s3','s4'],['d46','s4','s6'],['d58','s5','s8'],['d69','s6','s9'],
+    ['t14','E14','s9','14',0,[[1800,190],[2000,182]],1750],['t6','s9','s10','6',0,[[2180,160],[2230,150],[2260,147]],2600],['t6b','s10','s29','6'],['t12','s10','E12','12',0,[[3000,125],[3100,105]]],
+    ['t16','s29','E16','16',0,[[3650,150],[3740,170]]],['d2930','s29','s30'],['t4','s9','s30','4',0,[[2200,176]],2600],['d3031','s30','s31'],
+    ['x3235','s32','s35'],['d3436','s34','s36'],['x3738','s37','s38']],
+ sw:{1:['s1','L1a','L1b','d12'],7:['s7','L4a','L4b','d73'],8:['s8','L4c','L4b','d58'],10:['s10','t6','t6b','t12'],29:['s29','t6b','t16','d2930'],30:['s30','d3031','d2930','t4'],
+    31:['s31','L1d','L1c','d3031'],32:['s32','L1d','L1e','x3235'],35:['s35','L2d','L2c','x3235'],33:['s33','L3e','L3d','L4c'],34:['s34','L3e','t13','d3436'],36:['s36','L2e','L2d','d3436'],37:['s37','L2e','L2f','x3738'],38:['s38','L1f','L1e','x3738']},
+ dks:{2:['s2','L2a','d12','L2b','d25'],3:['s3','L3a','d73','L3b','d34'],4:['s4','L2b','d34','L2c','d46'],5:['s5','L3b','d25','L3d','d58'],6:['s6','L1b','d46','L1c','d69'],9:['s9','t14','d69','t4','t6']},
+ sig:[['A2','L1a',1075,'R','s'],['A','L2a',1075,'R','s'],['B','L3a',1075,'R','s'],['B1','L4a',1075,'R','s'],['Tm5','t14',2010,'L','m'],['D','L3d',2068,'L','s'],['C','L4c',2068,'L','s'],
+    ['E','L1c',2261,'L','s'],['F','t4',2325,'L','s'],['Tm6','t6',2215,'L','m'],['L','L1c',3412,'R','s'],['K','t4',3561,'R','s'],['M','L2c',3561,'R','s'],['N','L3d',3561,'R','s'],['O','L4c',3561,'R','s'],
+    ['P','L1f',4918,'L','s'],['R','L2f',4918,'L','s']],
+ plat:[[2450,211,2950,246,'Peron 2'],[2450,334,2950,346,'Peron 1']],
+ dirs:[['W1','← Gdynia (tor 2)'],['W2','← Gdynia (tor 1)'],['W3','← Gdynia (tor 3)'],['W4','← Gdynia (tor 5)'],['R2','Reda (tor 2) →'],['R1','Reda (tor 1) →'],['E14','kozioł'],['E12','plac ładunkowy'],['E16','kozioł'],['E13','kozioł']]}
+,
+'Sopot':{ox:0,oy:0,w:5824,h:620,ys:1.6,src:'Semaforek',
+ n:{W2:[0,468],W1:[0,492],W502:[0,514],W501:[0,538],E52a:[415,375],s1:[576,375],E50:[415,320],s3:[938,406],s2:[942,368],E56:[1179,368],s4:[1040,406],
+    s6:[1053,435],E10a:[1048,463],s8:[1152,463],s7:[1119,491],s9:[1212,463],s10:[1296,435],s11:[1381,406],s15:[1627,330],E20:[2160,322],E18:[2160,368],
+    s32:[2595,463],s34:[2672,463],E10b:[2781,463],s43:[3427,406],E4a:[3525,415],s35:[2776,434],s45:[3525,434],s48:[4096,420],s49:[4151,415],R2:[5820,20],
+    s33:[2694,491],s47:[4014,466],s52:[4107,470],s50:[4255,424],R1:[5820,45],
+    s36:[2344,518],s39:[2787,518],s40:[2852,518],s51:[4009,519],s53:[4277,448],R502:[5820,70],s37:[2442,548],s38:[2694,548],s41:[2935,548],s54:[4382,468],R501:[5820,95],E13:[2382,600]},
+ e:[['t52a','E52a','s1','52'],['t52','s1','s2','52',0,[[800,370]]],['t56','s2','E56','56'],['t54a','s1','s3','54',0,[[700,395],[880,405]]],['t50','E50','s3','50',0,[[700,325],[850,370]]],['t54','s3','s4','54'],['d24','s2','s4'],
+    ['t4a','s4','s11','4'],['t4','s11','s43','4',0,[],2300],['t4e','s43','E4a','4a'],['d4345','s43','s45'],
+    ['2a','W2','s6','2',1,[[400,462],[900,447]],600],['2b','s6','s10','2',1],['2c','s10','s35','2',1,[],2300],['2d','s35','s45','2',1,[],3200],['2e','s45','s48','2',1,[[3700,439]]],['2f','s48','s49','2',1],['2g','s49','R2','2',1,[[4500,370],[5000,241]]],
+    ['1a','W1','s7','1',1,[],600],['1b','s7','s33','1',1,[],2300],['1c','s33','s47','1',1,[[3550,491],[3700,466]],3200],['1d','s47','s52','1',1],['1e','s52','s50','1',1],['1f','s50','R1','1',1,[[4500,395],[5000,290]]],
+    ['t10s','E10a','s8','10'],['d68','s6','s8'],['t10a','s8','s9','10'],['d79','s7','s9'],['d910','s9','s10'],['d1011','s10','s11'],['d1115','s11','s15','',0,[[1540,375]]],
+    ['t20','s15','E20','20',0,[],1950],['t18','s15','E18','18',0,[[1730,330],[1830,350],[1950,368]],1950],
+    ['t10','s9','s32','10',0,[],2300],['t10b','s32','s34','10'],['t10c','s34','E10b','10b'],['d3233','s32','s33'],['d3435','s34','s35'],['d3339','s33','s39'],
+    ['502a','W502','s36','502',1,[],600],['502b','s36','s39','502',1],['502c','s39','s40','502',1],['502d','s40','s51','502',1,[],3200],['502e','s51','s53','502',1],['502f','s53','R502','502',1,[[4600,410],[5000,326]]],
+    ['501a','W501','s37','501',1,[[900,545],[2000,573],[2300,560]],600],['501b','s37','s38','501',1],['501c','s38','s41','501',1],['501d','s41','s54','501',1,[[3400,570],[3700,557],[4000,545]],3200],['501e','s54','R501','501',1,[[4700,430],[5000,354]]],
+    ['x3637','s36','s37'],['x3840','s38','s40'],['t13','E13','s41','13',0,[[2800,600],[2880,580]]],['x4748','s47','s48'],['x4950','s49','s50'],['x5152','s51','s52'],['x5354','s53','s54']],
+ sw:{1:['s1','t52a','t52','t54a'],2:['s2','t52','t56','d24'],3:['s3','t54','t54a','t50'],4:['s4','t4a','t54','d24'],6:['s6','2a','2b','d68'],8:['s8','t10a','t10s','d68'],7:['s7','1a','1b','d79'],
+    15:['s15','d1115','t20','t18'],32:['s32','t10b','t10','d3233'],34:['s34','t10b','t10c','d3435'],35:['s35','2d','2c','d3435'],36:['s36','502b','502a','x3637'],37:['s37','501b','501a','x3637'],
+    39:['s39','502c','502b','d3339'],38:['s38','501b','501c','x3840'],40:['s40','502d','502c','x3840'],41:['s41','501d','501c','t13'],'43e':['s43','t4','t4e','d4345'],'45e':['s45','2e','2d','d4345'],
+    '47e':['s47','1c','1d','x4748'],'48e':['s48','2f','2e','x4748'],'49e':['s49','2f','2g','x4950'],'50e':['s50','1f','1e','x4950'],51:['s51','502d','502e','x5152'],52:['s52','1e','1d','x5152'],53:['s53','502e','502f','x5354'],54:['s54','501e','501d','x5354']},
+ dks:{9:['s9','t10a','d79','t10','d910'],10:['s10','2b','d910','2c','d1011'],11:['s11','t4a','d1011','t4','d1115'],33:['s33','1b','d3233','1c','d3339']},
+ sig:[['Szn2','2a',502,'R','z'],['A','1a',502,'R','s'],['C','1b',1278,'L','s'],['D','t10',1340,'L','s'],['E','2c',1430,'L','s'],['F','t4',1513,'L','s'],
+    ['K502','502a',1940,'R','s'],['K501','501a',1940,'R','s'],['H','t10',2508,'R','s'],['J','1b',2513,'R','s'],['M','2d',2875,'L','s'],['G','1c',2860,'L','s'],['L502','502d',2946,'L','s'],['L501','501d',2989,'L','s'],['Tm13','t13',2781,'L','m'],
+    ['O','t4',3361,'R','s'],['P2','2d',3432,'R','s'],['P1','1c',3520,'R','s'],['R502','502d',3366,'R','s'],['R501','501d',3366,'R','s'],
+    ['Tm2','2g',4240,'L','m'],['Tm1','1f',4300,'L','m'],['S502','502f',4560,'L','s'],['S501','501e',4565,'L','s'],['T','2g',4965,'L','s'],['Szn1','1f',4960,'L','z']],
+ plat:[[3000,440,3476,482,'Peron 2'],[3000,526,3345,566,'Peron 1']],
+ dirs:[['W2','← Gdańsk Oliwa (tor 2)'],['W1','← Gdańsk Oliwa (tor 1)'],['W502','← Sopot Wyścigi (SKM)'],['W501','← (SKM 501)'],['R2','Gdynia (tor 2) →'],['R1','Gdynia (tor 1) →'],['R502','Kam. Potok (SKM) →'],['R501','(SKM 501) →'],
+   ['E52a','kozioł'],['E50','tor 50'],['E56','kozioł'],['E4a','kozioł'],['E10a','kozioł'],['E10b','kozioł'],['E20','kozioł'],['E18','kozioł'],['E13','kozioł']]}
+,
+'Stare Pole':{ox:0,oy:0,w:3757,h:420,ys:1.8,src:'Semaforek',
+ n:{L2:[0,278],s4:[778,280],s14:[2654,278],R2:[3757,0],L1:[0,306],s6:[902,315],s12:[2466,315],s13:[2525,315],R1:[3757,30],s8:[978,344],s11:[2372,344],E17:[2519,344]},
+ e:[['2a','L2','s4','2',1,[],300],['2b','s4','s14','2',1,[],1750],['2c','s14','R2','2',1,[[3000,250],[3400,130]]],
+    ['1a','L1','s6','1',1,[[600,308]],300],['1b','s6','s12','1',1,[],1750],['1c','s12','s13','1',1],['1d','s13','R1','1',1,[[3000,300],[3400,170]]],
+    ['d46','s4','s6'],['d68','s6','s8'],['t3','s8','s11','3',0,[],1750],['t5','s8','s11','5',0,[[1050,365],[1100,373],[2250,373],[2320,360]],1750],['t17','s11','E17','17'],['d1112','s11','s12'],['x1314','s13','s14']],
+ sw:{4:['s4','2a','2b','d46'],8:['s8','d68','t5','t3'],'12e':['s12','1c','1b','d1112'],'13e':['s13','1c','1d','x1314'],'14e':['s14','2c','2b','x1314']},
+ dks:{6:['s6','1a','d46','1b','d68'],'11e':['s11','t3','t5','t17','d1112']},
+ sig:[['SzB','2a',400,'R','z'],['A','1a',396,'R','s'],['D','2b',1054,'L','s'],['SzC','1b',1054,'L','z'],['E','t3',1054,'L','s'],
+    ['Sz2n','2b',2232,'R','z'],['F','1b',2232,'R','s'],['G','t3',2232,'R','s'],['H','2c',3024,'L','s'],['SzJ','1d',3000,'L','z']],
+ plat:[[1300,254,1680,272,'Peron 1'],[1300,284,1680,309,'Peron 2']],
+ dirs:[['L1','← Malbork (tor 1)'],['L2','← Malbork (tor 2)'],['R1','Fiszewo / Elbląg (tor 1) →'],['R2','Fiszewo / Elbląg (tor 2) →'],['E17','kozioł']]}
+,
+'Strzebielino Morskie':{ox:0,oy:40,w:4420,h:220,src:'Semaforek',
+ n:{L:[0,228],s1:[1150,86],s18:[3397,78],R:[4410,78],E17:[1130,115],s2:[1252,115],s3:[1323,145],s4:[1402,177],E11:[2398,228],s15:[3237,107],s16:[3312,107],E23:[3439,107]},
+ e:[['1a','L','s1','',1,[[500,97],[900,88]]],['1b','s1','s18','1',1,[],2400],['1c','s18','R','',1],
+    ['d12','s1','s2'],['t17','E17','s2','17'],['d23','s2','s3'],['d34','s3','s4'],
+    ['t3','s3','s15','3',0,[[1500,145],[2400,140],[2700,110],[2800,107]],2200],['t5','s4','s15','5',0,[[1600,177],[2400,177],[2700,150],[3100,135],[3200,115]],2200],
+    ['t11','s4','E11','11',0,[[1495,205],[1600,235],[1900,240]],2100],['t3b','s15','s16','3'],['t23','s16','E23','23'],['d1618','s16','s18']],
+ sw:{1:['s1','1a','1b','d12'],2:['s2','d23','d12','t17'],3:['s3','d23','d34','t3'],4:['s4','d34','t11','t5'],'15e':['s15','t3b','t3','t5'],'16e':['s16','t3b','t23','d1618'],'18e':['s18','1c','1b','d1618']},
+ dks:{},
+ sig:[['A','1a',806,'R','s'],['Tm1','1a',1085,'R','m'],['D','1b',1454,'L','s'],['C','t3',1555,'L','s'],['B','t5',1530,'L','s'],['Tm2','t11',1530,'L','m'],
+    ['G','1b',3071,'R','s'],['H','t3',3115,'R','s'],['J','t5',3042,'R','s'],['Tm11','1c',3475,'L','m'],['K','1c',3737,'L','s']],
+ plat:[[1490,92,2198,138,'Peron']],
+ dirs:[['L','← Luzino / Wejherowo'],['R','Bożepole Wielkie / Lębork →'],['E17','kozioł'],['E11','magazyn'],['E23','kozioł']]}
+,
+'Subkowy':{ox:0,oy:140,w:4060,h:260,src:'Semaforek',
+ n:{L2:[20,216],s2:[1005,216],s3:[1056,216],s5:[1194,216],s26:[2694,216],s27:[2925,216],s30:[3181,216],R2:[4040,216],
+    L1:[20,245],s1:[900,245],s6:[1294,245],s8:[1644,245],s28:[3025,245],s29:[3075,245],R1:[4040,245],
+    E8:[1044,188],s4:[1150,188],s25:[2600,188],E10:[2750,188],s9:[1712,262],E5:[2175,300],E11:[2156,385]},
+ e:[['2a','L2','s2','2',1,[],500],['2b','s2','s3','2',1],['2c','s3','s5','2',1],['2d','s5','s26','2',1,[],1900],['2e','s26','s27','2',1],['2f','s27','s30','2',1],['2g','s30','R2','2',1,[],3700],
+    ['1a','L1','s1','1',1,[],500],['1b','s1','s6','1',1],['1c','s6','s8','1',1,[],1500],['1d','s8','s28','1',1,[],2300],['1e','s28','s29','1',1],['1f','s29','R1','1',1,[],3700],
+    ['x12','s1','s2'],['d34','s3','s4'],['t8','E8','s4','8'],['t4','s4','s25','4',0,[],1700],['t6','s4','s25','6',0,[[1190,175],[1290,160],[2500,160],[2570,172]],1700],
+    ['t10','s25','E10','10'],['d2526','s25','s26'],['x56','s5','s6'],['d89','s8','s9'],
+    ['t5','s9','E5','5',0,[[1800,285],[1960,300]],2000],['t11','s9','E11','11',0,[[1760,300],[1830,360],[1900,385]],2000],['x2728','s27','s28'],['x2930','s29','s30']],
+ sw:{1:['s1','1a','1b','x12'],2:['s2','2b','2a','x12'],3:['s3','2b','2c','d34'],5:['s5','2c','2d','x56'],6:['s6','1c','1b','x56'],8:['s8','1c','1d','d89'],9:['s9','d89','t5','t11'],
+    26:['s26','2e','2d','d2526'],27:['s27','2e','2f','x2728'],28:['s28','1e','1d','x2728'],'29e':['s29','1e','1f','x2930'],'30e':['s30','2g','2f','x2930']},
+ dks:{4:['s4','t8','d34','t4','t6'],25:['s25','t4','t6','t10','d2526']},
+ sig:[['A2','2a',685,'R','s'],['A','1a',685,'R','s'],['D','t6',1328,'L','s'],['C','t4',1328,'L','s'],['B','2d',1328,'L','s'],['B1','1c',1431,'L','s'],
+    ['E','t6',2437,'R','s'],['F','t4',2437,'R','s'],['G2','2d',2490,'R','s'],['G','1d',2806,'R','s'],['H','2g',3472,'L','s'],['H1','1f',3472,'L','s']],
+ plat:[[2042,222,2580,240,'Peron 2'],[2210,250,2850,265,'Peron 1']],
+ dirs:[['L1','← Pelplin (tor 1)'],['L2','← Pelplin (tor 2)'],['R1','Czarlin / Tczew (tor 1) →'],['R2','Czarlin / Tczew (tor 2) →'],['E8','kozioł'],['E10','kozioł'],['E5','rampa'],['E11','kozioł']]}
+,
+'Twarda Góra':{ox:100,oy:130,w:4640,h:460,src:'Semaforek',
+ n:{L2:[150,170],s2:[1175,397],s3:[1416,397],s6:[1511,407],s23:[3183,417],s25:[3437,417],s26:[3494,417],R2:[4720,417],
+    L1:[150,215],s1:[1045,425],s4:[1530,445],s8:[1596,445],s22:[3230,445],s24:[3344,445],s27:[3581,445],R1:[4720,445],
+    E24:[1312,380],s5:[1511,380],s7:[1596,380],s101:[1614,340],s102:[1672,315],s103:[1726,300],s104:[1806,245],E22:[2330,151],
+    s105:[2171,304],E105:[2225,304],E16:[2240,276],E18:[2240,248],
+    E11:[1100,560],s11:[1269,532],E7:[1694,522],s9:[1681,474],s10:[1787,474],s13:[2600,475],s21:[3146,475],E23:[3242,475],s12:[2455,515],E15:[2370,570]},
+ e:[['2a','L2','s2','2',1,[[550,283],[1011,386]],700],['2b','s2','s3','2',1],['2c','s3','s6','2',1],['2d','s6','s23','2',1,[[2600,407],[2900,417]],2300],['2e','s23','s25','2',1],['2f','s25','s26','2',1],['2g','s26','R2','2',1,[],4300],
+    ['1a','L1','s1','1',1,[[550,320],[900,400]],700],['1b','s1','s4','1',1,[[1200,445]]],['1c','s4','s8','1',1],['1d','s8','s22','1',1,[],2300],['1e','s22','s24','1',1],['1f','s24','s27','1',1],['1g','s27','R1','1',1,[],4300],
+    ['x12','s1','s2'],['x34','s3','s4'],['x67','s6','s7'],['x89','s8','s9'],
+    ['t24','E24','s5','24',0,[],1380],['t24b','s5','s7','24'],['t4','s7','s23','4',0,[[1700,372],[2700,370],[2950,388],[3100,405]],2300],
+    ['g1','s5','s101'],['g2','s101','s102'],['g3','s102','s104','20'],['g4','s102','s103'],['t22','s104','E22','22',0,[[2000,170]],2150],
+    ['t12','s101','s105','12',0,[[1700,336],[2100,332],[2130,325]],1900],['t14','s103','s105','14',0,[],1900],['t16','s103','E16','16',0,[[1780,280],[1850,276]],1950],['t18','s104','E18','18',0,[],1950],['t105','s105','E105'],
+    ['t11','E11','s11'],['t7','s11','E7','7',0,[],1500],['t13','s11','s9','13',0,[[1350,490],[1450,472]],1500],
+    ['t3a','s9','s10','3'],['t3','s10','s13','3',0,[],2200],['t3b','s13','s21','3'],['t23','s21','E23','23'],
+    ['t5','s10','s12','5',0,[[1900,505],[1990,522],[2350,522]],2150],['t15','E15','s12','15'],['g12','s12','s13'],
+    ['x2122','s21','s22'],['x2425','s24','s25'],['x2627','s26','s27']],
+ sw:{1:['s1','1a','1b','x12'],2:['s2','2b','2a','x12'],3:['s3','2b','2c','x34'],4:['s4','1c','1b','x34'],8:['s8','1c','1d','x89'],9:['s9','t3a','t13','x89'],10:['s10','t3a','t3','t5'],
+    5:['s5','t24','t24b','g1'],6:['s6','2c','2d','x67'],7:['s7','t4','t24b','x67'],101:['s101','g1','g2','t12'],102:['s102','g2','g3','g4'],103:['s103','g4','t14','t16'],104:['s104','g3','t22','t18'],105:['s105','t105','t14','t12'],
+    11:['s11','t11','t7','t13'],12:['s12','g12','t5','t15'],13:['s13','t3b','t3','g12'],21:['s21','t3b','t23','x2122'],22:['s22','1e','1d','x2122'],23:['s23','2e','2d','t4'],
+    24:['s24','1e','1f','x2425'],25:['s25','2f','2e','x2425'],26:['s26','2f','2g','x2627'],27:['s27','1g','1f','x2627']},
+ dks:{},
+ sig:[['A','2a',550,'R','s'],['B','1a',536,'R','s'],['Tm1','2a',1001,'R','m'],['Tm5','t24',1463,'R','m'],['Tm6','g1',1570,'L','m'],['Tm3','t13',1600,'R','m'],
+    ['H','t4',1726,'L','s'],['G','2d',1792,'L','s'],['E','1d',1925,'L','s'],['D','t3',1980,'L','s'],['Tm7','t5',1950,'L','m'],
+    ['Tm11','t3',2498,'R','m'],['Tm12','t5',2485,'R','m'],['Tm13','t3b',2687,'L','m'],['J','2d',2872,'R','s'],['K','1d',2946,'R','s'],['L','t3b',3014,'R','s'],['H₂','t4',2994,'R','s'],
+    ['Tm22','2g',3575,'L','m'],['Tm21','1g',3637,'L','m'],['N','2g',4044,'L','s'],['M','1g',4044,'L','s']],
+ plat:[[1860,410,2462,438,'Peron']],
+ dirs:[['L1','← Warlubie (tor 1)'],['L2','← Warlubie (tor 2)'],['R1','Smętowo (tor 1) →'],['R2','Smętowo (tor 2) →'],['E22','kozioł'],['E16','garaż'],['E18','garaż'],['E105','kozioł'],['E7','kozioł'],['E23','kozioł'],['E15','rampa'],['E11','Nowe (rozebrana)'],['E24','kozioł']]}
+,
+'Warlubie':{ox:0,oy:90,w:5360,h:320,src:'Semaforek',
+ n:{L2:[0,108],s1:[1231,300],s6:[1602,300],s7:[1834,300],s16:[3607,301],s19:[4052,301],s20:[4115,301],R2:[5340,301],
+    L1:[0,130],s2:[1330,329],s3:[1386,329],s5:[1510,329],s18:[3966,329],s21:[4213,329],R1:[5340,329],
+    E13:[813,385],s4:[1478,357],s9:[2048,357],E23:[2250,357],E14:[1712,268],s8:[1925,268],s14:[3524,270],E24:[3966,272]},
+ e:[['2a','L2','s1','2',1,[[500,215],[800,265],[1100,298]],700],['2b','s1','s6','2',1],['2c','s6','s7','2',1],['2d','s7','s16','2',1,[],2900],['2e','s16','s19','2',1],['2f','s19','s20','2',1],['2g','s20','R2','2',1,[],4900],
+    ['1a','L1','s2','1',1,[[500,250],[800,300],[1100,328]],700],['1b','s2','s3','1',1],['1c','s3','s5','1',1],['1d','s5','s18','1',1,[],2900],['1e','s18','s21','1',1],['1f','s21','R1','1',1,[],4900],
+    ['x12','s1','s2'],['d34','s3','s4'],['t13','E13','s4','13',0,[[1000,360]],1100],['t3','s4','s9','3',0,[],1800],['t5','s4','s9','5',0,[[1520,375],[1600,386],[1950,386],[2020,370]],1800],['t23','s9','E23','23'],
+    ['x56','s5','s6'],['d78','s7','s8'],['t14','E14','s8','14'],['t4','s8','s14','4',0,[[2000,262],[3450,262]],2900],['t6','s8','s14','6',0,[[1980,250],[2050,243],[3400,243],[3470,255]],2900],
+    ['t24','s14','E24','24',0,[],3800],['d1416','s14','s16'],['x1819','s18','s19'],['x2021','s20','s21']],
+ sw:{'1e':['s1','2a','2b','x12'],'2e':['s2','1b','1a','x12'],'3e':['s3','1b','1c','d34'],'5e':['s5','1c','1d','x56'],'6e':['s6','2c','2b','x56'],'7e':['s7','2c','2d','d78'],
+    '9r':['s9','t23','t3','t5'],'16e':['s16','2e','2d','d1416'],'18e':['s18','1d','1e','x1819'],'19e':['s19','2f','2e','x1819'],'20e':['s20','2f','2g','x2021'],'21e':['s21','1f','1e','x2021']},
+ dks:{'4e':['s4','t13','d34','t3','t5'],'8e':['s8','t14','d78','t4','t6'],'14e':['s14','t4','t6','t24','d1416']},
+ sig:[['A2','2a',650,'R','s'],['A','1a',640,'R','s'],['C1','1d',1818,'L','s'],['C','2d',2181,'L','s'],['D','t4',2125,'L','s'],['E','t6',2125,'L','s'],
+    ['F','t6',3344,'R','s'],['G','t4',3344,'R','s'],['H2','2d',3319,'R','s'],['H','1d',3462,'R','s'],['K','2g',4635,'L','s'],['K1','1f',4635,'L','s']],
+ plat:[[2269,306,2700,322,'Peron 2'],[2269,335,2830,344,'Peron 1']],
+ dirs:[['L1','← Laskowice Pom. (tor 1)'],['L2','← Laskowice Pom. (tor 2)'],['R1','Twarda Góra (tor 1) →'],['R2','Twarda Góra (tor 2) →'],['E13','kozioł'],['E23','kozioł'],['E14','rampa'],['E24','kozioł']]}
+,
+'Gdańsk Wrzeszcz':{ox:0,oy:200,w:5941,h:1000,ys:1,src:'Semaforek (uproszczony – sprawdź)',
+ n:{W2:[0,1075],W1:[0,1105],W502:[0,1135],W501:[0,1165],s2e:[1597,685],s3e:[2482,535],s6:[2642,468],s65:[4140,497],s72:[4572,497],s73:[4623,497],R2:[5941,690],
+    s63:[4057,525],s74:[4727,525],R1:[5941,720],s102:[2817,582],s104:[3888,582],R502:[5941,755],s101:[2915,610],s103:[3805,610],R501:[5941,785],
+    E13:[2550,639],s58:[3707,639],E23:[3831,639],s62:[3975,553],E18:[2724,412],s7:[2817,412],s8:[2992,356],s11:[3064,356],s12:[3079,327],s21:[3151,271],
+    s33:[3589,271],s35:[3671,298],s40:[3759,327],s41:[3846,351],s45:[3980,383],s71:[4577,353],E41:[4950,345],s66:[4304,412],s69:[4397,405],E40:[4950,412],s67:[4315,445],s70:[4402,445]},
+ e:[['2a','W2','s2e','2',1,[[300,1059],[800,928],[1300,800]],500],['2b','s2e','s65','2',1,[[1700,671],[2100,555],[2500,504],[2900,497]],2300],['2c','s65','s72','2',1],['2d','s72','s73','2',1],['2e','s73','R2','2',1,[[4900,497],[5400,545]],5200],
+    ['1a','W1','s3e','1',1,[[300,1090],[800,959],[1300,833],[1700,716],[2100,567]],500],['1b','s3e','s63','1',1,[[2500,541],[2900,525]],3300],['1c','s63','s74','1',1],['1d','s74','R1','1',1,[[4900,525],[5400,575]],5200],
+    ['502a','W502','s102','502',1,[[300,1119],[800,988],[1300,857],[1700,752],[2100,617],[2500,586]],500],['502b','s102','s104','502',1,[],3300],['502c','s104','R502','502',1,[[4100,582],[4500,554],[4900,554],[5400,605]],5200],
+    ['501a','W501','s101','501',1,[[300,1149],[800,1018],[1300,887],[1700,800],[2100,647],[2500,627]],500],['501b','s101','s103','501',1,[],3300],['501c','s103','R501','501',1,[[4900,610],[5400,643]],5200],
+    ['x102','s102','s101'],['t13','E13','s58','13',0,[],3000],['t23','s58','E23','23'],['l1','s58','s103'],['l2','s103','s104'],['l3','s104','s62'],['t3','s3e','s62','3',0,[[2600,553]],3300],['l4','s62','s63'],['l5','s63','s65'],
+    ['t4','s2e','s6','4',0,[[1700,644],[2100,535],[2500,486]],2300],['t14','s6','s67','14',0,[[4078,460],[4250,450]],3300],
+    ['d67','s6','s7'],['t18a','E18','s7','18'],['t18','s7','s45','18',0,[[3000,412],[3900,412]],3300],['d78','s7','s8'],['t22a','s8','s11','22'],['t22','s11','s41','22',0,[[3700,355]],3300],['t20','s11','s45','20',0,[[3120,380],[3900,383]],3300],
+    ['d812','s8','s12'],['t24','s12','s40','24',0,[[3700,327]],3300],['d1221','s12','s21'],['t28','s21','s33','28',0,[],3350],['t26','s21','s35','26',0,[[3200,298]],3350],
+    ['c1','s33','s35'],['c2','s35','s40'],['c3','s40','s41'],['t41','s41','s71','41',0,[[4300,353]],4400],['t41b','s71','E41','41'],
+    ['t40a','s45','s66','40',0,[[4100,412]],4150],['t40b','s66','s69','40'],['t40c','s69','E40','40'],['d6769','s67','s69'],['d6971','s69','s71'],['d6670','s66','s70'],['d6770','s67','s70'],['d7072','s70','s72'],['x7374','s73','s74'],['t45','s41','s45']],
+ sw:{'2e':['s2e','2a','2b','t4'],'3e':['s3e','1a','1b','t3'],6:['s6','t4','t14','d67'],102:['s102','502b','502a','x102'],101:['s101','501b','501a','x102'],58:['s58','t13','t23','l1'],62:['s62','l4','t3','l3'],65:['s65','2c','2b','l5'],
+    8:['s8','d78','t22a','d812'],11:['s11','t22a','t22','t20'],12:['s12','d812','d1221','t24'],21:['s21','d1221','t28','t26'],35:['s35','c2','c1','t26'],40:['s40','c3','c2','t24'],41:['s41','t41','c3','t22'],
+    45:['s45','t40a','t18','t20'],67:['s67','t14','d6769','d6770'],66:['s66','t40a','t40b','d6670'],70:['s70','d7072','d6670','d6770'],71:['s71','t41b','t41','d6971'],72:['s72','2d','2c','d7072'],73:['s73','2d','2e','x7374'],74:['s74','1d','1c','x7374']},
+ dks:{7:['s7','t18a','d67','t18','d78'],103:['s103','501b','l1','501c','l2'],104:['s104','502b','l2','502c','l3'],63:['s63','1b','l4','1c','l5'],69:['s69','t40b','d6769','t40c','d6971']},
+ sig:[['D4','t4',1705,'L','s'],['D2','2b',1705,'L','s'],['D1','1a',1705,'L','s'],['C502','502a',1803,'L','s'],['C501','501a',1803,'L','s'],
+    ['F','1a',2400,'R','s'],['E','t4',2462,'R','s'],['G502','502a',2400,'R','s'],['G501','501a',2405,'R','s'],['Tm3','t3',2560,'L','m'],
+    ['J14','t14',2904,'L','s'],['J18','t18',3150,'L','s'],['J20','t20',3233,'L','s'],['J502','502b',3182,'L','s'],['J501','501b',3182,'L','s'],
+    ['H502','502b',3594,'R','s'],['H501','501b',3594,'R','s'],['SzL2','2b',3790,'R','z'],['L','1b',3790,'R','s'],['K','t3',3790,'R','s'],['Tm1','t13',3620,'R','m'],
+    ['O','t14',4078,'R','s'],['M','t40a',4248,'R','s'],['R502','502c',4130,'L','s'],['R501','501c',4130,'L','s'],['Tm2','t40c',4480,'L','m']],
+ plat:[[1800,590,2300,625,'Peron 1'],[1850,645,2300,690,'Peron 2 (SKM)'],[4250,560,4600,595,'p.o. Gdańsk Zaspa']],
+ dirs:[['W2','← Gdańsk Gł. (tor 2)'],['W1','← Gdańsk Gł. (tor 1)'],['W502','← Politechnika (SKM 502)'],['W501','← (SKM 501)'],['R2','Oliwa (tor 2) →'],['R1','Oliwa (tor 1) →'],['R502','Zaspa (SKM 502) →'],['R501','(SKM 501) →'],
+   ['E13','bocznica browaru'],['E23','kozioł'],['E18','ładownia'],['E41','Zaspa Towarowa →'],['E40','tor 40 →']]}
+
+};
+const vXY=(d,x,y)=>[x-d.ox,(y-d.oy)*(d.ys||2.5)];
+const VS={on:false,st:null,g:null,sel:[],routes:[],ri:0,hit:[]};
+function vBuild(d){ // graf: krawędzie z długościami, przejścia w węzłach
+  const N=d.n, E={}, at={};
+  d.e.forEach(([id,a,b,tr,main,pts,lx])=>{ const P=[N[a],...(pts||[]),N[b]].map(p=>vXY(d,p[0],p[1])); let L=0,cum=[0]; for(let i=1;i<P.length;i++){L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);cum.push(L);}
+    E[id]={id,a,b,tr:tr||'',main:!!main,P,cum,L,lx:lx!=null?lx-d.ox:null}; (at[a]=at[a]||[]).push(id); (at[b]=at[b]||[]).push(id); });
+  const pass={}, swAt={};
+  Object.entries(d.sw||{}).forEach(([no,[n,toe,st,dv]])=>{ pass[n]=[[toe,st,'na wprost'],[toe,dv,'na bok']]; swAt[n]=no; });
+  Object.entries(d.dks||{}).forEach(([no,[n,a,b,c,dd]])=>{ pass[n]=[[a,c,'na wprost'],[b,dd,'na wprost'],[a,dd,'na bok'],[b,c,'na bok']]; swAt[n]=no; });
+  Object.keys(at).forEach(n=>{ if(!pass[n]&&at[n].length===2) pass[n]=[[at[n][0],at[n][1],'']]; });
+  const sig=(d.sig||[]).map(([lb,e,x,dir,t])=>{ const ed=E[e]; const p=vAtX(ed,x-d.ox); const h=vHeadAt(ed,p,dir); return {lb,e,pos:p,dir,t,h}; });
+  return {d,E,at,pass,swAt,sig};
+}
+function vAtX(ed,x){ const P=ed.P; for(let i=1;i<P.length;i++){ const x0=P[i-1][0],x1=P[i][0]; if((x-x0)*(x-x1)<=0&&x0!==x1){ const t=(x-x0)/(x1-x0); return ed.cum[i-1]+t*(ed.cum[i]-ed.cum[i-1]); } } return ed.L/2; }
+function vPt(ed,pos){ const c=ed.cum,P=ed.P; pos=Math.max(0,Math.min(ed.L,pos)); for(let i=1;i<P.length;i++){ if(pos<=c[i]||i===P.length-1){ const t=(pos-c[i-1])/((c[i]-c[i-1])||1); return [P[i-1][0]+t*(P[i][0]-P[i-1][0]),P[i-1][1]+t*(P[i][1]-P[i-1][1]),P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]]; } } return [P[0][0],P[0][1],1,0]; }
+function vHeadAt(ed,pos,dir){ const q=vPt(ed,pos); return (q[2]>=0)===(dir==='R')?1:-1; } // 1 = w stronę b
+function vOther(g,eid,n){ const e=g.E[eid]; return e.a===n?e.b:e.a; }
+function vNext(g,eid,h){ const e=g.E[eid], n=h>0?e.b:e.a, out=[]; (g.pass[n]||[]).forEach(([x,y,how])=>{ let o=null; if(x===eid)o=y; else if(y===eid)o=x; if(o) out.push({e:o,h:g.E[o].a===n?1:-1,n,how}); }); return out; }
+// wszystkie przebiegi bez zmiany kierunku z punktu startowego do celu (posortowane wg długości)
+function vRoutes(g,from,to){
+  const res=[]; let budget=30000;
+  const tgt=(eid,h,enterPos)=>{ if(eid!==to.e) return null; const ahead=h>0?to.pos-enterPos:enterPos-to.pos; return ahead>=-1?ahead:null; };
+  function dfs(eid,h,pos,len,path,used){ if(--budget<0||res.length>40) return;
+    const t=tgt(eid,h,pos); if(t!=null&&path.length){ res.push({len:len+t,path:path.concat([{e:eid,h,from:pos,to:to.pos}])}); return; }
+    const ed=g.E[eid], rem=h>0?ed.L-pos:pos;
+    vNext(g,eid,h).forEach(nx=>{ if(used.has(nx.e)) return; used.add(nx.e);
+      dfs(nx.e,nx.h,nx.h>0?0:g.E[nx.e].L,len+rem,path.concat([{e:eid,h,from:pos,to:h>0?ed.L:0,sw:g.swAt[nx.n],how:nx.how,node:nx.n}]),used); used.delete(nx.e); }); }
+  // start na tej samej krawędzi
+  if(from.e===to.e){ const ahead=from.h>0?to.pos-from.pos:from.pos-to.pos; if(ahead>0) res.push({len:ahead,path:[{e:from.e,h:from.h,from:from.pos,to:to.pos}]}); }
+  const used=new Set([from.e]); const ed=g.E[from.e], rem=from.h>0?ed.L-from.pos:from.pos;
+  vNext(g,from.e,from.h).forEach(nx=>{ used.add(nx.e); dfs(nx.e,nx.h,nx.h>0?0:g.E[nx.e].L,rem,[{e:from.e,h:from.h,from:from.pos,to:from.h>0?ed.L:0,sw:g.swAt[nx.n],how:nx.how,node:nx.n}],used); used.delete(nx.e); });
+  res.sort((a,b)=>a.len-b.len);
+  const best=res.length?res[0].len:0, seen=new Set(); return res.filter(r=>r.len<=best*1.35+250).filter(r=>{const k=r.path.map(p=>p.e).join('>'); if(seen.has(k)) return false; seen.add(k); return true;}).slice(0,6);
+}
+function vDescribe(g,r,a,b){
+  const sw=r.path.filter(p=>p.sw).map(p=>`<b>${p.sw}</b> ${p.how}`);
+  const tracks=[]; r.path.forEach(p=>{const t=g.E[p.e].tr; if(t&&tracks[tracks.length-1]!==t) tracks.push(t);});
+  const dirH={}; r.path.forEach(p=>dirH[p.e]=p);
+  const passed=g.sig.filter(s=>s!==a&&s!==b&&dirH[s.e]&&s.h===dirH[s.e].h&&((s.pos-dirH[s.e].from)*(dirH[s.e].to-s.pos)>0)).map(s=>s.lb);
+  return {sw,tracks,passed};
+}
+function vStart(name){ VS.on=true; VS.st=name; VS.g=VS.g&&VS.g.name===name?VS.g:Object.assign(vBuild(VSCH[name]),{name}); VS.sel=[]; VS.routes=[]; VS.ri=0;
+  const d=VSCH[name]; SV.iw=d.w; SV.ih=d.h*(d.ys||2.5); }
+function vPlan(){ const m=schMeta(VS.st); return m.vplan||(m.vplan=[]); }
+const VCOL=['#F5C518','#22C55E','#3B82F6','#A855F7','#F97316','#EC4899'];
+function vRender(){ const svg=$$('schVec'); if(!VS.on){svg.innerHTML='';return;} const g=VS.g, d=g.d, s=SV.s, out=[], night=OPT.night;
+  const T=(x,y)=>i2s(x,y), F=v=>v.toFixed(1);
+  const trk=night?'#D6DCE2':'#15191E', mute=night?'#8E9BA8':'#6B7480', bg=night?'#000':'#fff';
+  // perony
+  (d.plat||[]).forEach(([x1,y1,x2,y2,lb])=>{ const a=T(...vXY(d,x1,y1)),b=T(...vXY(d,x2,y2)); const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
+    out.push(`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" fill="${night?'#1d242c':'#E6E9ED'}" stroke="${mute}" stroke-width="1"/>`); if(w>60&&h>12||h>60&&w>12) out.push(`<text x="${F(x+w/2)}" y="${F(y+h/2+4)}" text-anchor="middle" class="vpl">${lb}</text>`); });
+  // plan + bieżący przebieg (pod torami)
+  const drawRoute=(r,col,wid,no)=>{ r.path.forEach(p=>{ const ed=g.E[p.e]; const a=Math.min(p.from,p.to),b=Math.max(p.from,p.to); const pts=[]; const steps=Math.max(2,Math.ceil((b-a)/20));
+      for(let i=0;i<=steps;i++){ const q=vPt(ed,a+(b-a)*i/steps); pts.push(T(q[0],q[1])); }
+      out.push(`<polyline points="${pts.map(q=>F(q[0])+','+F(q[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="${wid}" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`); });
+    const last=r.path[r.path.length-1], q=vPt(g.E[last.e],last.to), q2=vPt(g.E[last.e],last.to-last.h*12), A=T(q[0],q[1]),B=T(q2[0],q2[1]); const ang=Math.atan2(A[1]-B[1],A[0]-B[0]);
+    out.push(`<polygon points="${[0,2.5,-2.5].map(k=>F(A[0]+Math.cos(ang+k)*(k?11:14))+','+F(A[1]+Math.sin(ang+k)*(k?11:14))).join(' ')}" fill="${col}" stroke="#111" stroke-width="1.5"/>`);
+    if(no){ const f=r.path[0], q0=vPt(g.E[f.e],f.from), S=T(q0[0],q0[1]); out.push(`<circle cx="${F(S[0])}" cy="${F(S[1])}" r="11" fill="${col}" stroke="#111" stroke-width="2"/><text x="${F(S[0])}" y="${F(S[1]+4.5)}" text-anchor="middle" class="vno">${no}</text>`); } };
+  const m=schMeta(VS.st);
+  if(!m.vhide) vPlan().forEach((st,i)=>{ const r=vRouteOf(st); if(r) drawRoute(r,VCOL[(i+1)%VCOL.length],9,i+1); });
+  if(VS.routes.length) drawRoute(VS.routes[VS.ri],VCOL[0],13,0);
+  // tory
+  Object.values(g.E).forEach(ed=>{ const pts=ed.P.map(p=>T(p[0],p[1])); out.push(`<polyline points="${pts.map(q=>F(q[0])+','+F(q[1])).join(' ')}" fill="none" stroke="${trk}" stroke-width="${ed.main?3.2:1.7}" stroke-linejoin="round"/>`); });
+  // nr torów
+  if(s>0.09) Object.values(g.E).forEach(ed=>{ if(ed.lx==null||!ed.tr) return; const q=vPt(ed,vAtX(ed,ed.lx)), p=T(q[0],q[1]); out.push(`<rect x="${F(p[0]-14)}" y="${F(p[1]-9)}" width="28" height="18" rx="9" fill="${bg}" stroke="${trk}" stroke-width="1.2"/><text x="${F(p[0])}" y="${F(p[1]+4.5)}" text-anchor="middle" class="vtr">${ed.tr}</text>`); });
+  // rozjazdy
+  if(s>0.22) Object.entries(g.swAt).forEach(([n,no])=>{ const p=T(...vXY(d,d.n[n][0],d.n[n][1])); out.push(`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="2.6" fill="${trk}"/><text x="${F(p[0])}" y="${F(p[1]-7)}" text-anchor="middle" class="vsw">${no}</text>`); });
+  // kierunki
+  (d.dirs||[]).forEach(([n,lb])=>{ const p=T(...vXY(d,d.n[n][0],d.n[n][1])); out.push(`<text x="${F(p[0])}" y="${F(p[1]-8)}" text-anchor="middle" class="vdir">${lb}</text>`); });
+  // sygnały
+  VS.hit=[];
+  g.sig.forEach(sg=>{ const ed=g.E[sg.e], q=vPt(ed,sg.pos), q2=vPt(ed,sg.pos+sg.h*5), P0=T(q[0],q[1]), P1=T(q2[0],q2[1]); let ux=P1[0]-P0[0],uy=P1[1]-P0[1]; const ul=Math.hypot(ux,uy)||1; ux/=ul; uy/=ul;
+    const nx=-uy, ny=ux, C=[P0[0]+nx*17,P0[1]+ny*17]; const isA=VS.sel[0]===sg, isB=VS.sel[1]===sg;
+    const fill=sg.t==='m'?'#2B6FD6':sg.t==='z'?'#8E9BA8':'#E5372E';
+    if(isA||isB) out.push(`<circle cx="${F(C[0])}" cy="${F(C[1])}" r="15" fill="none" stroke="${isA?'#22C55E':'#F97316'}" stroke-width="4"/>`);
+    out.push(`<line x1="${F(P0[0]+nx*3)}" y1="${F(P0[1]+ny*3)}" x2="${F(C[0])}" y2="${F(C[1])}" stroke="${trk}" stroke-width="1.5"/>`);
+    out.push(`<polygon points="${F(C[0]+ux*12)},${F(C[1]+uy*12)} ${F(C[0]+ux*5-nx*5)},${F(C[1]+uy*5-ny*5)} ${F(C[0]+ux*5+nx*5)},${F(C[1]+uy*5+ny*5)}" fill="${trk}"/>`);
+    out.push(`<circle cx="${F(C[0])}" cy="${F(C[1])}" r="7.5" fill="${fill}" stroke="${trk}" stroke-width="1.5"/>`);
+    const L=[C[0]+nx*17-ux*4,C[1]+ny*17-uy*4];
+    out.push(`<text x="${F(L[0])}" y="${F(L[1]+4.5)}" text-anchor="middle" class="vsg">${sg.lb}</text>`);
+    VS.hit.push({sg,x:C[0],y:C[1]}); });
+  svg.innerHTML=out.join('');
+}
+function vRouteOf(st){ const g=VS.g; const a=g.sig.find(s=>s.lb===st.a); if(!a) return null; const to=st.b?g.sig.find(s=>s.lb===st.b):st.t;
+  if(!to) return null; const rs=vRoutes(g,{e:a.e,pos:a.pos,h:a.h},{e:to.e,pos:to.pos}); return rs[Math.min(st.alt||0,rs.length-1)]||null; }
+function vTrackHit(X,Y){ const g=VS.g; let best=null,bd=1e9;
+  Object.values(g.E).forEach(ed=>{ for(let i=0;i<=ed.L;i+=Math.max(4,ed.L/80)){ const q=vPt(ed,i), p=i2s(q[0],q[1]), dd=Math.hypot(p[0]-X,p[1]-Y); if(dd<bd){bd=dd;best={e:ed.id,pos:i};} } });
+  return bd<22?best:null; }
+function vTap(X,Y){ if(!VS.on) return false;
+  let hs=null,hd=1e9; VS.hit.forEach(h=>{const dd=Math.hypot(h.x-X,h.y-Y); if(dd<hd){hd=dd;hs=h.sg;}});
+  if(hs&&hd<26){ if(!VS.sel.length||VS.sel.length===2){ VS.sel=[hs]; VS.routes=[]; } else if(VS.sel[0]===hs){ VS.sel=[]; VS.routes=[]; } else { VS.sel=[VS.sel[0],hs]; vCompute({e:hs.e,pos:hs.pos}); } vPanel(); vRender(); return true; }
+  if(VS.sel.length===1){ const t=vTrackHit(X,Y); if(t){ VS.sel=[VS.sel[0],null]; VS.tgt=t; vCompute(t); vPanel(); vRender(); return true; } }
+  return false; }
+function vCompute(to){ const a=VS.sel[0]; VS.tgt=to; VS.routes=vRoutes(VS.g,{e:a.e,pos:a.pos,h:a.h},to); VS.ri=0; }
+function vPanel(){ const el=$$('schRoute'); if(!VS.on){el.hidden=true;return;} el.hidden=false; const g=VS.g; $$('schNote').hidden=true; const nm=schMeta(VS.st).note; const noteH=nm?`<div class="vnote">${esc(nm)}</div>`:''; el.classList.toggle('mini',!VS.sel.length);
+  const plan=vPlan(); const planH=plan.length?`<div class="vpl2">${plan.map((p,i)=>`<span style="--c:${VCOL[(i+1)%VCOL.length]}">${i+1}. ${esc(p.a)} → ${esc(p.b||('tor '+(g.E[p.t.e].tr||'')))}</span>`).join('')}<button id="vPlanClr">wyczyść plan</button></div>`:'';
+  if(!VS.sel.length){ el.innerHTML=`${noteH}<p>Przebieg: dotknij <b>tarczy</b> startowej, potem docelowej (albo toru).</p>${planH}`; }
+  else if(VS.sel.length===1){ el.innerHTML=`${noteH}<p>Od <b>${esc(VS.sel[0].lb)}</b> – dotknij tarczy docelowej albo toru, na który jedziesz.</p><div class="acts"><button id="vClr">Anuluj</button></div>${planH}`; }
+  else { const a=VS.sel[0], bLb=VS.sel[1]?VS.sel[1].lb:('tor '+(g.E[VS.tgt.e].tr||'?'));
+    if(!VS.routes.length) el.innerHTML=`${noteH}<p><b>${esc(a.lb)} → ${esc(bLb)}</b>: brak przebiegu bez zmiany kierunku jazdy. Rozbij na dwie jazdy (z odwróceniem kierunku).</p><div class="acts"><button id="vClr">Wyczyść</button></div>${planH}`;
+    else { const r=VS.routes[VS.ri], D=vDescribe(g,r,a,VS.sel[1]);
+      el.innerHTML=`${noteH}<p class="vh"><b>${esc(a.lb)} → ${esc(bLb)}</b></p>
+      <p>Rozjazdy: ${D.sw.length?D.sw.join(' · '):'—'}</p>${D.tracks.length?`<p>Tory: ${D.tracks.map(esc).join(' → ')}</p>`:''}${D.passed.length?`<p>⚠ Mijane sygnały w kierunku jazdy: <b>${D.passed.map(esc).join(', ')}</b></p>`:''}
+      <div class="acts">${VS.routes.length>1?`<button id="vAlt">Inny przebieg (${VS.ri+1}/${VS.routes.length})</button>`:''}<button id="vAdd" class="pri">Dodaj do planu</button><button id="vClr">Wyczyść</button></div>${planH}`; } }
+  const b=id=>el.querySelector('#'+id);
+  if(b('vClr')) b('vClr').onclick=()=>{VS.sel=[];VS.routes=[];vPanel();vRender();};
+  if(b('vAlt')) b('vAlt').onclick=()=>{VS.ri=(VS.ri+1)%VS.routes.length;vPanel();vRender();};
+  if(b('vAdd')) b('vAdd').onclick=()=>{ const st={a:VS.sel[0].lb,alt:VS.ri}; if(VS.sel[1]) st.b=VS.sel[1].lb; else st.t=VS.tgt; vPlan().push(st); schMeta(VS.st).vhide=false; schSave(); VS.sel=[]; VS.routes=[]; vPanel(); vRender(); };
+  if(b('vPlanClr')) b('vPlanClr').onclick=()=>{ schMeta(VS.st).vplan=[]; schSave(); vPanel(); vRender(); };
+}
+
+let vRafP=false; function vRAF(){ if(vRafP) return; vRafP=true; requestAnimationFrame(()=>{vRafP=false; vRender();}); }
+function vDefaultView(){ const d=VSCH[VS.st], {W,H}=schBox(); SV.r=0; SV.s=H/SV.ih*0.92; SV.x=0; SV.y=0;
+  const pl=d.plat&&d.plat.length?d.plat:null; const cx=pl?pl.reduce((a,q)=>a+(q[0]+q[2])/2,0)/pl.length-d.ox:d.w/2, cy=SV.ih/2;
+  const [X,Y]=i2s(cx,cy); SV.x=W/2-X; SV.y=H/2-Y; schApply(); }
+function schFootLbl(){ const b=$$('schDrawBtn'); if(!b) return; const m=schStop?schMeta(schStop):{}; b.textContent=VS.on?'Obraz':(schStop&&VSCH[schStop]?'Przebiegi':'Rysuj'); }
+function schPickTarget(pref){
+  const list=schList(); if(!list.length) return null;
+  if(pref&&list.some(x=>x.name===pref)) return pref;
+  if(cur){ const d=dir(), k=cur.k; let best=null;
+    list.forEach(s=>{ if(!schIsStation(s.name)) return; let mm=d>0?s.k-k:d<0?k-s.k:Math.abs(s.k-k); if(mm<-0.6) return; mm=Math.abs(mm); if(!best||mm<best.m) best={s,m:mm}; });
+    if(best) return best.s.name; }
+  return (list.find(x=>schIsStation(x.name))||list[0]).name;
+}
+function openSch(pref){ $$('schDlg').hidden=false; $$('schPick').hidden=true; $$('schEdit').hidden=true; const n=schPickTarget(pref); if(n) schShow(n); else schMsg('<b>Brak listy stacji dla tej linii</b>'); try{history.pushState({sch:1},'');}catch(e){} }
+function schSaveView(){ if(!schStop||(!VS.on&&$$('schImg').hidden)||!SV.iw) return; const {W,H}=schBox(); const e=schEff();
+  const cx=(W/2-SV.x)/(e.w*SV.s), cy=(H/2-SV.y)/(e.h*SV.s), z=SV.s/schFitS();
+  const m=schMeta(schStop); if(z<1.15){ if(m.view){delete m.view;schSave();} return; } m.view={cx:+cx.toFixed(4),cy:+cy.toFixed(4),z:+z.toFixed(3),r:SV.r}; schSave(); }
+function schRestore(v){ SV.r=v.r||0; const {W,H}=schBox(); SV.s=schFitS()*v.z; const e=schEff(); SV.x=W/2-v.cx*e.w*SV.s; SV.y=H/2-v.cy*e.h*SV.s; schApply(); }
+function closeSch(){ if(DRAW.on) schDrawMode(false); schSaveView(); VS.on=false; $$('schDlg').hidden=true; schToken++; }
+function schStep(step){ // ‹ › wg kierunku jazdy (dla kierunku malejącego km odwrotnie)
+  const L=schList().filter(x=>!schOnly||schIsStation(x.name)||x.name===schStop); let i=L.findIndex(x=>x.name===schStop); if(i<0) i=0;
+  const d=dir()<0?-1:1; const j=Math.min(L.length-1,Math.max(0,i+step*d)); if(L[j]) schShow(L[j].name); }
+function schRenderList(){
+  const q=ascii($$('schQ').value.trim().toLowerCase()); const L=schList(); const d=dir()<0?-1:1;
+  const arr=(d<0?L.slice().reverse():L).filter(x=>(!schOnly||schIsStation(x.name))&&(!q||ascii(x.name.toLowerCase()).includes(q)));
+  $$('schOnlySt').classList.toggle('pri',schOnly); $$('schAllSt').classList.toggle('pri',!schOnly);
+  $$('schList').innerHTML=arr.map(x=>{const m=SCHM[x.name]||{};const has=VSCH[x.name]||m.url||m.auto||m.own||SCHIDX[x.name];
+    return `<button data-n="${esc(x.name)}" class="${schIsStation(x.name)?'':'po'} ${x.name===schStop?'cur':''}"><span class="tg2">${schIsStation(x.name)?'st.':'p.o.'}</span>${esc(x.name)}${m.note?' ✎':''}<i>${has?'● ':''}km ${fmtKm(x.k)}</i></button>`;}).join('')||'<p style="color:var(--mute)">Brak wyników</p>';
+  $$('schList').querySelectorAll('button').forEach(b=>b.onclick=()=>{$$('schPick').hidden=true;schShow(b.dataset.n);});
+  if(!q){ const c=$$('schList').querySelector('.cur'); if(c) c.scrollIntoView({block:'center'}); }
+}
+(function(){
+  const v=$$('schView'), P=new Map(); let last=null, tapT=0, tapXY=null, moved=false;
+  const pt=e=>{const r=v.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+  let stroke=null;
+  v.addEventListener('pointerdown',e=>{ if(e.target.closest('#schZoom,#schPick,#schEdit,#schTop,#schColors,#schLbl,#schRoute')) return; v.setPointerCapture(e.pointerId); P.set(e.pointerId,pt(e)); last=null; moved=false;
+    if(DRAW.on&&!$$('schImg').hidden){
+      if(P.size===1&&DRAW.tool==='line'){ const p=pt(e); const pl=schPlan(true); stroke={t:'line',c:DRAW.c,step:pl.items.filter(i=>i.t==='line').length+1,pts:[s2i(p.x,p.y).map(Math.round)],_sx:p}; pl.items.push(stroke); }
+      else if(P.size>1&&stroke){ const pl=schPlan(); if(pl) pl.items=pl.items.filter(i=>i!==stroke); stroke=null; schDraw(); }
+    } });
+  v.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)) return; const p=pt(e), o=P.get(e.pointerId); P.set(e.pointerId,p);
+    if(stroke&&P.size===1){ if(Math.hypot(p.x-stroke._sx.x,p.y-stroke._sx.y)>=5){ stroke.pts.push(s2i(p.x,p.y).map(Math.round)); stroke._sx=p; moved=true; schDraw(); } return; }
+    if(P.size===1){ SV.x+=p.x-o.x; SV.y+=p.y-o.y; if(Math.abs(p.x-o.x)+Math.abs(p.y-o.y)>2) moved=true; schApply(); }
+    else if(P.size===2){ const [a,b]=[...P.values()], dd=Math.hypot(a.x-b.x,a.y-b.y), cx=(a.x+b.x)/2, cy=(a.y+b.y)/2;
+      if(last){ SV.x+=cx-last.cx; SV.y+=cy-last.cy; schZoomAt(dd/last.d,cx,cy); } last={d:dd,cx,cy}; moved=true; } });
+  const up=e=>{ if(!P.has(e.pointerId)) return; const p=P.get(e.pointerId); P.delete(e.pointerId); last=null;
+    if(stroke){ const st=stroke; stroke=null; delete st._sx; const pl=schPlan();
+      if(st.pts.length<2){ if(pl) pl.items=pl.items.filter(i=>i!==st); const hit=schHit(p.x,p.y); if(hit) schSelect(hit); schDraw(); }
+      else { schSave(); schSelect(st,true); } return; }
+    if(!moved&&P.size===0){
+      if(DRAW.on&&!$$('schImg').hidden){ const hit=schHit(p.x,p.y); if(hit){ schSelect(hit); return; }
+        if(DRAW.tool!=='line'){ const pl=schPlan(true), [ix,iy]=s2i(p.x,p.y).map(Math.round); const it={t:DRAW.tool,c:DRAW.c,x:ix,y:iy,label:''}; pl.items.push(it); schSave(); schSelect(it,true); } return; }
+      if(VS.on&&vTap(p.x,p.y)) return;
+      const hit=schHit(p.x,p.y); if(hit&&hit.label){ schFlash(hit); return; }
+      const now=Date.now(); if(now-tapT<320&&tapXY&&Math.hypot(p.x-tapXY.x,p.y-tapXY.y)<40){ if(SV.s>schFitS()*1.6) schFit(); else schZoomAt(3,p.x,p.y); tapT=0; } else { tapT=now; tapXY=p; } } };
+  v.addEventListener('pointerup',up); v.addEventListener('pointercancel',up);
+  v.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);schZoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y);},{passive:false});
+  const ctr=()=>{const {W,H}=schBox();return [W/2,H/2];};
+  $$('schZin').onclick=()=>schZoomAt(1.6,...ctr()); $$('schZout').onclick=()=>schZoomAt(1/1.6,...ctr()); $$('schFit').onclick=()=>{ schFit(); if(schStop){const m=schMeta(schStop); if(m.view){delete m.view;schSave();}} };
+  $$('schBtn').onclick=()=>openSch();
+  $$('schClose').onclick=()=>{ closeSch(); try{if(history.state&&history.state.sch) history.back();}catch(e){} };
+  window.addEventListener('popstate',()=>{ if(!$$('schDlg').hidden) closeSch(); });
+  $$('schPrev').onclick=()=>schStep(-1); $$('schNext').onclick=()=>schStep(1);
+  const openPick=()=>{ $$('schEdit').hidden=true; $$('schPick').hidden=false; $$('schQ').value=''; schRenderList(); };
+  $$('schTtl').onclick=openPick; $$('schListBtn').onclick=()=>{ if($$('schPick').hidden) openPick(); else $$('schPick').hidden=true; };
+  $$('schQ').oninput=schRenderList; $$('schOnlySt').onclick=()=>{schOnly=true;schRenderList();}; $$('schAllSt').onclick=()=>{schOnly=false;schRenderList();};
+  $$('schHere').onclick=()=>{ const n=schPickTarget(); if(n){ $$('schPick').hidden=true; schShow(n);} };
+  $$('schRot').onclick=()=>{ SV.r=SV.r?0:90; OPT.schRot=!!SV.r; saveOpt(); $$('schRot').classList.toggle('on',!!SV.r); schFit(); };
+  window.addEventListener('resize',()=>{ if(!$$('schDlg').hidden&&(VS.on||!$$('schImg').hidden)) schFit(); });
+  let pendBlob;
+  $$('schEditBtn').onclick=()=>{ if(!schStop) return; const m=schMeta(schStop); $$('schPick').hidden=true; $$('schNoteIn').value=m.note||''; $$('schUrl').value=m.url||''; pendBlob=undefined; $$('schPhoto').textContent=m.own?'Zmień zdjęcie / plik':'Zdjęcie / plik'; $$('schEdit').hidden=false; };
+  $$('schEditCancel').onclick=()=>{ $$('schEdit').hidden=true; };
+  $$('schPhoto').onclick=()=>$$('schFile').click();
+  $$('schFile').onchange=e=>{ const f=e.target.files[0]; if(f){ pendBlob=f; $$('schPhoto').textContent='✓ '+(f.name||'zdjęcie'); } e.target.value=''; };
+  $$('schDelImg').onclick=()=>{ pendBlob=null; $$('schPhoto').textContent='(własny zostanie usunięty)'; };
+  $$('schRetry').onclick=async()=>{ const n=schStop, m=schMeta(n); delete m.auto; delete m.miss; schSave(); $$('schEdit').hidden=true; schShow(n); };
+  $$('schOpenWeb').onclick=()=>window.open(SEM+'index.php?search='+encodeURIComponent(schStop||''),'_blank','noopener');
+  $$('schEditSave').onclick=async()=>{ const n=schStop, m=schMeta(n);
+    m.note=$$('schNoteIn').value.trim()||undefined; const u=$$('schUrl').value.trim(); m.url=/^https?:\/\//.test(u)?u:undefined;
+    if(pendBlob!==undefined){ await schImgPut(n,pendBlob); m.own=pendBlob?1:undefined; }
+    Object.keys(m).forEach(k=>m[k]===undefined&&delete m[k]); schSave(); $$('schEdit').hidden=true; schShow(n); };
+})();
+
 lineSel.onchange=()=>{
   LINE=lineSel.value; try{localStorage.setItem('line',LINE);}catch(e){}
   cur=null; refKm=null; autoDir=0; ['hKm','hSp','hOff'].forEach(id=>document.getElementById(id).textContent='—');
