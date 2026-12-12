@@ -1425,18 +1425,18 @@ const EZT=[
   {id:'akm',nm:'EN57AKM',sh:'EN57AKM',pr:[125,142],ld:[138,172],wy:50,len:65,pz:'0,7',wag:3},
   {id:'31we',nm:'31WE (Impuls I)',sh:'31WE',pr:[136,224],ld:[173,282],wy:60,len:75,pz:'1,0',wag:4},
   {id:'31webb',nm:'31WEbb (Impuls II)',sh:'31WEbb',pr:[145,228],ld:[175,273],wy:60,len:76,pz:'1,0',wag:4},
-  {id:'58we',nm:'58WE (Impuls III)',sh:'58WE',pr:[162,250],ld:[197,296],wy:60,len:79,pz:'1,0',wag:3},
-  {id:'en71-045',nm:'EN71 045 (Żółwik)',sh:'EN71',pr:[178,224],ld:[198,164],wy:65,len:87,pz:'0,7',wag:4},
-  {id:'en57ap',nm:'EN57-AP',sh:'EN57AP',pr:[125,155],ld:[149,174],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'58we',nm:'58WE (Impuls II)',sh:'58WE',pr:[162,250],ld:[197,296],wy:60,len:79,pz:'1,0',wag:3},
+  {id:'en71-045',nm:'EN71 045 (Żółwik)',sh:'EN71',pr:[178,224],ld:[197,257],wy:65,len:87,pz:'0,7',wag:4},
+  {id:'en57ap',nm:'EN57-AP',sh:'EN57AP',pr:[125,158],ld:[149,179],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en57al',nm:'EN57-AL',sh:'EN57AL',pr:[132,158],ld:[170,179],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en57ald',nm:'EN57-ALD',sh:'EN57ALD',pr:[132,142],ld:[156,175],wy:50,len:65,pz:'0,7',wag:3},
-  {id:'45we',nm:'45WE (EN90, Impuls)',sh:'45WE',pr:[169,335],ld:[207,335],wy:60,len:90,pz:'1,0',wag:5},
+  {id:'45we',nm:'45WE (EN90, Impuls)',sh:'45WE',pr:[169,276],ld:[207,335],wy:60,len:90,pz:'1,0',wag:5},
   {id:'36wehb',nm:'36WEhb (Impuls)',sh:'36WEhb',pr:[122,228],ld:[143,228],wy:60,len:59,pz:'1,0',wag:3}
 ];
 const EZT_OLD={'akm-mm':'akm','akm-op':'akm','31weg':'31we','en71ns':'en71-045','en57-71':'en57'};
 const EZTbyId=id=>EZT.find(e=>e.id===id);
 // Składy do wyboru: każdy typ pojedynczo i podwójnie + para EN57 + EN71
-const SET_OVR={'31we|2':{ld:[346,562]}}; // wartości składów wg tabeli, gdy różnią się od sumy pojedynczych
+const SET_OVR={}; // wartości składów wg tabeli, gdy różnią się od sumy pojedynczych
 const SETS=[...EZT.flatMap(e=>[{id:e.id+'|1',nm:`${e.nm} – pojedynczy`,u:[e.id]},{id:e.id+'|2',nm:`${e.nm} – podwójny`,u:[e.id,e.id],ovr:SET_OVR[e.id+'|2']}]),
   {id:'para-57-71',nm:'EN71 + EN57 – para (Jamnik+Enka)',u:['en71','en57']},
   {id:'para-31webb-58we',nm:'58WE + 31WEbb – para (Impulsy)',u:['58we','31webb']}];
