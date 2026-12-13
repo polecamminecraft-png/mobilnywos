@@ -517,6 +517,7 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
   <div class="sh"><h2>Ustawienia</h2><button id="setClose" class="pri">Gotowe</button></div>
   <div class="grid">
     <label class="full">Linia<select id="lineSel"><option value="202">202 Gdańsk Gł. – Słupsk</option><option value="250">250 SKM Gdańsk Gł. – Rumia</option><option value="9">9 Iława – Malbork – Tczew – Gdańsk Gł.</option><option value="131">131 Tczew – Laskowice Pom.</option><option value="204">204 Malbork – Elbląg</option><option value="GE">Trasa: Gdynia Gł. – Gdańsk – Tczew – Malbork – Elbląg</option></select></label>
+    <div class="full" id="routeSegs" hidden></div>
     <label class="full">Kierunek jazdy<select id="dirSel">
       <option value="auto">Automatycznie z GPS</option>
       <option value="1" id="dirOdd">↑ nieparzysty</option>
@@ -911,7 +912,26 @@ map.on('overlayadd overlayremove',saveOver);
 }
 if(HASMAP){const zf=()=>map.getContainer().classList.toggle('far',map.getZoom()<11);map.on('zoomend',zf);zf();}
 const lineLayer=HASMAP?L.layerGroup().addTo(map):null, rLayer=HASMAP?L.layerGroup().addTo(map):null, stLayer=HASMAP?L.layerGroup().addTo(map):null;
+const routeLayer=HASMAP?L.layerGroup().addTo(map):null;
 let meMarker=null, accCircle=null;
+// trasa: pozostałe odcinki (inne linie) rysowane wg punktów kilometrowych linii
+function kmLLof(l,k){const a=(LINES[l]&&LINES[l].anch)||[];if(!a.length)return null;const s=a.slice().sort((x,y)=>x[0]-y[0]);
+  if(k<=s[0][0])return [s[0][1],s[0][2]]; for(let i=0;i<s.length-1;i++){const p=s[i],q=s[i+1];if(k>=p[0]&&k<=q[0]){const t=q[0]>p[0]?(k-p[0])/(q[0]-p[0]):0;return [p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];}}const z=s[s.length-1];return [z[1],z[2]];}
+function lineRof(l){const w=WOS,Lc=LINES[l];let a=(w.lines&&w.lines[l])||BUILTIN.lines[l]||[]; if(Lc&&Lc.clip) a=a.filter(r=>r.t>=Lc.kmMin-1&&r.f<=Lc.kmMax+1); return a.filter(filtOk);}
+function routeLL(){const o=[];if(!ROUTE)return o;ROUTES[ROUTE].segs.forEach(([l,a,b])=>{const lo=Math.min(a,b),hi=Math.max(a,b);const an=(LINES[l].anch||[]).filter(x=>x[0]>=lo-0.01&&x[0]<=hi+0.01);an.forEach(x=>o.push([x[1],x[2]]));});return o;}
+function drawRoute(){
+  if(!HASMAP) return; routeLayer.clearLayers(); if(!ROUTE) return;
+  ROUTES[ROUTE].segs.forEach(([l,a,b])=>{
+    const lo=Math.min(a,b),hi=Math.max(a,b), me=l===LINE;
+    const an=(LINES[l].anch||[]).filter(x=>x[0]>=lo-0.01&&x[0]<=hi+0.01).sort((x,y)=>x[0]-y[0]);
+    if(!me&&an.length>1) L.polyline(an.map(x=>[x[1],x[2]]),{color:'#2f6fd6',weight:5,opacity:.6,interactive:false}).addTo(routeLayer);
+    if(me) return;
+    lineRof(l).filter(r=>r.t>=lo&&r.f<=hi).forEach(r=>{const v=Math.min(r.odd??999,r.even??999); if(v===999) return;
+      const pts=[];const len=Math.max(r.t-r.f,0.01);for(let k=r.f;k<=r.t+1e-9;k+=Math.max(len/8,0.005)){const p=kmLLof(l,k);if(p)pts.push(p);}
+      const c=col(v); L.polyline(pts,{color:c,weight:7,opacity:.85}).bindPopup(`<b>Linia ${l}</b> · ${esc(r.st||'')}<br>km <b>${fmtKm(r.f)} – ${fmtKm(r.t)}</b>, tor ${esc(r.tor)}<br>nieparz. <b>${r.odd??'–'}</b> / parz. <b>${r.even??'–'}</b> km/h<br>${esc(r.why||'')}`).addTo(routeLayer);});
+    (STOPS[l]||[]).filter(x=>x[0]>=lo-0.01&&x[0]<=hi+0.01).forEach(x=>{const p=kmLLof(l,x[0]); if(p) L.circleMarker(p,{radius:x[2]==='skm'?3:5,color:'#2f6fd6',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(x[1]).addTo(routeLayer);});
+  });
+}
 
 const fmtKm=k=>k.toFixed(3).replace('.',',');
 const colR=(r,v)=>r.roz?getVar('--roz'):col(v);
@@ -935,7 +955,7 @@ function popupHtml(r){
 
 function drawAll(){
   if(!HASMAP) return;
-  lineLayer.clearLayers(); rLayer.clearLayers(); stLayer.clearLayers();
+  lineLayer.clearLayers(); rLayer.clearLayers(); stLayer.clearLayers(); try{drawRoute();}catch(e){}
   if(WAYS.length) WAYS.forEach(w=>L.polyline(w.g||w,{color:'#14181d',weight:w.ref?2.5:3,opacity:.55,interactive:false}).addTo(lineLayer));
   else L.polyline(ANCHf().map(a=>[a[1],a[2]]),{color:'#14181d',weight:3,opacity:.5,dashArray:'6 6'}).addTo(lineLayer);
   // kilometrowanie co 5 km
@@ -1005,7 +1025,7 @@ function parseOsm(j){
 }
 function setStatus(t,w){const s=document.getElementById('status');s.textContent=t;s.className=w?'warn':'';updChip(w);}
 function updChip(w){if(w!=null)updChip.w=w;const c=document.getElementById('lineChip');if(!c)return;let ex='';try{const to=WOS.valid&&parsePlDate(WOS.valid.to);if(to&&to-Date.now()<14*864e5)ex=' <span class="w">⚠ WOS ważny do dziś/wkrótce</span>';}catch(e){}
-  c.innerHTML=`<b>Linia ${LINE}</b> · ${esc(wosName(WOS))} <svg class="ic"><use href="#i-chevron"/></svg>${updChip.w?' <span class="w">⚠ km ≈</span>':''}${ex}`;}
+  c.innerHTML=(ROUTE?`<b>${esc(ROUTES[ROUTE].name)}</b> · teraz linia ${LINE}`:`<b>Linia ${LINE}</b>`)+` · ${esc(wosName(WOS))} <svg class="ic"><use href="#i-chevron"/></svg>${updChip.w?' <span class="w">⚠ km ≈</span>':''}${ex}`;}
 
 let geoTok=0;
 async function loadGeo(force){
@@ -1065,7 +1085,7 @@ function ahead(){
 function renderList(){
   const L_=document.getElementById('list');
   if(document.getElementById('listDlg').hidden) return;
-  document.getElementById('listTitle').textContent=`Ostrzeżenia – linia ${LINE}`+(hiddenCnt?` (ukryto ${hiddenCnt})`:'');
+  document.getElementById('listTitle').textContent=(ROUTE?`Ostrzeżenia – trasa ${ROUTES[ROUTE].name} (teraz linia ${LINE})`:`Ostrzeżenia – linia ${LINE}`)+(hiddenCnt?` (ukryto ${hiddenCnt})`:'');
   const up=ahead(); const upIds=new Set(up.map(x=>x.r.id));
   let rows;
   if(cur){ rows=[...up.map(x=>({...x,past:false})), ...R.filter(r=>torOk(r)&&!upIds.has(r.id)).map(r=>({r,v:Math.min(r.odd??999,r.even??999),m:null,past:true}))]; }
@@ -1083,6 +1103,22 @@ function renderList(){
     div.onclick=()=>{if(!HASMAP)return;$$('listDlg').hidden=true;follow=false;setFollow();const a=kmToLL(r.f),b=kmToLL(r.t);map.fitBounds([a,b],{maxZoom:16,padding:[40,40]});L.popup().setLatLng(kmToLL((r.f+r.t)/2)).setContent(popupHtml(r)).openOn(map);};
     L_.appendChild(div);
   });
+  if(ROUTE){ // pozostałe odcinki trasy (inne linie), w kolejności jazdy
+    const segs=ROUTES[ROUTE].segs, me=segs.findIndex(x=>x[0]===LINE), fw=(dir()*routeSign(LINE))||1;
+    const ord=segs.map((g,i)=>({g,i})).filter(o=>o.i!==me).sort((p,q)=>fw>0?p.i-q.i:q.i-p.i);
+    const after=fw>0?ord.filter(o=>o.i>me):ord.filter(o=>o.i<me), before=fw>0?ord.filter(o=>o.i<me):ord.filter(o=>o.i>me);
+    [...after,...before].forEach(({g:[l,a,b],i})=>{
+      const lo=Math.min(a,b),hi=Math.max(a,b), segFw=(b>a?1:-1)*fw;
+      const h=document.createElement('div'); h.className='row'; h.style.cssText='font-weight:700;opacity:.9;padding:10px 6px 4px';
+      const nm=routeStops().map(x=>x[1]); h.textContent=`${(fw>0?i>me:i<me)?'Dalej na trasie':'Wcześniej na trasie'} – linia ${l} (km ${fmtKm(a)} → ${fmtKm(b)})`; L_.appendChild(h);
+      const rr=lineRof(l).filter(r=>r.t>=lo&&r.f<=hi&&torOk(r)).sort((p,q)=>segFw>0?p.f-q.f:q.t-p.t);
+      if(!rr.length){const e=document.createElement('div');e.className='row';e.innerHTML='<div class="t"><span class="desc">Brak ograniczeń w wykazie dla tego odcinka (albo wykaz tej linii nie jest wczytany).</span></div>';L_.appendChild(e);}
+      rr.forEach(r=>{const div=document.createElement('div');div.className='row';const same=r.odd===r.even,sv=same?(r.odd??'–'):`↑${r.odd??'–'}<br>↓${r.even??'–'}`,v=Math.min(r.odd??999,r.even??999);
+        div.innerHTML=`<div class="board sm${same?'':' two'}" style="--sev:${col(v===999?null:v)}">${sv}</div><div class="t"><div class="top"><b>km ${fmtKm(r.f)}–${fmtKm(r.t)}</b>${torB(r)}</div><span class="tag">linia ${l}</span><span class="desc">${esc([r.st,r.why].filter(Boolean).join(' · '))}</span></div><div class="d"></div>`;
+        div.onclick=()=>{if(!HASMAP)return;$$('listDlg').hidden=true;follow=false;setFollow();const p1=kmLLof(l,r.f),p2=kmLLof(l,r.t);if(p1&&p2)map.fitBounds([p1,p2],{maxZoom:16,padding:[40,40]});};
+        L_.appendChild(div);});
+    });
+  }
 }
 
 function hero(o){
@@ -1985,8 +2021,11 @@ function setupLine(){
   chips.innerHTML=[...torSel.options].filter(o=>o.value!=='gps').map(o=>`<button data-t="${esc(o.value)}" class="${o.value===torSel.value?'on':''}">${o.value==='all'?'Wszystkie':'Tor '+esc(o.value)}</button>`).join('');
   chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{torSel.value=b.dataset.t;setupLine();renderNext();renderList();});
   updChip(mode!=='osm'&&PTS.length>0); updRozCnt();
+  setTimeout(()=>document.querySelectorAll('#note .rseg, #routeSegs .rseg').forEach(bt=>bt.onclick=e=>{e.stopPropagation();const l=bt.dataset.l;const g=ROUTES[ROUTE].segs.find(x=>x[0]===l);applyLine(l,true);
+    if(HASMAP&&g){const an=LINES[l].anch.filter(x=>x[0]>=Math.min(g[1],g[2])-0.01&&x[0]<=Math.max(g[1],g[2])+0.01);follow=false;try{setFollow();}catch(_){}if(an.length>1)map.fitBounds(an.map(x=>[x[1],x[2]]),{padding:[30,30]});}}),0);
   const n=WOS.notes&&WOS.notes[LINE], nb=document.getElementById('note');
-  nb.hidden=!n&&!ROUTE; nb.innerHTML=(ROUTE?'<b>Trasa '+esc(ROUTES[ROUTE].name)+'</b> – teraz odcinek linii '+LINE+' (przełącza się sam wg GPS)'+(n?'<br>':''):'')+(n?'<b>Uwaga linii '+LINE+':</b> '+esc(n):'');
+  nb.hidden=!n&&!ROUTE; nb.innerHTML=(ROUTE?'<b>Trasa '+esc(ROUTES[ROUTE].name)+'</b> – teraz odcinek linii '+LINE+' (przełącza się sam wg GPS). Podgląd odcinka: '+ROUTES[ROUTE].segs.map(([l,a,b])=>{const st=routeStops(),nm=k=>{const x=(STOPS[l]||[]).reduce((p,q)=>Math.abs(q[0]-k)<Math.abs(p[0]-k)?q:p,[1e9,'']);return x[1];};return `<button class="rseg${l===LINE?' on':''}" data-l="${l}" style="margin:4px 4px 0 0;padding:4px 8px;border-radius:8px;border:1px solid currentColor;background:${l===LINE?'var(--acc)':'transparent'};color:inherit;font:inherit">${l}: ${esc(nm(a))} – ${esc(nm(b))}</button>`;}).join('')+(n?'<br>':''):'')+(n?'<b>Uwaga linii '+LINE+':</b> '+esc(n):'');
+  {const rs=document.getElementById('routeSegs'); rs.hidden=!ROUTE; if(ROUTE){const tmp=document.createElement('div');tmp.innerHTML=nb.innerHTML;rs.innerHTML='<small>Odcinki trasy (przełączają się same wg GPS, możesz też wybrać ręcznie):</small><br>'+[...tmp.querySelectorAll('.rseg')].map(b=>b.outerHTML).join('');}}
 }
 /* ===== Schematy stacji (tory, tarcze, rozjazdy) ===== */
 // przystanki osobowe bez rozjazdów – lista domyślnie pokazuje tylko stacje
@@ -3233,13 +3272,14 @@ function applyLine(l,keepPos){
   if(fwd){const sn=routeSign(l); if(dirSel.value==='auto') autoDir=fwd*sn; else dirSel.value=String(fwd*sn);}
   ['hKm','hSp','hOff'].forEach(id=>document.getElementById(id).textContent='—');
   rebuild(); setupLine(); alerted.clear();
-  if(HASMAP&&!keepPos){ const a=LINES[LINE].anch; map.fitBounds(a.map(x=>[x[1],x[2]]),{padding:[30,30]}); }
+  if(HASMAP&&!keepPos&&ROUTE){ map.fitBounds(routeLL(),{padding:[30,30]}); }
+  else if(HASMAP&&!keepPos){ const a=LINES[LINE].anch; map.fitBounds(a.map(x=>[x[1],x[2]]),{padding:[30,30]}); }
   loadGeo(false); renderNext(); renderList();
   if(!keepPos&&watchId!=null && meMarker){const ll=meMarker.getLatLng(); update(ll.lat,ll.lng,null,null);}
 }
 lineSel.onchange=()=>{const v=lineSel.value; if(ROUTES[v]){ROUTE=v; let l=null; if(meMarker){const ll=meMarker.getLatLng(); l=routeLineFor(ll.lat,ll.lng);} applyLine(l||ROUTES[v].segs[0][0]);} else {ROUTE=null; applyLine(v);} };
 setupLine();
-if(HASMAP) map.fitBounds(LINES[LINE].anch.map(x=>[x[1],x[2]]),{padding:[30,30]});
+if(HASMAP) map.fitBounds(ROUTE?routeLL():LINES[LINE].anch.map(x=>[x[1],x[2]]),{padding:[30,30]});
 
 loadGeo(false);
 </script>
