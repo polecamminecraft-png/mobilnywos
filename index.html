@@ -177,7 +177,7 @@ html.night #followBtn.on{background:#5a2a20;border-color:#5a2a20}
 .hud small{display:block;color:var(--mute);font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .hud b i.u{font:500 14px var(--sans);font-style:normal;color:var(--mute)}
 .hud b{font:600 26px/1.15 var(--cond);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.tb{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:12px 8px 14px}
+.tb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 6px 14px}
 #nstop .sb{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 9px;border:none;border-radius:12px;background:var(--panel);color:var(--fg);font:700 11px var(--sans)}
 #nstop .sb .ic{width:20px;height:20px}
 #schDlg{position:fixed;inset:0;z-index:1100;background:#0b0e11;display:flex;flex-direction:column;color:var(--fg)}
@@ -254,7 +254,7 @@ html.night #schView img{filter:invert(1) hue-rotate(180deg) brightness(.95)}
 #schEdit .acts{display:flex;gap:8px;flex-wrap:wrap}
 #schEdit .acts button,#schPick .acts button{flex:1 1 auto;min-height:48px;border:none;border-radius:12px;background:var(--panel2);color:var(--fg);font:600 14px var(--sans)}
 #schEdit .acts button.pri,#schPick .acts button.pri{background:var(--acc);color:#111}
-.tb button span{font-size:11.5px;white-space:nowrap}
+.tb button span{font-size:10.5px;white-space:nowrap;letter-spacing:-.2px}
 .tb button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;font:600 13px var(--sans);border-radius:16px;border:none;background:var(--panel2)}
 
 #gpsBtn.on{background:var(--ok);color:var(--ink)}
@@ -296,6 +296,12 @@ body.nomap #map{display:none}
 .row .d{font:700 20px var(--cond);text-align:right;white-space:nowrap}
 .tag{display:inline-block;font-size:10.5px;padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:1px;background:var(--panel2);color:var(--acc);border:1px solid var(--line)}
 .tag.roz{background:var(--roz);color:#fff;border-color:var(--roz);font-weight:700}
+.tt-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.tt-ctl input{font:600 15px var(--sans);padding:10px;border-radius:12px;border:1px solid var(--line,#444);background:var(--panel2);color:inherit;min-width:0}
+.tt-secs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.tt-secs button{padding:10px 6px;border-radius:12px;border:1px solid var(--line,#444);background:var(--panel2);color:inherit;font:600 13px var(--sans)}.tt-secs button.on{outline:2px solid #5fe0d0}.tt-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 8px;border:none;border-bottom:1px solid var(--line,#333);background:none;color:inherit;font:15px var(--sans)}
+.tt-row b{font:700 17px var(--mono,monospace);min-width:52px}.tt-row small{opacity:.7;display:block}.tt-row.past{opacity:.45}.tt-row.now{background:rgba(80,200,200,.12)}
+.tt-st{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;padding:6px 4px;border-bottom:1px solid var(--line,#333)}.tt-st span{font-family:var(--mono,monospace)}.tt-st.big b{text-transform:uppercase}
+.tt-info{font-size:13px;opacity:.8;margin:4px 0}.tt-imp{margin:14px 0 4px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.tt-cur{padding:10px;border-radius:12px;background:var(--panel2);margin:6px 0;display:flex;gap:8px;align-items:center}.tt-cur div{flex:1}
+.ttp{display:block;font-size:12.5px;opacity:.9;margin-top:2px}.ttp .late{color:#ff8a65;font-weight:700}.ttp .ok{color:#7ddc9b;font-weight:700}
 .dlg{position:fixed;inset:0;z-index:1000;overscroll-behavior:contain;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
 .dlg>div{background:var(--panel);border-top:2px solid var(--line);width:100%;max-width:620px;max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;
   padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
@@ -350,7 +356,7 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-rozkaz" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5"/><path d="M4 13.5V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-ustawienia" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-glos" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol><symbol id="i-cisza" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-pozycja" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-stacja" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9l6-5 6 5v12M10 21v-5h4v5"/></symbol><symbol id="i-przejazd" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol><symbol id="i-semafor" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="11" r="1.5"/><path d="M12 16v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-hamulec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol><symbol id="i-schemat" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20M6 8l6 8M18 8l-3 4"/><rect x="9" y="3" width="2" height="4"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-zegar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-rozkaz" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5"/><path d="M4 13.5V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-ustawienia" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol><symbol id="i-glos" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol><symbol id="i-cisza" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M22 9l-6 6M16 9l6 6"/></symbol><symbol id="i-pozycja" viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-stacja" viewBox="0 0 24 24"><path d="M4 21h16M6 21V9l6-5 6 5v12M10 21v-5h4v5"/></symbol><symbol id="i-przejazd" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol><symbol id="i-semafor" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="11" r="1.5"/><path d="M12 16v6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-hamulec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol><symbol id="i-schemat" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20M6 8l6 8M18 8l-3 4"/><rect x="9" y="3" width="2" height="4"/></symbol></svg>
 <div id="map"></div>
 <button id="lineChip" aria-label="Zmień linię i ustawienia">Linia 202 ▾</button>
 <button id="followBtn" class="on" aria-label="Śledź moją pozycję"><svg class="ic"><use href="#i-pozycja"/></svg></button>
@@ -377,11 +383,22 @@ button.danger{border-color:var(--v20);color:#ff8a8d}
     <button id="listBtn"><svg class="ic"><use href="#i-list"/></svg><span>Lista</span></button>
     <button id="rozBtn"><svg class="ic"><use href="#i-rozkaz"/></svg><span>Rozkaz<span class="cnt" id="rozCnt" hidden></span></span></button>
     <button id="schBtn"><svg class="ic"><use href="#i-schemat"/></svg><span>Schematy</span></button>
+    <button id="ttBtn"><svg class="ic"><use href="#i-zegar"/></svg><span>Rozkład</span></button>
     <button id="brakeBtn"><svg class="ic"><use href="#i-hamulec"/></svg><span>Hamulec</span></button>
     <button id="setBtn"><svg class="ic"><use href="#i-ustawienia"/></svg><span>Ustawienia</span></button>
   </nav>
 </div>
 
+<div class="dlg" id="ttDlg" hidden><div class="tall">
+  <div class="sh"><h2>Rozkład pociągu</h2><button id="ttClose">Zamknij</button></div>
+  <div id="ttInfo" class="tt-info">Wczytywanie rozkładu…</div>
+  <div id="ttCur"></div>
+  <div class="tt-secs" id="ttSecs"></div>
+  <div class="tt-ctl"><input type="date" id="ttDate" aria-label="Data kursu"><input id="ttNum" inputmode="numeric" placeholder="Nr pociągu" aria-label="Numer pociągu"><input id="ttSt" list="ttStList" placeholder="Z (stacja)" aria-label="Stacja początkowa"><input id="ttTo" list="ttStList" placeholder="Do (opcjonalnie)" aria-label="Stacja końcowa"><datalist id="ttStList"></datalist></div>
+  <div id="ttList"></div>
+  <div class="tt-imp"><label class="btnl">Import ZIP GTFS <input type="file" id="ttZip" accept=".zip,application/zip" hidden></label><a href="https://www.skm.pkp.pl/gtfs-mi-kpd.zip" target="_blank" rel="noopener">Pobierz ZIP SKM ↗</a><a href="https://portalpasazera.pl/" target="_blank" rel="noopener">Portal Pasażera ↗</a></div>
+  <div class="tt-info">Dane: oficjalny rozkład GTFS publikowany przez PKP SKM w Trójmieście (ten sam, którego używa Perony PL). Bez opóźnień na żywo – opóźnienie przy przystanku to szacunek z GPS.</div>
+</div></div>
 <div class="dlg" id="listDlg" hidden><div class="tall">
   <div class="sh"><h2 id="listTitle">Ostrzeżenia</h2><button id="listClose">Zamknij</button></div>
   <div class="chips" id="torChips"></div>
@@ -1190,6 +1207,122 @@ function poiZoom(){ if(!HASMAP||!poiLayer||!OPT.poi) return; const z=map.getZoom
   if(z>=11) poiLayer.addTo(map); else map.removeLayer(poiLayer);
   if(z>=14) sigLayer.addTo(map); else map.removeLayer(sigLayer); }
 if(HASMAP) map.on('zoomend',poiZoom);
+/* ===== Rozkład pociągów (GTFS PKP SKM) ===== */
+let TT=null, TRAIN=null; try{TRAIN=JSON.parse(localStorage.getItem('train')||'null');}catch(e){}
+const ttNorm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]/g,'');
+const ttHM=t=>t==null?'—':String(Math.floor(t/3600)%24).padStart(2,'0')+':'+String(Math.floor(t/60)%60).padStart(2,'0');
+const ttDay=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+let ttDBp=null; function ttDB(){return ttDBp||(ttDBp=new Promise((ok,no)=>{try{const r=indexedDB.open('mwos-tt',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}}));}
+async function ttPut(v){try{const db=await ttDB();await new Promise(ok=>{const t=db.transaction('d','readwrite');t.objectStore('d').put(v,'skm');t.oncomplete=ok;t.onerror=ok;});}catch(e){}}
+async function ttGet(){try{const db=await ttDB();return await new Promise(ok=>{const q=db.transaction('d').objectStore('d').get('skm');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null);});}catch(e){return null;}}
+async function ttLoad(){
+  if(TT) return TT;
+  const loc=await ttGet();
+  try{const r=await fetch('skm.json',{cache:'no-cache'}); if(r.ok){const j=await r.json(); if(!loc||!loc.imported||(j.made||'')>(loc.made||'')){TT=j;ttPut(j);return TT;}}}catch(e){}
+  TT=loc; return TT;
+}
+// --- ZIP + CSV (import własnego pliku GTFS) ---
+async function ttUnzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),out={};let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--; if(e<0) throw new Error('To nie jest plik ZIP');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){
+    const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl)).split('/').pop(); p+=46+nl+xl+cl;
+    if(!/\.txt$/i.test(name)) continue;
+    const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true), data=u8.subarray(st,st+csz);
+    const raw=meth===0?data:new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    out[name.toLowerCase()]=new TextDecoder().decode(raw).replace(/^﻿/,'');
+  }
+  return out;
+}
+function ttCsv(t){
+  if(!t) return []; const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"') q=true; else if(c===','){row.push(f);f='';} else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.length>1||row[0])rows.push(row);row=[];} else f+=c;}
+  if(f||row.length){row.push(f);rows.push(row);}
+  const h=rows.shift()||[]; return rows.map(r=>{const o={};h.forEach((k,j)=>o[k.trim()]=r[j]);return o;});
+}
+function ttBuild(F){
+  const sec=x=>{if(!x)return null;const a=x.split(':');return +a[0]*3600+ +a[1]*60+ +(a[2]||0);};
+  const names=[],nIdx={},sMap={};
+  ttCsv(F['stops.txt']).forEach(s=>{const nm=(s.stop_name||'').trim();const k=ttNorm(nm);if(nIdx[k]==null){nIdx[k]=names.length;names.push(nm);}sMap[s.stop_id]=nIdx[k];});
+  const svc={};
+  ttCsv(F['calendar.txt']).forEach(c=>{svc[c.service_id]=[c.start_date,c.end_date,['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>c[d]||'0').join(''),[],[]];});
+  ttCsv(F['calendar_dates.txt']).forEach(c=>{const s=svc[c.service_id]||(svc[c.service_id]=['99999999','00000000','0000000',[],[]]);(c.exception_type==='1'?s[3]:s[4]).push(c.date);});
+  const tr={};ttCsv(F['trips.txt']).forEach(t=>{tr[t.trip_id]={n:(t.trip_short_name||t.trip_id||'').trim(),h:(t.trip_headsign||'').trim(),s:t.service_id,st:[]};});
+  ttCsv(F['stop_times.txt']).forEach(x=>{const t=tr[x.trip_id];if(t)t.st.push([+x.stop_sequence,sMap[x.stop_id],sec(x.arrival_time),sec(x.departure_time)]);});
+  const trips=[];Object.values(tr).forEach(t=>{if(t.st.length<2)return;t.st.sort((a,b)=>a[0]-b[0]);trips.push([t.n,t.h||names[t.st[t.st.length-1][1]],t.s,t.st.map(x=>x[1]),t.st.map(x=>x[2]),t.st.map(x=>x[3])]);});
+  let mn='99999999',mx='00000000';Object.values(svc).forEach(v=>{const ds=[...v[3]];if(v[2]!=='0000000'){ds.push(v[0],v[1]);}ds.forEach(d=>{if(d<mn)mn=d;if(d>mx)mx=d;});});
+  return {src:'PKP SKM (GTFS)',from:mn,to:mx,made:new Date().toISOString(),names,svc,trips};
+}
+function ttOn(T,sid,d){const v=T.svc[sid];if(!v)return false;if(v[4].includes(d))return false;if(v[3].includes(d))return true;if(d<v[0]||d>v[1])return false;const wd=(new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8)).getDay()+6)%7;return v[2][wd]==='1';}
+// --- UI ---
+let ttSel=null;
+async function openTT(){
+  openSheet('ttDlg'); const T=await ttLoad();
+  const info=$$('ttInfo');
+  if(!T){info.innerHTML='Brak rozkładu w telefonie. Pobierz ZIP SKM (link niżej) i wczytaj go przyciskiem „Import ZIP GTFS”.';$$('ttList').innerHTML='';renderTTcur();return;}
+  const f=x=>x.slice(6,8)+'.'+x.slice(4,6)+'.'+x.slice(0,4);
+  info.textContent=`Rozkład planowy ${f(T.from)} – ${f(T.to)} · ${T.trips.length} kursów · ${T.src}`;
+  if(!$$('ttDate').value){const d=new Date();$$('ttDate').value=d.toISOString().slice(0,10);}
+  $$('ttStList').innerHTML=T.names.map(n=>`<option value="${esc(n)}">`).join('');
+  if(!$$('ttSt').value){let nm=localStorage.getItem('tt-st')||'';
+    if(cur){const L=stopsList();let b=null;L.forEach(s=>{const m=Math.abs(s.k-cur.k);if(!b||m<b.m)b={s,m};});if(b&&b.m<3)nm=b.s.name;}
+    const hit=T.names.find(n=>ttNorm(n)===ttNorm(nm)); $$('ttSt').value=hit||nm;}
+  ttSel=null; renderTTcur(); renderTT();
+}
+function renderTTcur(){
+  const el=$$('ttCur');
+  if(!TRAIN){el.innerHTML='';return;}
+  el.innerHTML=`<div class="tt-cur"><div><small>Wybrany pociąg</small><br><b>${esc(TRAIN.n)}</b> → ${esc(TRAIN.h)} <small>(${esc(TRAIN.d.slice(6,8)+'.'+TRAIN.d.slice(4,6))})</small></div><button id="ttShow">Pokaż</button><button id="ttDrop">Usuń</button></div>`;
+  $$('ttDrop').onclick=()=>{TRAIN=null;try{localStorage.removeItem('train');}catch(e){}renderTTcur();renderStop();};
+  $$('ttShow').onclick=()=>showTrain(TRAIN,true);
+}
+const TT_SECS=[['Lębork','Gdańsk Śródmieście'],['Słupsk','Gdynia Główna'],['Gdynia Główna','Tczew'],['Tczew','Laskowice Pomorskie'],['Tczew','Malbork'],['Malbork','Elbląg'],['Malbork','Iława Główna'],['Słupsk','Ustka']];
+function renderTTsecs(){const el=$$('ttSecs');const a=ttNorm($$('ttSt').value),b=ttNorm($$('ttTo').value);
+  el.innerHTML=TT_SECS.map(([x,y],i)=>`<button data-i="${i}" class="${(ttNorm(x)===a&&ttNorm(y)===b)||(ttNorm(x)===b&&ttNorm(y)===a)?'on':''}">${esc(x)} – ${esc(y)}</button>`).join('');
+  el.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{const [x,y]=TT_SECS[+bt.dataset.i];const fx=n=>(TT&&TT.names.find(m=>ttNorm(m)===ttNorm(n)))||n;
+    if(ttNorm($$('ttSt').value)===ttNorm(fx(x))&&ttNorm($$('ttTo').value)===ttNorm(fx(y))){$$('ttSt').value=fx(y);$$('ttTo').value=fx(x);}else{$$('ttSt').value=fx(x);$$('ttTo').value=fx(y);}
+    $$('ttNum').value='';renderTTsecs();renderTT();});}
+function renderTT(){
+  const T=TT,box=$$('ttList'); if(!T) return; renderTTsecs();
+  const d=($$('ttDate').value||'').replace(/-/g,''), num=$$('ttNum').value.trim(), st=ttNorm($$('ttSt').value), to=ttNorm($$('ttTo').value), now=new Date(), nowS=now.getHours()*3600+now.getMinutes()*60;
+  const si=T.names.findIndex(n=>ttNorm(n)===st), ti=to?T.names.findIndex(n=>ttNorm(n)===to):-1;
+  let rows=[];
+  T.trips.forEach((t,i)=>{
+    if(!ttOn(T,t[2],d)) return;
+    if(num){ if(!String(t[0]).includes(num)) return; rows.push({i,t,time:t[5][0],at:0}); return; }
+    if(si<0) return; const j=t[3].indexOf(si); if(j<0||j===t[3].length-1) return;
+    let k=-1; if(to){ if(ti<0) return; k=t[3].indexOf(ti,j+1); if(k<0) return; }
+    rows.push({i,t,time:t[5][j]!=null?t[5][j]:t[4][j],at:j,arr:k>=0?t[4][k]:null});
+  });
+  rows.sort((a,b)=>a.time-b.time);
+  if(!rows.length){box.innerHTML=`<p class="tt-info">${num?'Brak pociągu o tym numerze w wybranym dniu.':si<0?'Wybierz odcinek albo wpisz stację (podpowiedzi z listy).':to&&ti<0?'Nie znam stacji „Do” – wybierz z podpowiedzi.':'Brak pociągów w wybranym dniu.'}</p>`;return;}
+  const today=d===ttDay(now);
+  box.innerHTML=rows.slice(0,400).map(r=>{const t=r.t,first=T.names[t[3][0]],last=T.names[t[3][t[3].length-1]];
+    const cls=today&&r.time<nowS-60?'past':'';
+    return `<button class="tt-row ${cls}" data-i="${r.i}" data-j="${r.at}"><b>${ttHM(r.time)}</b><span><b style="font:inherit;font-weight:700">${esc(t[0])}</b> → ${esc(t[1])}<small>${r.arr!=null?'przyj. do '+esc($$('ttTo').value)+' '+ttHM(r.arr)+' · ':''}${esc(first)} → ${esc(last)}</small></span></button>`;}).join('');
+  box.querySelectorAll('.tt-row').forEach(b=>b.onclick=()=>{const t=T.trips[+b.dataset.i];showTrain({n:String(t[0]),h:t[1],d,st:t[3].map((x,k)=>[T.names[x],t[4][k],t[5][k]])},false,+b.dataset.j);});
+  if(today){const f=box.querySelector('.tt-row:not(.past)'); if(f) setTimeout(()=>f.scrollIntoView({block:'center'}),50);}
+}
+function showTrain(tr,isCur,from){
+  const box=$$('ttList');
+  box.innerHTML=`<div class="tt-cur"><div><b>${esc(tr.n)}</b> → ${esc(tr.h)}<br><small>${esc(tr.st[0][0])} ${ttHM(tr.st[0][2])} → ${esc(tr.st[tr.st.length-1][0])} ${ttHM(tr.st[tr.st.length-1][1])}</small></div>${isCur?'':'<button id="ttPick" class="pri">Jadę tym</button>'}<button id="ttBack">Wróć</button></div>`+
+    tr.st.map((s,k)=>`<div class="tt-st${schIsStation(s[0])?' big':''}" style="${from!=null&&k<from?'opacity:.45':''}"><b>${esc(s[0])}</b><span>${k?ttHM(s[1]):''}</span><span>${k<tr.st.length-1?ttHM(s[2]):''}</span></div>`).join('');
+  $$('ttBack').onclick=()=>renderTT();
+  const pk=$$('ttPick'); if(pk) pk.onclick=()=>{TRAIN=tr;try{localStorage.setItem('train',JSON.stringify(tr));}catch(e){}renderTTcur();renderStop();$$('ttDlg').hidden=true;};
+}
+function trainAt(name){ if(!TRAIN) return null; const k=ttNorm(name); const s=TRAIN.st.find(x=>ttNorm(x[0])===k); return s||null; }
+setTimeout(function(){
+  $$('ttBtn').onclick=openTT; $$('ttClose').onclick=()=>{$$('ttDlg').hidden=true;};
+  ['ttDate','ttSt','ttTo','ttNum'].forEach(id=>$$(id).addEventListener('input',()=>{if(id==='ttSt')try{localStorage.setItem('tt-st',$$('ttSt').value);}catch(e){} renderTT();}));
+  $$('ttZip').onchange=async e=>{const f=e.target.files[0]; if(!f) return; const info=$$('ttInfo'); info.textContent='Rozpakowuję i przeliczam rozkład…';
+    try{const F=await ttUnzip(await f.arrayBuffer()); if(!F['stop_times.txt']) throw new Error('W ZIP brak stop_times.txt'); const T=ttBuild(F); T.imported=1; TT=T; await ttPut(T); openTT();}
+    catch(err){info.textContent='Błąd importu: '+(err.message||err);} e.target.value='';};
+},0);
+
 /* ===== Następny przystanek ===== */
 function stopsList(){
   if(STOPS[LINE]) return STOPS[LINE].filter(s=>OPT.skmStops!==false||s[2]!=='skm').map(s=>({k:s[0],name:s[1],approx:s[2]==='a'?1:0}));
@@ -1202,6 +1335,9 @@ function chime(){ if(!OPT.beep||muted) return; try{ actx=actx||new (window.Audio
   [[0,659],[0.28,523]].forEach(([t,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
     const a=actx.currentTime+t;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.32,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.9);o.start(a);o.stop(a+.95);}); }catch(e){} }
 const mSay=m=>m>=1?(Math.round(m*10)/10).toString().replace('.',',')+' kilometra':Math.round(m*1000/50)*50+' metrów';
+function ttLine(best,eta){const s=trainAt(best.s.name); if(!s) return TRAIN?`<span class="ttp">${esc(TRAIN.n)}: brak w rozkładzie</span>`:''; const plan=s[1]!=null?s[1]:s[2];
+  let dl=''; if(eta!=null&&plan!=null&&TRAIN.d===ttDay(new Date())){const n=new Date(),now=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();let diff=Math.round((now+eta*60-plan)/60); if(diff<-720)diff+=1440; dl=` · <span class="${diff>1?'late':'ok'}">${diff>0?'+':''}${diff} min</span>`;}
+  return `<span class="ttp">${esc(TRAIN.n)}: przyj. ${ttHM(s[1])} · odj. ${ttHM(s[2])}${dl}</span>`;}
 function renderStop(){
   const el=document.getElementById('nstop');
   if(!cur||cur.off>(mode==='osm'?300:3000)){el.hidden=true;return;}
@@ -1211,7 +1347,7 @@ function renderStop(){
   if(!best){el.hidden=true;return;}
   const v=cur.kmh, eta=v&&v>3?Math.round(best.m/v*60):null;
   el.hidden=false; el.classList.toggle('soon',best.m<=OPT.stopD/1000);
-  el.innerHTML=`<svg class="ic"><use href="#i-stacja"/></svg><div class="nm"><small>Następny przystanek${d?'':' (kierunek nieznany)'}</small><b>${esc(best.s.name)}</b></div>
+  el.innerHTML=`<svg class="ic"><use href="#i-stacja"/></svg><div class="nm"><small>Następny przystanek${d?'':' (kierunek nieznany)'}</small><b>${esc(best.s.name)}</b>${ttLine(best,eta)}</div>
     <div class="ds">${fmtDist(best.m)}${best.s.approx?'*':''}<small>${eta!=null?(eta<1?'< 1 min':'ok. '+eta+' min'):'km '+fmtKm(best.s.k)}</small></div>
     ${schIsStation(best.s.name)?`<button class="sb" data-sch="${esc(best.s.name)}"><svg class="ic"><use href="#i-schemat"/></svg>Schemat</button>`:''}`;
   const sbb=el.querySelector('.sb'); if(sbb) sbb.onclick=e=>{e.stopPropagation(); openSch(sbb.dataset.sch);};
@@ -1306,7 +1442,7 @@ torSel.onchange=()=>{setupLine();renderNext();renderList();};
 
 /* ===== Panele (telefon) ===== */
 const $$=id=>document.getElementById(id);
-function openSheet(id){['listDlg','setDlg','rozDlg','wosDlg','brakeDlg'].forEach(x=>{if(x!==id)$$(x).hidden=true;});$$(id).hidden=false;$$(id).firstElementChild.scrollTop=0;}
+function openSheet(id){['listDlg','setDlg','rozDlg','wosDlg','brakeDlg','ttDlg'].forEach(x=>{if(x!==id)$$(x).hidden=true;});$$(id).hidden=false;$$(id).firstElementChild.scrollTop=0;}
 $$('listBtn').onclick=$$('next').onclick=()=>{openSheet('listDlg');renderList();};
 $$('listClose').onclick=()=>{$$('listDlg').hidden=true;};
 $$('setBtn').onclick=$$('lineChip').onclick=()=>openSheet('setDlg');
