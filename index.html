@@ -1367,10 +1367,15 @@ function renderStop(){
   const pass=tset?ahead(list0).filter(x=>x.m<best.m&&!tset.has(ttNorm(x.s.name))):[];
   let soon='';
   if(!TRAIN&&TT){const dd0=ttDay(new Date()),n0=new Date(),now0=n0.getHours()*3600+n0.getMinutes()*60,si=TT.names.findIndex(x=>ttNorm(x)===ttNorm(best.s.name));
-    const all=list0.map(x=>({x,m:d>0?x.k-k:d<0?k-x.k:0})), beh=d?all.filter(o=>o.m<-0.05).sort((p,q)=>q.m-p.m)[0]:null, aft=d?all.filter(o=>o.m>best.m+0.05).sort((p,q)=>p.m-q.m)[0]:null;
-    const bi=beh?TT.names.findIndex(x=>ttNorm(x)===ttNorm(beh.x.name)):-1, ai=aft?TT.names.findIndex(x=>ttNorm(x)===ttNorm(aft.x.name)):-1;
+    let behN=[],aftN=[];
+    if(d){const bn=ttNorm(best.s.name); let ord=null;
+      if(ROUTE){const rs=routeStops().map(x=>x[1]), fw=d*routeSign(LINE); const i=rs.findIndex(x=>ttNorm(x)===bn); if(i>=0&&fw){ord=fw>0?rs:rs.slice().reverse();}}
+      if(ord){const i=ord.findIndex(x=>ttNorm(x)===bn); behN=ord.slice(0,i); aftN=ord.slice(i+1);}
+      else{const all=list0.map(x=>({x,m:d>0?x.k-k:k-x.k})); behN=all.filter(o=>o.m<best.m-0.05).map(o=>o.x.name); aftN=all.filter(o=>o.m>best.m+0.05).map(o=>o.x.name);}}
+    const toIdx=A=>new Set(A.map(n=>TT.names.findIndex(x=>ttNorm(x)===ttNorm(n))).filter(i=>i>=0));
+    const BS=toIdx(behN), AS=toIdx(aftN);
     if(si>=0){const a=[];TT.trips.forEach(t=>{const j=t[3].indexOf(si);if(j<0||!ttOn(TT,t[2],dd0))return;
-      if(bi>=0){const q=t[3].indexOf(bi); if(q>j) return;} if(ai>=0){const q=t[3].indexOf(ai); if(q>=0&&q<j) return;}
+      let bad=false; for(let q=0;q<t[3].length&&!bad;q++){if(q===j)continue; const x=t[3][q]; if(q>j&&BS.has(x)) bad=true; if(q<j&&AS.has(x)) bad=true;} if(bad) return;
       const last=j===t[3].length-1, tm=last?t[4][j]:t[5][j];if(tm==null||tm<now0-300||tm>now0+3600)return;a.push([tm,t[0],last?'koniec biegu':t[1]]);});
       a.sort((x,y)=>x[0]-y[0]); if(a.length) soon=`<span class="ttp" style="opacity:.8">tu staje: ${a.slice(0,3).map(x=>esc(x[1])+' '+ttHM(x[0])+(x[2]==='koniec biegu'?' (koniec biegu)':' → '+esc(x[2]))).join(' · ')}</span>`;}}
   const more=tset?up.slice(1,4).map(x=>{const t=trainAt(x.s.name);return esc(x.s.name)+' '+ttHM(t&&(t[1]!=null?t[1]:t[2]));}):[];
@@ -1773,17 +1778,19 @@ const EZT=[
   // tabela pojazdów (2026-12): pr/ld = [masa, masa hamująca] próżny/ładowny [t]; wy – % masy ham., który zostaje po wyłączeniu hamulca (null = brak danych); len [m]; pz – ciśnienie w przewodzie zasilającym [MPa]
   {id:'en57',nm:'EN57 (Enka)',sh:'EN57',pr:[123,130],ld:[138,144],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en71',nm:'EN71 (Jamnik)',sh:'EN71',pr:[178,164],ld:[198,225],wy:65,len:87,pz:'0,7',wag:4},
-  {id:'akm',nm:'EN57AKM',sh:'EN57AKM',pr:[125,142],ld:[138,172],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'akm',ed:1,nm:'EN57AKM',sh:'EN57AKM',pr:[125,142],ld:[138,172],wy:50,len:65,pz:'0,7',wag:3},
   {id:'31we',nm:'31WE (Impuls I)',sh:'31WE',pr:[136,224],ld:[173,282],wy:60,len:75,pz:'1,0',wag:4},
   {id:'31webb',nm:'31WEbb (Impuls II)',sh:'31WEbb',pr:[145,228],ld:[175,273],wy:60,len:76,pz:'1,0',wag:4},
   {id:'58we',nm:'58WE (Impuls II)',sh:'58WE',pr:[162,250],ld:[197,296],wy:60,len:79,pz:'1,0',wag:3},
-  {id:'en71-045',nm:'EN71 045 (Żółwik)',sh:'EN71',pr:[178,224],ld:[197,257],wy:65,len:87,pz:'0,7',wag:4},
-  {id:'en57ap',nm:'EN57-AP',sh:'EN57AP',pr:[125,158],ld:[149,179],wy:50,len:65,pz:'0,7',wag:3},
-  {id:'en57al',nm:'EN57-AL',sh:'EN57AL',pr:[132,158],ld:[170,179],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'en71-045',ed:1,nm:'EN71 045 (Żółwik)',sh:'EN71',pr:[178,224],ld:[197,257],wy:65,len:87,pz:'0,7',wag:4},
+  {id:'en57ap',ed:1,nm:'EN57-AP',sh:'EN57AP',pr:[125,158],ld:[149,179],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'en57al',ed:1,nm:'EN57-AL',sh:'EN57AL',pr:[132,158],ld:[170,179],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en57ald',nm:'EN57-ALD',sh:'EN57ALD',pr:[132,142],ld:[156,175],wy:50,len:65,pz:'0,7',wag:3},
   {id:'45we',nm:'45WE (EN90, Impuls)',sh:'45WE',pr:[169,276],ld:[207,335],wy:60,len:90,pz:'1,0',wag:5},
   {id:'36wehb',nm:'36WEhb (Impuls)',sh:'36WEhb',pr:[122,228],ld:[143,228],wy:60,len:59,pz:'1,0',wag:3}
 ];
+// Zarządzenie wewn. Nacz. Sekcji Przewozów SKM nr 16/2026 (od 13.12.2026): EN57 i EN71 – Mhr dla nastawienia „ep”; EN57AKM, EN57AL, EN57AP, EN71-045 (ed:1) – Mhr dla nastawienia „E” (hamulec ED).
+// Przy uszkodzonym/wyłączonym ED: dane „ep” i Vmax 110 km/h. Wartości „ep” dla typów ed:1 wpisuje użytkownik (BK.ep), bo zarządzenie ich nie podaje.
 const EZT_OLD={'akm-mm':'akm','akm-op':'akm','31weg':'31we','en71ns':'en71-045','en57-71':'en57'};
 const EZTbyId=id=>EZT.find(e=>e.id===id);
 // Składy do wyboru: każdy typ pojedynczo i podwójnie + para EN57 + EN71
@@ -1806,11 +1813,13 @@ const bkSave=()=>saveLS('brake2',BK);
 const relPw=()=>PWREL[BK.from+'>'+BK.to];
 function bkCalc(){
   const set=SETS.find(x=>x.id===BK.set)||SETS[0];
-  let Mo=0,Mhr=0,len=0; const det=set.u.map((id,i)=>{const e=EZTbyId(id);const [m,mh0]=e[BK.load];const off=!!(BK.off||[])[i];const mh=off&&e.wy!=null?Math.floor(mh0*e.wy/100+1e-9):mh0;Mo+=m;Mhr+=mh;len+=e.len;return {e,m,mh0,mh,off};});
+  let Mo=0,Mhr=0,len=0; BK.ep=BK.ep||{}; const edOff=!BK.yes.e17; let epMiss=[];
+  const det=set.u.map((id,i)=>{const e=EZTbyId(id);let [m,mh0]=e[BK.load]; let nast=e.ed?'E':'ep'; if(e.ed&&edOff){const v=parseFloat(String((BK.ep[e.id]||{})[BK.load]||'').replace(',','.')); if(v>0){mh0=v;nast='ep';} else {epMiss.push(e.sh);nast='E?';}}const off=!!(BK.off||[])[i];const mh=off&&e.wy!=null?Math.floor(mh0*e.wy/100+1e-9):mh0;Mo+=m;Mhr+=mh;len+=e.len;return {e,m,mh0,mh,off,nast};});
   const ov=set.ovr&&set.ovr[BK.load]; if(ov){ Mo=ov[0]; Mhr=ov[1]-det.reduce((a,d)=>a+(d.mh0-d.mh),0); det.forEach(d=>d.m=0); }
   const Pw=parseFloat(String(BK.pw).replace(',','.'))||0;
   const Mhw=Math.ceil(Mo*Pw/100-1e-9), Pr=Mo?Math.floor(Mhr*100/Mo+1e-9):0;
-  return {set,det,len,Mos:Mo,Mo,Mhw,Mhr,Pw,Pr,ok:Mo>0&&Pw>0&&Mhr>=Mhw};
+  const hasEd=det.some(d=>d.e.ed); epMiss=[...new Set(epMiss)];
+  return {set,det,len,Mos:Mo,Mo,Mhw,Mhr,Pw,Pr,ok:Mo>0&&Pw>0&&Mhr>=Mhw&&!epMiss.length,hasEd,edOff,epMiss,v110:hasEd&&edOff};
 }
 const YES=[['e17','17. Hamulec elektrodynamiczny'],['e18','18. Sterowanie el-pneum.'],['e19','19. Zamykanie drzwi'],['e20','20. Inne urządzenia']];
 function bkUnits(set){const parts=set.u.map((id,i)=>({sh:EZTbyId(id).sh,n:(BK.nr[i]||'').trim()})).filter(x=>x.n);if(!parts.length)return '';
@@ -1833,6 +1842,14 @@ function bkRender(){
   $('bkNrs').innerHTML=set.u.map((id,i)=>{const e=EZTbyId(id),off=!!BK.off[i];return `<div class="${set.u.length===1?'full':''}" style="display:flex;flex-direction:column;gap:6px;min-width:0${set.u.length===1?';grid-column:1/-1':''}">
     <label>Nr ${i+1}. zespołu (${esc(e.sh)})<input data-nr="${i}" inputmode="numeric" placeholder="np. 1135" value="${esc(BK.nr[i]||'')}"></label>
     ${e.wy==null?'<button disabled style="opacity:.6">Wyłączenie hamulca<br><small>brak danych dla tego typu</small></button>':`<button data-off="${i}" class="${off?'danger on-off':''}" style="${off?'background:rgba(240,68,58,.22)':''}">${off?`Hamulec WYŁĄCZONY<br><small>zostaje ${e.wy}% masy ham.</small>`:'Hamulec sprawny<br><small>dotknij, aby wyłączyć</small>'}</button>`}</div>`;}).join('');
+  { const r0=bkCalc(); let h='';
+    if(r0.hasEd){ const eds=[...new Set(r0.det.filter(d=>d.e.ed).map(d=>d.e))];
+      h=`<div class="full" style="grid-column:1/-1;font-size:13px;padding:8px 10px;border-radius:10px;background:${r0.edOff?'rgba(240,68,58,.18)':'var(--panel2)'}">`+
+        (r0.edOff?`<b>Hamulec ED wyłączony/uszkodzony</b> (pkt 17 = NIE) → Mhr wg nastawienia <b>„ep”</b> i <b>Vmax 110 km/h</b> (Zarz. 16/2026).`+
+          eds.map(e=>`<div style="display:flex;gap:6px;align-items:center;margin-top:6px">${esc(e.sh)} Mhr „ep” ${BK.load==='pr'?'próżny':'ładowny'} [t]: <input data-ep="${e.id}" inputmode="numeric" style="width:80px" value="${esc((BK.ep[e.id]||{})[BK.load]||'')}" placeholder="wpisz"></div>`).join('')
+          :`Mhr wg nastawienia <b>„E”</b> (hamulec elektrodynamiczny) – Zarz. 16/2026. Jeśli ED uszkodzony/wyłączony, ustaw pkt 17 na NIE.`)+'</div>'; }
+    let box=$('bkEd'); if(!box){box=document.createElement('div');box.id='bkEd';box.className='grid';$('bkNrs').after(box);} box.innerHTML=h;
+    box.querySelectorAll('input[data-ep]').forEach(inp=>inp.oninput=()=>{const id=inp.dataset.ep;BK.ep[id]=BK.ep[id]||{};BK.ep[id][BK.load]=inp.value;bkSave();bkOut();}); }
   $('bkNrs').querySelectorAll('button[data-off]').forEach(b=>b.onclick=()=>{const i=+b.dataset.off;BK.off[i]=!BK.off[i];bkSave();bkRender();});
   $('bkNrs').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{BK.nr[+inp.dataset.nr]=inp.value;bkSave();bkOut();});
   const opt=v=>STAC.map(st=>`<option ${st===v?'selected':''}>${st}</option>`).join('');
@@ -1861,6 +1878,8 @@ function bkVmaxOut(r){
   else h=`Przy Pr <b>${r.Pr}%</b>: największa dopuszczalna prędkość <b style="font-size:22px">${best.sp} km/h</b><div style="font-weight:500;font-size:13px">tablica ${t===irTab()?({400:'A',700:'B',1000:'C',1300:'D'}[BK.droga]):''}, pochylenie ${g}‰ – w rubryce ${best.sp} km/h jest ${best.v}% (równa lub najbliższa mniejsza od ${r.Pr}%)</div>`;
   if(pwV) h+=`<div style="font-weight:500;font-size:13px;margin-top:4px">Dla ${pwV.sp} km/h tablica wymaga ${pwV.v==null?'– (poza tablicą)':pwV.v+'%'}${pwV.v!=null?(r.Pr>=pwV.v?' – Pr wystarcza.':` – Pr za mały o ${pwV.v-r.Pr} pkt.`):''}</div>`;
   if(r.Pw&&!r.ok) h+=`<div style="font-weight:500;font-size:13px;margin-top:6px">§ 21 ust. 9: przy Mhr ${r.Mhr} t i Pw ${r.Pw}% pociąg może mieć najwyżej Mo = ${Math.floor(r.Mhr*100/r.Pw)} t.<br>§ 21 ust. 10–11: obniżenie prędkości zatwierdza dyspozytor liniowy, a dyżurny ruchu wydaje rozkaz pisemny z największą dozwoloną prędkością.</div>`;
+  if(r.v110) h+=`<div style="font-weight:700;margin-top:6px">⚠ Hamulec ED wyłączony/uszkodzony – prędkość maksymalna pociągu najwyżej 110 km/h (Zarz. 16/2026).</div>`;
+  if(r.epMiss&&r.epMiss.length) h+=`<div style="font-weight:700;margin-top:6px">Brak Mhr „ep” dla: ${esc(r.epMiss.join(', '))} – wpisz wartość z tabeli t-5 przy składzie.</div>`;
   el.className='verdict '+(!best?'bad':(r.ok?'ok':'bad')); el.innerHTML=h;
 }
 function bkPwSync(fromRel){
@@ -1900,8 +1919,9 @@ function bkOut(){
   const v=$('bkVerd'); v.className='verdict '+(r.Pw?(r.ok?'ok':'bad'):'');
   bkVmaxOut(r);
   const offTxt=r.det.filter(d=>d.off).map(d=>`${d.e.sh}: ${d.mh0} t × ${d.e.wy}% = ${d.mh} t`).join('; ');
-  v.innerHTML=(!r.Pw?'Wpisz Pw.':r.ok?`✓ Masa hamująca wystarczająca: Mhr ${r.Mhr} t ≥ Mhw ${r.Mhw} t (zapas ${r.Mhr-r.Mhw} t)`:`✗ Za mała masa hamująca: brakuje ${r.Mhw-r.Mhr} t – przy tym Pw pociąg nie może jechać`)
-    +`<div style="font-weight:500;font-size:13px;margin-top:4px;opacity:.9">Długość składu: ${r.len} m${offTxt?` · wyłączony hamulec – ${esc(offTxt)}`:''}</div>`;
+  const nastTxt=r.det.map(d=>d.e.sh+' – nastawienie „'+d.nast.replace('?','')+'”').filter((x,i,a)=>a.indexOf(x)===i).join(', ');
+  v.innerHTML=(r.epMiss.length?`Wpisz Mhr „ep” dla ${esc(r.epMiss.join(', '))} (hamulec ED wyłączony).`:!r.Pw?'Wpisz Pw.':r.ok?`✓ Masa hamująca wystarczająca: Mhr ${r.Mhr} t ≥ Mhw ${r.Mhw} t (zapas ${r.Mhr-r.Mhw} t)`:`✗ Za mała masa hamująca: brakuje ${r.Mhw-r.Mhr} t – przy tym Pw pociąg nie może jechać`)
+    +`<div style="font-weight:500;font-size:13px;margin-top:4px;opacity:.9">Mhr: ${esc(nastTxt)}${r.v110?' · Vmax 110 km/h':''}<br>Długość składu: ${r.len} m${offTxt?` · wyłączony hamulec – ${esc(offTxt)}`:''}</div>`;
   const rows=bkRows(r); $('bkPaper').innerHTML=paperHtml(rows.map(x=>x),r.ok); if(!$('paperFull').hidden) $('bkPaperFull').innerHTML=paperHtml(rows,r.ok);
   $('bkCard').innerHTML=rows.map(([n,l,val])=>`<tr><td class="n">${n}</td><td class="l">${esc(l)}</td><td class="v">${esc(String(val))}</td></tr>`).join('');
 }
@@ -3204,11 +3224,16 @@ function schRenderList(){
     Object.keys(m).forEach(k=>m[k]===undefined&&delete m[k]); schSave(); $$('schEdit').hidden=true; schShow(n); };
 })();
 
+function routeSign(l){const R=ROUTE&&ROUTES[ROUTE]; const g=R&&R.segs.find(x=>x[0]===l); return g?(g[2]>g[1]?1:-1):0;}
 function applyLine(l,keepPos){
+  // trasa: zapamiętaj kierunek jazdy po trasie (1 = do Elbląga, -1 = do Gdyni) i przenieś na nową linię
+  let fwd=0; if(ROUTE&&keepPos){const so=routeSign(LINE),d0=dir(); fwd=so&&d0?d0*so:0;}
   LINE=l; try{localStorage.setItem('line',LINE);localStorage.setItem('route',ROUTE||'');}catch(e){}
-  cur=null; refKm=null; autoDir=0; ['hKm','hSp','hOff'].forEach(id=>document.getElementById(id).textContent='—');
+  cur=null; refKm=null; autoDir=0;
+  if(fwd){const sn=routeSign(l); if(dirSel.value==='auto') autoDir=fwd*sn; else dirSel.value=String(fwd*sn);}
+  ['hKm','hSp','hOff'].forEach(id=>document.getElementById(id).textContent='—');
   rebuild(); setupLine(); alerted.clear();
-  if(HASMAP){ const a=LINES[LINE].anch; map.fitBounds(a.map(x=>[x[1],x[2]]),{padding:[30,30]}); }
+  if(HASMAP&&!keepPos){ const a=LINES[LINE].anch; map.fitBounds(a.map(x=>[x[1],x[2]]),{padding:[30,30]}); }
   loadGeo(false); renderNext(); renderList();
   if(!keepPos&&watchId!=null && meMarker){const ll=meMarker.getLatLng(); update(ll.lat,ll.lng,null,null);}
 }
