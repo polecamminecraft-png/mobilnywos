@@ -1209,7 +1209,7 @@ function poiZoom(){ if(!HASMAP||!poiLayer||!OPT.poi) return; const z=map.getZoom
 if(HASMAP) map.on('zoomend',poiZoom);
 /* ===== Rozkład pociągów (GTFS PKP SKM) ===== */
 let TT=null, TRAIN=null; try{TRAIN=JSON.parse(localStorage.getItem('train')||'null');}catch(e){}
-const ttNorm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]/g,'');
+const ttNorm=x=>String(x).toLowerCase().replace(/wzg\.?\s/g,'wzgórze ').replace(/\bpom\.?$/,'pomorskie').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9]/g,'');
 const ttHM=t=>t==null?'—':String(Math.floor(t/3600)%24).padStart(2,'0')+':'+String(Math.floor(t/60)%60).padStart(2,'0');
 const ttDay=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
 let ttDBp=null; function ttDB(){return ttDBp||(ttDBp=new Promise((ok,no)=>{try{const r=indexedDB.open('mwos-tt',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}}));}
@@ -1271,7 +1271,24 @@ async function openTT(){
   if(!$$('ttSt').value){let nm=localStorage.getItem('tt-st')||'';
     if(cur){const L=stopsList();let b=null;L.forEach(s=>{const m=Math.abs(s.k-cur.k);if(!b||m<b.m)b={s,m};});if(b&&b.m<3)nm=b.s.name;}
     const hit=T.names.find(n=>ttNorm(n)===ttNorm(nm)); $$('ttSt').value=hit||nm;}
-  ttSel=null; renderTTcur(); renderTT();
+  ttSel=null; renderTTcur(); renderTTguess(); renderTT();
+}
+function renderTTguess(){
+  let el=$$('ttGuess'); if(!el){el=document.createElement('div');el.id='ttGuess';$$('ttCur').after(el);}
+  el.innerHTML=''; if(!TT||!cur) return;
+  const d=ttDay(new Date()), n=new Date(), now=n.getHours()*3600+n.getMinutes()*60, dd=dir();
+  const L=stopsList().map(s=>({s,m:Math.abs(s.k-cur.k)})).sort((a,b)=>a.m-b.m); if(!L.length||L[0].m>8) return;
+  const near=L[0].s, nk=ttNorm(near.name), si=TT.names.findIndex(x=>ttNorm(x)===nk); if(si<0) return;
+  // stacja w kierunku jazdy (do określenia kierunku pociągu)
+  const fwd=dd?stopsList().filter(s=>dd>0?s.k>near.k+0.3:s.k<near.k-0.3).sort((a,b)=>dd>0?a.k-b.k:b.k-a.k)[0]:null;
+  const fi=fwd?TT.names.findIndex(x=>ttNorm(x)===ttNorm(fwd.name)):-1;
+  const c=[];
+  TT.trips.forEach((t,i)=>{ if(!ttOn(TT,t[2],d)) return; const j=t[3].indexOf(si); if(j<0) return; const tm=t[5][j]!=null?t[5][j]:t[4][j]; if(tm==null||tm<now-1200||tm>now+2400) return;
+    if(fi>=0){const k=t[3].indexOf(fi); if(k>=0&&k<j) return;} c.push({i,t,tm,j}); });
+  c.sort((a,b)=>Math.abs(a.tm-now)-Math.abs(b.tm-now));
+  if(!c.length) return;
+  el.innerHTML=`<div class="tt-info"><b>Wg GPS – pociągi teraz przy ${esc(near.name)}${fwd?' w kierunku '+esc(fwd.name):''}:</b></div>`+c.slice(0,4).map(r=>`<button class="tt-row now" data-i="${r.i}" data-j="${r.j}"><b>${ttHM(r.tm)}</b><span><b style="font:inherit;font-weight:700">${esc(r.t[0])}</b> → ${esc(r.t[1])}<small>${esc(TT.names[r.t[3][0]])} → ${esc(TT.names[r.t[3][r.t[3].length-1]])}</small></span></button>`).join('');
+  el.querySelectorAll('.tt-row').forEach(b=>b.onclick=()=>{const t=TT.trips[+b.dataset.i];showTrain({n:String(t[0]),h:t[1],d,st:t[3].map((x,k)=>[TT.names[x],t[4][k],t[5][k]])},false,+b.dataset.j);});
 }
 function renderTTcur(){
   const el=$$('ttCur');
@@ -1316,6 +1333,7 @@ function showTrain(tr,isCur,from){
 }
 function trainAt(name){ if(!TRAIN) return null; const k=ttNorm(name); const s=TRAIN.st.find(x=>ttNorm(x[0])===k); return s||null; }
 setTimeout(function(){
+  ttLoad().then(()=>{try{renderStop();}catch(e){}});
   $$('ttBtn').onclick=openTT; $$('ttClose').onclick=()=>{$$('ttDlg').hidden=true;};
   ['ttDate','ttSt','ttTo','ttNum'].forEach(id=>$$(id).addEventListener('input',()=>{if(id==='ttSt')try{localStorage.setItem('tt-st',$$('ttSt').value);}catch(e){} renderTT();}));
   $$('ttZip').onchange=async e=>{const f=e.target.files[0]; if(!f) return; const info=$$('ttInfo'); info.textContent='Rozpakowuję i przeliczam rozkład…';
@@ -1335,19 +1353,30 @@ function chime(){ if(!OPT.beep||muted) return; try{ actx=actx||new (window.Audio
   [[0,659],[0.28,523]].forEach(([t,f])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
     const a=actx.currentTime+t;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.32,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+.9);o.start(a);o.stop(a+.95);}); }catch(e){} }
 const mSay=m=>m>=1?(Math.round(m*10)/10).toString().replace('.',',')+' kilometra':Math.round(m*1000/50)*50+' metrów';
-function ttLine(best,eta){const s=trainAt(best.s.name); if(!s) return TRAIN?`<span class="ttp">${esc(TRAIN.n)}: brak w rozkładzie</span>`:''; const plan=s[1]!=null?s[1]:s[2];
+function ttLine(best,eta){const s=trainAt(best.s.name); if(!s) return TRAIN?`<span class="ttp">${esc(TRAIN.n)}: tu bez postoju</span>`:''; const plan=s[1]!=null?s[1]:s[2];
   let dl=''; if(eta!=null&&plan!=null&&TRAIN.d===ttDay(new Date())){const n=new Date(),now=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();let diff=Math.round((now+eta*60-plan)/60); if(diff<-720)diff+=1440; dl=` · <span class="${diff>1?'late':'ok'}">${diff>0?'+':''}${diff} min</span>`;}
   return `<span class="ttp">${esc(TRAIN.n)}: przyj. ${ttHM(s[1])} · odj. ${ttHM(s[2])}${dl}</span>`;}
 function renderStop(){
   const el=document.getElementById('nstop');
   if(!cur||cur.off>(mode==='osm'?300:3000)){el.hidden=true;return;}
-  const d=dir(), k=cur.k, list=stopsList();
-  let best=null;
-  list.forEach(s=>{const m=d>0?s.k-k:d<0?k-s.k:Math.abs(s.k-k); if(m<-0.05) return; if(!best||m<best.m) best={s,m:Math.max(0,m)};});
+  const d=dir(), k=cur.k, list0=stopsList(); let list=list0, tset=null;
+  if(TRAIN){tset=new Set(TRAIN.st.map(x=>ttNorm(x[0]))); const ls=list0.filter(s=>tset.has(ttNorm(s.name))); if(ls.length) list=ls; else tset=null;}
+  const ahead=L=>L.map(s=>({s,m:d>0?s.k-k:d<0?k-s.k:Math.abs(s.k-k)})).filter(x=>x.m>=-0.05).map(x=>({s:x.s,m:Math.max(0,x.m)})).sort((a,b)=>a.m-b.m);
+  const up=ahead(list), best=up[0];
   if(!best){el.hidden=true;return;}
+  const pass=tset?ahead(list0).filter(x=>x.m<best.m&&!tset.has(ttNorm(x.s.name))):[];
+  let soon='';
+  if(!TRAIN&&TT){const dd0=ttDay(new Date()),n0=new Date(),now0=n0.getHours()*3600+n0.getMinutes()*60,si=TT.names.findIndex(x=>ttNorm(x)===ttNorm(best.s.name));
+    const all=list0.map(x=>({x,m:d>0?x.k-k:d<0?k-x.k:0})), beh=d?all.filter(o=>o.m<-0.05).sort((p,q)=>q.m-p.m)[0]:null, aft=d?all.filter(o=>o.m>best.m+0.05).sort((p,q)=>p.m-q.m)[0]:null;
+    const bi=beh?TT.names.findIndex(x=>ttNorm(x)===ttNorm(beh.x.name)):-1, ai=aft?TT.names.findIndex(x=>ttNorm(x)===ttNorm(aft.x.name)):-1;
+    if(si>=0){const a=[];TT.trips.forEach(t=>{const j=t[3].indexOf(si);if(j<0||!ttOn(TT,t[2],dd0))return;
+      if(bi>=0){const q=t[3].indexOf(bi); if(q>j) return;} if(ai>=0){const q=t[3].indexOf(ai); if(q>=0&&q<j) return;}
+      const last=j===t[3].length-1, tm=last?t[4][j]:t[5][j];if(tm==null||tm<now0-300||tm>now0+3600)return;a.push([tm,t[0],last?'koniec biegu':t[1]]);});
+      a.sort((x,y)=>x[0]-y[0]); if(a.length) soon=`<span class="ttp" style="opacity:.8">tu staje: ${a.slice(0,3).map(x=>esc(x[1])+' '+ttHM(x[0])+(x[2]==='koniec biegu'?' (koniec biegu)':' → '+esc(x[2]))).join(' · ')}</span>`;}}
+  const more=tset?up.slice(1,4).map(x=>{const t=trainAt(x.s.name);return esc(x.s.name)+' '+ttHM(t&&(t[1]!=null?t[1]:t[2]));}):[];
   const v=cur.kmh, eta=v&&v>3?Math.round(best.m/v*60):null;
   el.hidden=false; el.classList.toggle('soon',best.m<=OPT.stopD/1000);
-  el.innerHTML=`<svg class="ic"><use href="#i-stacja"/></svg><div class="nm"><small>Następny przystanek${d?'':' (kierunek nieznany)'}</small><b>${esc(best.s.name)}</b>${ttLine(best,eta)}</div>
+  el.innerHTML=`<svg class="ic"><use href="#i-stacja"/></svg><div class="nm"><small>${tset?'Pociąg '+esc(TRAIN.n)+' – następny postój':'Następny przystanek'}${d?'':' (kierunek nieznany)'}</small><b>${esc(best.s.name)}</b>${ttLine(best,eta)}${pass.length?`<span class="ttp">najpierw przelot: ${pass.map(x=>esc(x.s.name)+' ('+fmtDist(x.m)+')').join(', ')}</span>`:''}${more.length?`<span class="ttp" style="opacity:.75">dalej: ${more.join(' · ')}</span>`:''}${soon}</div>
     <div class="ds">${fmtDist(best.m)}${best.s.approx?'*':''}<small>${eta!=null?(eta<1?'< 1 min':'ok. '+eta+' min'):'km '+fmtKm(best.s.k)}</small></div>
     ${schIsStation(best.s.name)?`<button class="sb" data-sch="${esc(best.s.name)}"><svg class="ic"><use href="#i-schemat"/></svg>Schemat</button>`:''}`;
   const sbb=el.querySelector('.sb'); if(sbb) sbb.onclick=e=>{e.stopPropagation(); openSch(sbb.dataset.sch);};
