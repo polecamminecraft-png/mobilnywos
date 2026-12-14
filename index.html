@@ -1814,19 +1814,19 @@ const EZT=[
   // tabela pojazdów (2026-12): pr/ld = [masa, masa hamująca] próżny/ładowny [t]; wy – % masy ham., który zostaje po wyłączeniu hamulca (null = brak danych); len [m]; pz – ciśnienie w przewodzie zasilającym [MPa]
   {id:'en57',nm:'EN57 (Enka)',sh:'EN57',pr:[123,130],ld:[138,144],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en71',nm:'EN71 (Jamnik)',sh:'EN71',pr:[178,164],ld:[198,225],wy:65,len:87,pz:'0,7',wag:4},
-  {id:'akm',ed:1,nm:'EN57AKM',sh:'EN57AKM',pr:[125,142],ld:[138,172],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'akm',ed:1,ep:{pr:135,ld:162},nm:'EN57AKM',sh:'EN57AKM',pr:[125,142],ld:[138,172],wy:50,len:65,pz:'0,7',wag:3},
   {id:'31we',nm:'31WE (Impuls I)',sh:'31WE',pr:[136,224],ld:[173,282],wy:60,len:75,pz:'1,0',wag:4},
   {id:'31webb',nm:'31WEbb (Impuls II)',sh:'31WEbb',pr:[145,228],ld:[175,273],wy:60,len:76,pz:'1,0',wag:4},
   {id:'58we',nm:'58WE (Impuls II)',sh:'58WE',pr:[162,250],ld:[197,296],wy:60,len:79,pz:'1,0',wag:3},
   {id:'en71-045',ed:1,nm:'EN71 045 (Żółwik)',sh:'EN71',pr:[178,224],ld:[197,257],wy:65,len:87,pz:'0,7',wag:4},
-  {id:'en57ap',ed:1,nm:'EN57-AP',sh:'EN57AP',pr:[125,158],ld:[149,179],wy:50,len:65,pz:'0,7',wag:3},
-  {id:'en57al',ed:1,nm:'EN57-AL',sh:'EN57AL',pr:[132,158],ld:[170,179],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'en57ap',ed:1,ep:{pr:155,ld:173},nm:'EN57-AP',sh:'EN57AP',pr:[125,158],ld:[149,179],wy:50,len:65,pz:'0,7',wag:3},
+  {id:'en57al',ed:1,ep:{pr:134,ld:160},nm:'EN57-AL',sh:'EN57AL',pr:[132,158],ld:[170,179],wy:50,len:65,pz:'0,7',wag:3},
   {id:'en57ald',nm:'EN57-ALD',sh:'EN57ALD',pr:[132,142],ld:[156,175],wy:50,len:65,pz:'0,7',wag:3},
-  {id:'45we',nm:'45WE (EN90, Impuls)',sh:'45WE',pr:[169,276],ld:[207,335],wy:60,len:90,pz:'1,0',wag:5},
+  {id:'45we',nm:'45WE (EN90, Impuls)',sh:'45WE',pr:[169,276],ld:[207,335],wy:35,len:90,pz:'1,0',wag:5},
   {id:'36wehb',nm:'36WEhb (Impuls)',sh:'36WEhb',pr:[122,228],ld:[143,228],wy:60,len:59,pz:'1,0',wag:3}
 ];
 // Zarządzenie wewn. Nacz. Sekcji Przewozów SKM nr 16/2026 (od 13.12.2026): EN57 i EN71 – Mhr dla nastawienia „ep”; EN57AKM, EN57AL, EN57AP, EN71-045 (ed:1) – Mhr dla nastawienia „E” (hamulec ED).
-// Przy uszkodzonym/wyłączonym ED: dane „ep” i Vmax 110 km/h. Wartości „ep” dla typów ed:1 wpisuje użytkownik (BK.ep), bo zarządzenie ich nie podaje.
+// Przy uszkodzonym/wyłączonym ED: dane „ep” i Vmax 110 km/h. Wartości „ep” (pole ep) z tabeli pojazdów SKM (Mhr ŁAD/PRÓ); EN71-045 – brak, wpisuje użytkownik (BK.ep). 45WE: po wyłączeniu zostaje 35% (tabela: 117/96).
 const EZT_OLD={'akm-mm':'akm','akm-op':'akm','31weg':'31we','en71ns':'en71-045','en57-71':'en57'};
 const EZTbyId=id=>EZT.find(e=>e.id===id);
 // Składy do wyboru: każdy typ pojedynczo i podwójnie + para EN57 + EN71
@@ -1850,7 +1850,7 @@ const relPw=()=>PWREL[BK.from+'>'+BK.to];
 function bkCalc(){
   const set=SETS.find(x=>x.id===BK.set)||SETS[0];
   let Mo=0,Mhr=0,len=0; BK.ep=BK.ep||{}; const edOff=!BK.yes.e17; let epMiss=[];
-  const det=set.u.map((id,i)=>{const e=EZTbyId(id);let [m,mh0]=e[BK.load]; let nast=e.ed?'E':'ep'; if(e.ed&&edOff){const v=parseFloat(String((BK.ep[e.id]||{})[BK.load]||'').replace(',','.')); if(v>0){mh0=v;nast='ep';} else {epMiss.push(e.sh);nast='E?';}}const off=!!(BK.off||[])[i];const mh=off&&e.wy!=null?Math.floor(mh0*e.wy/100+1e-9):mh0;Mo+=m;Mhr+=mh;len+=e.len;return {e,m,mh0,mh,off,nast};});
+  const det=set.u.map((id,i)=>{const e=EZTbyId(id);let [m,mh0]=e[BK.load]; let nast=e.ed?'E':'ep'; if(e.ed&&edOff){let v=parseFloat(String((BK.ep[e.id]||{})[BK.load]||'').replace(',','.')); if(!(v>0)&&e.ep) v=e.ep[BK.load]; if(v>0){mh0=v;nast='ep';} else {epMiss.push(e.sh);nast='E?';}}const off=!!(BK.off||[])[i];const mh=off&&e.wy!=null?Math.floor(mh0*e.wy/100+1e-9):mh0;Mo+=m;Mhr+=mh;len+=e.len;return {e,m,mh0,mh,off,nast};});
   const ov=set.ovr&&set.ovr[BK.load]; if(ov){ Mo=ov[0]; Mhr=ov[1]-det.reduce((a,d)=>a+(d.mh0-d.mh),0); det.forEach(d=>d.m=0); }
   const Pw=parseFloat(String(BK.pw).replace(',','.'))||0;
   const Mhw=Math.ceil(Mo*Pw/100-1e-9), Pr=Mo?Math.floor(Mhr*100/Mo+1e-9):0;
@@ -1882,7 +1882,7 @@ function bkRender(){
     if(r0.hasEd){ const eds=[...new Set(r0.det.filter(d=>d.e.ed).map(d=>d.e))];
       h=`<div class="full" style="grid-column:1/-1;font-size:13px;padding:8px 10px;border-radius:10px;background:${r0.edOff?'rgba(240,68,58,.18)':'var(--panel2)'}">`+
         (r0.edOff?`<b>Hamulec ED wyłączony/uszkodzony</b> (pkt 17 = NIE) → Mhr wg nastawienia <b>„ep”</b> i <b>Vmax 110 km/h</b> (Zarz. 16/2026).`+
-          eds.map(e=>`<div style="display:flex;gap:6px;align-items:center;margin-top:6px">${esc(e.sh)} Mhr „ep” ${BK.load==='pr'?'próżny':'ładowny'} [t]: <input data-ep="${e.id}" inputmode="numeric" style="width:80px" value="${esc((BK.ep[e.id]||{})[BK.load]||'')}" placeholder="wpisz"></div>`).join('')
+          eds.map(e=>`<div style="display:flex;gap:6px;align-items:center;margin-top:6px">${esc(e.sh)} Mhr „ep” ${BK.load==='pr'?'próżny':'ładowny'} [t]: <input data-ep="${e.id}" inputmode="numeric" style="width:80px" value="${esc((BK.ep[e.id]||{})[BK.load]||'')}" placeholder="${e.ep?e.ep[BK.load]:'wpisz'}">${e.ep?'<small style="opacity:.7">z tabeli: '+e.ep[BK.load]+' t (wpisz, by zmienić)</small>':''}</div>`).join('')
           :`Mhr wg nastawienia <b>„E”</b> (hamulec elektrodynamiczny) – Zarz. 16/2026. Jeśli ED uszkodzony/wyłączony, ustaw pkt 17 na NIE.`)+'</div>'; }
     let box=$('bkEd'); if(!box){box=document.createElement('div');box.id='bkEd';box.className='grid';$('bkNrs').after(box);} box.innerHTML=h;
     box.querySelectorAll('input[data-ep]').forEach(inp=>inp.oninput=()=>{const id=inp.dataset.ep;BK.ep[id]=BK.ep[id]||{};BK.ep[id][BK.load]=inp.value;bkSave();bkOut();}); }
